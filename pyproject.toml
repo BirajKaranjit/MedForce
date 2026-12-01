@@ -11,6 +11,7 @@ dependencies = ["pydantic>=2.6,<3", "pyyaml>=6.0", "numpy>=1.26"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "hypothesis>=6", "ruff>=0.5", "mypy>=1.10", "types-PyYAML"]
+hf = ["torch>=2.7,<3", "transformers>=4.57,<5", "accelerate>=1.12,<2", "safetensors>=0.6,<1", "huggingface-hub>=0.36,<1"]
 
 [project.scripts]
 m3v = "m3v.cli.main:main"
