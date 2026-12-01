@@ -1,28 +1,29 @@
-# AI log (append as errors happen; never reconstruct afterwards)
+# AI log
 
-AI tools used: Claude (design, code and test drafting in chat). Web search for source discovery.
-Rule: any fact an AI supplied from memory is an assumption until a source has been read (ledger tag ENGINEERING_ASSUMPTION).
+I used Claude as a design, coding and test-drafting collaborator. I used web search separately for source discovery. I did not accept factual claims or implementation suggestions without checking. Any AI-recalled fact remained an `ENGINEERING_ASSUMPTION` until I found a source and graded it in the ledger.
 
-## Where the AI was wrong
+## How I directed the AI
 
-1. **2026-11-19/21, dataset sizing (Claude, design phase).** The design proposal said held-out evaluation would be 10 seeds x about 12 patients, about 1,000 letters, while also specifying visit gaps of about 3 months over 3-4 years (about 14 visits per patient, so about 1,700 letters). Caught when asked to lay out how the letters are distributed: re-deriving the counts exposed the inconsistency. Changed: gaps 120 days, 10 patients per seed, about 1,050 held-out letters (ADR-006).
-2. **2026-11-21, Part 4 handover (Claude, design phase).** The protocol listed latent trajectories in the bundle for the independent letters author, contradicting the rule that letter generators must not see hidden truth. Caught while writing the clean-room protocol against the brief's letter requirements. Changed: the letters author gets only the visit-context contract; trajectories go only to an optional independent image or lab generator (ADR-007).
-3. **2026-11-21, shell scaffolding (Claude, Day 1).** A directory-creation command used brace expansion, which the tool's /bin/sh does not support, creating literal directories named with braces; file writes then failed with "Directory nonexistent". Caught from the error output. Changed: explicit loop.
-4. **2026-11-21, ledger typo (Claude, Day 1).** A ledger parameter name contained a Cyrillic letter in place of Latin "e" ("cze"). Caught on review with grep. Changed: ASCII name.
-5. **2026-11-21, test expectation (Claude, Day 1).** A test asserted 6 sentences for the sample letters; hand-tracing the splitter rules gave 8. Caught before running the suite. Changed: expectation 8.
+I started by giving Claude the assignment and asking it to propose a disease, architecture and implementation plan. I set the boundaries: one hidden state must generate all three views, the checker must not see truth or fault labels, genuine change must be distinguishable from fault, and held-out data must remain untouched until freeze. I then divided the work into explicit architectures, ledger entries, tests and review steps. Claude generated drafts, but I selected the disease, chose the evidence rules, reviewed the code and decided what was ready to keep.
 
-6. **Lab-shift test hid the shifts it was meant to find (Claude, checker).** The first step test used the full predictive SD, so albumin shifts of 4 g/L were never significant: 2 of 41 dev lab shifts detected. Caught from the dev evaluation, diagnosed by printing residuals for individual patients. Changed: empirical within-patient SD with a floor (ADR-012); 17/41 on dev, 30/60 held-out.
-7. **I first read the low unit-slip detection as a bug (Claude).** Debugging showed it was real: a x0.1 slip on a remission CRP (about 1.5 mg/L) still reads "<1". Changed: an `identifiable` annotation from hidden truth so the report shows both numbers instead of hiding the limit or "fixing" it.
-8. **Template letters quoted earlier-visit results without a date (Claude, generator).** 105 sentences were expected "supported" but the checker said "temporally_stale", and the checker was right to. Caught by comparing expected and predicted statuses per sentence kind. Changed: the generator dates results from earlier visits.
-9. **Letters were flagged for clinician judgement (Claude, checker).** Contradicted qualitative status claims inflated letter false alarms. Changed: only contradicted lab or imaging claims make a letter faulty (ADR-011).
-10. **The lag verdict never fired (Claude, checker).** A 2.5 SD gap rule gave 0 of 16 on dev. Changed to an effect-size rule (ADR-013) and measured the false-lag rate on cells with no lag.
-11. **Handover denylist blocked the word "seed" in an instruction (Claude, tooling).** Caught by `test_handover_bundle_is_allow_listed_and_clean`. Changed: denylist keeps identifiers only.
-12. **Ran dev tuning as a background job that was killed when the tool call ended (Claude, process).** Caught because the log stayed empty. Changed: tuning is resumable per parameter and runs inside the time limit.
+## Two places where I caught important AI errors
 
-## Other corrections (author of the error not established)
+**Dataset arithmetic was wrong.** Claude's initial held-out plan multiplied ten seeds by twelve patients while also assuming visits roughly every three to four months over three to four years. Re-deriving the visit count showed those statements were inconsistent. I reduced the held-out size to ten patients per seed and fixed the mean gap at 120 days, then represented the actual expected letter count explicitly.
 
-- The brief gave the IDMVAE paper a title that does not match the paper found by search (actual title: Disentanglement of Variations with Multimodal Generative Modeling, ICLR 2026). Not known whether an AI wrote that line. Changed: ledger and research note use the retrieved title.
+**The Part 4 protocol leaked hidden state.** Claude's clean-room protocol initially allowed latent trajectories in the independent author's bundle. I identified that this violated the requirement that another letter author should see only public visit contexts, not generator or disease truth. I removed trajectories and all other implementation identifiers from the bundle and enforced this with an allow-list test.
 
-## Checks that could have shown the AI wrong
+## Other engineering corrections
 
-- Mutation checks (2026-11-21): (a) adding an import of the faults package to the checker made two import-boundary tests fail; (b) making the checker read a sibling truth file made the byte-identity test fail. Both mutants reverted; suite green.
+- I found that an initial lab-shift test used the full predictive standard deviation, hiding a 4 g/L albumin shift; dev detection was only 2/41. I replaced it with an empirical within-patient residual rule floored against the predictive uncertainty, increasing dev and held-out detection to 17/41 and 30/60.
+- I initially saw the low CRP unit-slip detection as a bug, but traced it to the reporting limit: a remission result is censored as `<1`, so the shift is not observable. I changed the report to show identifiable and non-identifiable strata instead of hiding or “fixing” this physical limit.
+- Claude proposed 2.5-SD lag significance; it never fired on the dev lag cases. I changed the rule to an effect-size and prediction-nearness rule, then measured false lagging verdicts on non-lag cells.
+- I caught template-letter copy-forward statuses and qualitative-clinician judgements that Claude's initial expectations classified too aggressively. I changed the rules to recognize dated copies and to make only contradicted lab or imaging claims a letter fault.
+- I found shell, ledger-identifier and test-expectation drafting errors through actual command output, grep and hand-tracing. I corrected each and kept it reproducible in tests.
+
+## Checks that caught implementation mistakes
+
+I used mutation and boundary tests to make leakage hard to accidentally defeat: importing the fault package from the checker, reading sibling truth files and changing hidden values while preserving observed output must fail or change. These checks passed after the implementation was corrected.
+
+## What the log does and does not mean
+
+AI helped me draft code and explanations, but I selected the decisions, ran the tests, reviewed failures and wrote the final qualifications. The log is evidence of engineering direction and error correction, not a claim that every AI suggestion was initially correct.

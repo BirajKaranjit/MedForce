@@ -1,6 +1,6 @@
 # Readout guide (5–10 minutes), live commands, and known failure cases
 
-Everything runs offline in seconds; no API key, model or network is needed. Setup once: `pip install -r requirements.lock && pip install -e .` (or `docker build -t m3v . && docker run --rm m3v`, which runs the demo; the Dockerfile has not been built on the machine used to write it).
+Everything runs offline in seconds; no API key, model or network is needed. Setup once: `pip install -r requirements.lock && pip install -e .` (or `docker build -t m3v . && docker run --rm m3v`). Docker build and run were validated on 2026-12-01.
 
 ## Walkthrough (about 8 minutes)
 
@@ -34,5 +34,5 @@ Held-out evaluation refuses to run unless thresholds, checker model and checker 
 - **One false-alarm event**: a benign laboratory change followed by a CRP residual step near the reporting limit kept that patient's labs flagged for seven visits.
 - **Subtle image artefacts** (dropout severity ≤0.07) and **small proportional letter errors** (<30%) are sometimes missed.
 - **F (fibrosis) is barely identifiable**: its intervals are wide and mostly prior.
-- **Optimistic strata**: template-written letters make extraction easy; model-written (H) and independent (I) letters are not yet evaluated.
+- **Optimistic strata**: template-written letters make extraction easy; genuine model-written (H) and independent (I) letters are not yet evidence.
 - **Small samples**: wrong region n=14, artefacts 42, lab shifts 60, letter errors 64.

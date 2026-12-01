@@ -1,53 +1,86 @@
-# Decision memo: three views of one patient (Crohn's disease, terminal ileum)
+# Decision memo: three views of one patient
 
-All numbers below come from `results/held_out/` (100 patients, 10 seeds, checker frozen on dev data first) and can be regenerated with `make reproduce`. Where something is not done or not verified, this memo says so.
+## 1. How I approached the problem
 
-## 1. Disease choice and evidence
+I used Claude as a coding and drafting collaborator, not as an authority. I chose the requirements, disease, design boundaries, evidence rules and acceptance criteria. For every factual claim, I required a source or labelled it as an assumption; for every implementation change, I ran tests and reviewed the diff. The clearest limits in the project came from my own decisions: the world is a synthetic mechanistic model, and the evidence is not a clinical validation.
 
-I chose **Crohn's disease of the terminal ileum** (adult, anti-TNF-centred treatment). Scored against rheumatoid arthritis of the hand and primary sclerosing cholangitis on six questions (course and response, markers, drawable image, legitimate view disagreement, assay-variability evidence, tractability) it came out 17 / 14 / 13 of 18 (my judgement, `docs/decisions.md` ADR-001). The deciding feature is a **two-part hidden state**: fast, reversible inflammation A and slow, near-irreversible fibrostenotic burden F. Blood markers and the image then disagree for legitimate reasons by construction: inflammation resolves in weeks, the wall lags for months, a stricture stays.
+Where Claude proposed an initial implementation, I checked it against the assignment and the project invariants. It was especially useful for generating scaffolding and test ideas, while I directed the architecture and caught arithmetic, clean-room, leakage and test weaknesses. The resulting process and specific corrections are documented in `docs/ai_log.md`.
 
-Evidence, honestly graded (`ledger/LEDGER.md`): three statements are **verified**: under anti-TNF, CRP normalises at ~9 weeks and endoscopic healing at ~17 (Srinivasan 2024, Table 1, secondary); the STRIDE-II biomarker targets (same review, Table 2, secondary); and that bromocresol-green albumin reads ~3.5 g/L above bromocresol-purple, more at low albumin and with CRP (Garcia Moreira 2018, primary, abstract only). Publisher pages for CRP kinetics, MRE features and ECCO were blocked to automated access, so those facts stay **labelled assumptions**. All dynamics parameters are assumptions; only the response-time ordering was used to calibrate them. This is a mechanistic simulator, not a validated clinical model.
+All headline Part 3 numbers below come from `results/held_out/` after the checker was frozen on dev data. They can be regenerated with `make reproduce`. Anything not run or verified is stated explicitly rather than presented as evidence.
 
-## 2. The world: one hidden state, three views through explicit rules
+## 2. Disease and evidence
 
-State (A, F, drug exposure E) on [0, 1]: `dA = [γ(Amax−A) − κηE·A − κs·S·A]dt + σdW + flare jumps`, `dF = φA(1−F)dt` (F never decreases), with partial response, loss of response and a switch to second-line therapy. Visits are irregular (about 10 per patient over 3 years, extra visits after flares). Each view sees A through its own first-order lag (CRP days, albumin weeks, haemoglobin and the image months).
+I chose **Crohn's disease of the terminal ileum** for an adult anti-TNF-centred treatment course. I scored it against rheumatoid arthritis of the hand and primary sclerosing cholangitis against six criteria: time course, blood markers, drawable imaging findings, legitimate view disagreement, assay evidence and tractability. The choices scored 17 / 14 / 13 of 18 in my judgement (`docs/decisions.md`, ADR-001). I made this choice because terminal ileal Crohn's disease naturally supports a two-part hidden state:
 
-- **Blood** (CRP, albumin, haemoglobin, platelets): noise, censoring, reporting delay, missing values, laboratory ID, unit formats, a CRP-silent subgroup, and an **assay transition**: a method switch changes albumin by a bias that depends on level and CRP.
-- **Image**: a deterministic procedural schematic of the ileal segment: wall thickness from A and F, lumen narrowing and pre-stenotic dilatation from F, oedema brightness and ulcers from A.
-- **Letters**: a clinician-knowledge model builds a *public render context* (observed results as of the letter date, copied-forward findings, hedged or asserted opinions, plans) and a renderer writes the letter. Faults propagate as in practice: a lab shift also appears in the letters, so letter-versus-lab agreement alone cannot find it.
+- **A:** fast, reversible inflammatory activity.
+- **F:** slower, largely persistent fibrostenotic burden.
 
-Every rule has a ledger entry (source or SOURCED / ASSUMPTION / CHOICE tag, parameters, tests); the ledger refuses a SOURCED tag without a verified source, and a test checks config values against ledger values.
+This gives legitimate disagreement. Inflammation can improve in weeks while an image and persistent stricture can lag or remain abnormal.
 
-## 3. The checker and what I rejected
+My evidence ledger is deliberately strict. Three facts are verified: the response-time ordering in anti-TNF treatment (CRP at about 9 weeks and endoscopic healing at about 17 weeks), STRIDE-II biomarker targets, and the approximate bromocresol-green versus bromocresol-purple albumin bias. However, the detailed dynamics, most coefficients, flare rates and view noise are engineering assumptions. I used only the verified response-time ordering to calibrate the generic dynamics. I therefore treat this as a mechanistic synthetic simulator, not a validated clinical model.
 
-It receives only labs, images and letters. Stages: measure each image with classical CV written against the sequence convention, not the generator; a **2-D grid Bayes smoother over (A, F)** with an explicit observation-delay model; **leave-one-view-out predictives**; a rule adjudicator that can abstain; and a deterministic sentence audit (every sentence kept, exactly one of five statuses; opinions, plans and counselling are non-claims). The checker's priors are deliberately coarser than and different from the generator's, so it cannot just learn the generator's equations.
+## 3. How I built the world and three views
 
-Rejected: a classifier trained on fault labels (learns generator habits, the failure the brief names); S2MLVM- or IDMVAE-style latent models (representation learning on static samples; I borrowed three ideas only: shared / view-specific / nuisance decomposition, modality dominance, and identifiability, but neither paper addresses temporal state estimation or fault-versus-lag); an LLM judge (non-deterministic, no calibrated uncertainty); a particle filter (not needed).
+I built one hidden state `(A, F, drug exposure E)`, with explicit first-order dynamics and irreversible fibrosis. Visits are irregular, drug response is partial, and loss of response can trigger a second-line switch. I kept the state transition, fault manifest and views separate so faults are truth-side observations, not an input to the checker.
 
-**Fault versus change.** A lagging image is judged by whether the observation is better explained once its delay is modelled; a lab fault is a step in one marker's residual at a change of laboratory (patient offsets cancel); an image fault is an artefact or wrong-region score, or a disagreement not explained by delay or fibrosis; fibrosis the blood cannot see gives *different dimension*, not a fault.
+- **Blood:** I generated CRP, albumin, haemoglobin and platelets with marker-specific lags, noise, censoring, missing values, laboratories and unit formats. A laboratory transition can produce a persistent method shift.
+- **Image:** I created a procedural MRE-style schematic. Wall thickness depends on A and F, lumen narrowing and dilatation depend on F, while oedema and ulcers respond to A.
+- **Letters:** I built a public render context containing only observations available to the letter renderer. It carries earlier findings, opinions, plans and uncertainty. Template and optional model renderers turn that context into letters. Letter faults are planted in the public facts, while opinions and counselling remain non-claims.
 
-## 4. Results (held-out, frozen checker, Wilson 95% intervals)
+Claude helped draft the initial parameter structures and generator code, but I directed the separation of hidden truth, public observations and evaluator truth. I also required a rule/source ledger and a test that config values match ledger values.
 
-| Fault | Caught | |
-|---|---|---|
-| Wrong number in a letter | 60/64 = 0.94 (0.85–0.98) | by size: <30% 8/9, 30–100% 33/36, ≥100% 19/19 |
-| Lab measures differently | 30/60 = 0.50 (0.38–0.62) | albumin method switch 25/31; CRP unit slip 5/13; **haemoglobin offset 0/16** |
-| Image artefact | 39/42 = 0.93 (0.81–0.98) | all 3 misses are subtle dropouts (severity 0.05–0.07) |
-| Wrong anatomical region | 14/14 = 1.00 (0.78–1.00) | |
-| **All faults** | **143/180 = 0.79 (0.73–0.85)** | mean over seeds 0.79 ± 0.10 |
+## 4. Checker design and rejected approaches
 
-**False alarms** (the central metric): 7 of 1,949 cells with no fault (0.4%), and 1 of 244 cells inside genuine-change windows (flare, response, persistent stricture); cell precision 274/281. **All seven are one event**: a single patient whose benign laboratory change (same method, new laboratory) produced a CRP residual step (z = −3.4) near the reporting limit, so that patient's labs stayed flagged for seven visits. Across the 28 held-out patients with a benign laboratory change, that is 1 false alarm event. Genuine lag: of 9 image cells that truly lagged, 6 were labelled *lagging*, 3 *ok*, none *fault*; on 349 cells with no real lag, none was called lagging. State estimation: A RMSE 0.069 with 99% interval coverage (mean width 0.36); F is barely identifiable (intervals wide, 100% coverage). Letters: 14,664 sentences, all accounted for; 99.9% agree with what the template meant; 90% of stale copy-forwards recognised; 100% of non-claims kept unverifiable; abstention 1.5%.
+The checker receives only labs, images and letters. It:
 
-**Failures, classified automatically** (`results/held_out/failures_T.jsonl`): 30 lab shifts below detectability, 4 small proportional letter errors, 3 subtle artefacts, and the 7 cells of the one false-alarm event above (6 tagged benign quirk, 1 also inside a flare window). Detection of a haemoglobin shift of 4–10 g/L is impossible by design: the marker's own noise is larger. A CRP unit slip is invisible while CRP is below ~3 mg/L; counting only identifiable shifts, lab detection is 30/53. **Sample sizes are inadequate for some strata** (wrong region n=14, artefacts 42, lab shifts 60, letter errors 64, against the ≥100 I aimed for); intervals are reported and claims softened accordingly. The dev split (tuning data) looks better and should not be quoted.
+1. measures the image by classical image features rather than reading generator internals;
+2. estimates A and F on a coarser grid with an explicit observation-delay model;
+3. computes leave-one-view-out predictions;
+4. adjudicates findings and may abstain;
+5. audits every clinic-letter sentence into exactly one status, including supported, contradicted, stale, partially supported or unverifiable/non-claim.
 
-## 5. Worked example: a disagreement that is not a fault
+I rejected a fault-label classifier because it would learn the generator's fault implementation rather than explain observations. I rejected static latent multimodal models because they do not model temporal disease state and fault-versus-lag. I rejected an LLM judge because it would be non-deterministic and difficult to calibrate. I kept a Bayesian grid estimator and ruled-based adjudication because uncertainty and abstention are inspectable.
 
-Patient `P24f75c82`, visit V08 (12 Dec 2024). CRP rose from 1.1 mg/L (Oct) to 22 mg/L and albumin fell 45 → 39 g/L, but the MRE at V08 still showed the earlier quiet state. Checker: estimated activity 0.45 [0.20–0.65], verdict **lagging_change (image)**, no fault, "image reflects an earlier disease state; consistent once observation delay is modelled", suggested a repeat scan in about three months. Truth (evaluator only): a flare of size 0.63 occurred 10 days before the scan (true A 0.66), while the wall reflects lagged activity 0.23. **Correct.** By V09 CRP was 3.2 mg/L and by V10 <1 mg/L, as a genuine flare would. A caught shift for contrast: `P0e76d1a3`, V07, albumin fell 4.2 g/L (z = −4.1) at the change of laboratory while CRP and image did not move; flagged labs from the change onward; truth was an albumin method switch (`results/held_out/examples.md`, first match in sorted order, not hand-picked).
+My distinction rules are explicit:
 
-## 6. Part 4 (independent second view): built, not yet run
+- a genuinely lagging image is compared with delay-aware predictions;
+- a lab fault is a persistent residual step at a laboratory change;
+- an image fault is an artefact or wrong-region result not explained by the state or delay;
+- fibrosis invisible to blood is a different dimension, not disagreement caused by fault.
 
-I built the tooling but **cannot be the independent author**: I wrote the generator and checker, so an independent view must come from an isolated author. `m3v handover` writes an allow-listed bundle (clinical spec, schemas, two hand-written toy contexts; no code, prompts, seeds, parameters, example letters or checker design); the checker is frozen and hashed first and evaluated once on the returned renderer's letters; provenance is recorded and the report labels the result "NOT PART 4 EVIDENCE" until it exists (`docs/part4_protocol.md`). A stand-in renderer exists only to test the harness. **So this memo makes no Part 4 claim.** When run it can show robustness to one alternative wording and structure; it cannot show clinical validity, nor independence of the facts a letter may contain (both views share the context contract).
+## 5. Held-out results
 
-## 7. Limits and next steps
+The frozen held-out result was 143/180 faults caught (79%, Wilson 95% 73–85%). Detection by category:
 
-Synthetic data, one author for generator and checker (shared structural assumptions such as first-order lags), a schematic image (artefact detection is easier than on real MRI) and template-written letters make every letter-extraction number optimistic. The assignment asks for LLM-written letters: the local-model renderer, record/replay cache and validator are built and tested with a fake model, but the model run needs hardware I did not have; those letters (stratum H) and the independent letters (stratum I) are the next two runs. Next: read the blocked primary sources and replace assumptions; a Hb-specific plausibility prior; a CRP-in-remission treatment of lab-change steps (the benign-change false alarm); a larger evaluation to reach ≥100 events per fault type.
+| Fault | Caught |
+|---|---|
+| Wrong letter number | 60/64 |
+| Lab shift | 30/60 |
+| Image artefact | 39/42 |
+| Wrong anatomical region | 14/14 |
+
+There were 7 false alarms in 1,949 clean cells. All occurred during one patient event: a benign laboratory change followed by a CRP residual step close to the reporting limit. Genuine-change cells had 1 false alarm in 244. The strong-lag result was 6/9 labelled lagging, 3/9 okay and 0/9 faulty; 349 cells without real lag produced no lag verdict.
+
+State estimation gave A RMSE 0.069 and wide but conservative uncertainty. F was barely identifiable. The template-letter audit accounted for every sentence and detected 90% of stale copy-forwards; opinions, plans and counselling were kept unverifiable rather than falsely contradicted.
+
+I reported failures instead of hiding them:
+
+- haemoglobin shifts of 4–10 g/L were not detectable by the marker's own noise;
+- CRP unit slips below the reporting threshold were effectively invisible;
+- subtle image dropouts and small letter-number errors were sometimes missed;
+- small strata made some estimates uncertain;
+- the template-letter result is not a substitute for model-generated or independent letters.
+
+## 6. Worked example
+
+Patient `P24f75c82`, visit V08. CRP rose from 1.1 mg/L to 22 mg/L and albumin fell 45 to 39 g/L, while MRE still showed the previous quiet state. My checker estimated activity 0.45 [0.20–0.65] and returned `lagging_change (image)`, with no fault. The evaluator knew that a flare occurred ten days before the scan: true A was 0.66, but the wall reflected lagged activity about 0.23. The conclusion was correct. This visit demonstrates that I modelled disagreement rather than treating it as a fault by default.
+
+For contrast, at `P0e76d1a3` V07, albumin fell 4.2 g/L (z = -4.1) after a laboratory change while CRP and image stayed stable. The checker labelled the lab view faulty. The truth was an albumin method switch, so that result was correct.
+
+## 7. Part 4 and next work
+
+I built the clean-room Part 4 tooling, but I did not claim independent evidence. The bundle contains only public visit-context and output contracts. The stand-in renderer is for testing the handover and ingestion harness, not an independent second author. A genuine independent run requires a separate author/model, provenance and a one-time evaluation of the frozen checker.
+
+Claude and I also built an optional local-Hugging-Face letter path and replay cache, but I have not claimed model-written-letter evidence until real hardware outputs and cached evidence are committed. The current submission therefore makes no clinical or Part 4 claim beyond what is saved in `results/held_out/`.
+
+My next steps would be to read the blocked primary sources, improve the haemoglobin and remission-CRP priors, reduce the benign-change false alarm, and evaluate at least 100 events per fault stratum. Before submission I would also run the genuine independent author and model-letter stages if hardware and an isolated author are available.

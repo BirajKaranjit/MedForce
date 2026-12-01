@@ -1,5 +1,7 @@
 # Rule and source ledger
 
+I use this ledger to separate verified evidence, engineering assumptions and implementation choices. Claude helped draft entries and parameters, but I required source verification, explicit uncertainty and tests for every rule used by the world or checker. The `SOURCED_RULE` tag is not a claim of clinical authority unless the source was actually read and tagged as verified.
+
 Generated from `ledger/ledger.yaml` by `m3v ledger-export`. Tags: **SOURCED_RULE** (verified source), **ENGINEERING_ASSUMPTION** (ours; any AI-recalled fact is an assumption until read), **IMPLEMENTATION_CHOICE**.
 
 | Rule | View | Tag | Source / verification |

@@ -1,6 +1,6 @@
 # m3v: one hidden patient, three views
 
-**m3v** is a synthetic medical consistency-checking system for Crohn's disease of the terminal ileum. It creates one hidden disease state, derives three observable views from it, injects both faults and genuine disease changes, and asks an observed-data-only checker to explain disagreements.
+**m3v** is a synthetic medical consistency-checking system for Crohn's disease of the terminal ileum. I used Claude as a coding and drafting collaborator while directing the disease choice, architecture, evidence rules and engineering judgments. It creates one hidden disease state, derives three observable views from it, injects both faults and genuine disease changes, and asks an observed-data-only checker to explain disagreements.
 
 The repository contains a complete demonstration, held-out evaluation, source ledger, fault-injection framework, leakage tests, independent-letter handover tooling and a Docker entry point.
 

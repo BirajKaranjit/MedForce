@@ -2,6 +2,8 @@
 
 Format: ID, date, decision, alternatives, evidence tag. Evidence: [V] verified, [M] memory, [A] assumption.
 
+These decisions are mine and document my engineering judgment. Claude was used to draft alternatives and implementations, but I chose the disease, boundaries, evidence status, rejected approaches, thresholds and freeze discipline. AI errors and their corrections are logged separately in `docs/ai_log.md`.
+
 **ADR-001 (2026-11-20) Disease.** Crohn's disease of the terminal ileum (Montreal L1), adult, anti-TNF-centred treatment. Alternatives scored: rheumatoid arthritis of the hand, primary sclerosing cholangitis (design doc section 5). Status: confirmed by the author, subject to primary-source verification (partial, see docs/research_note.md). Fallback trigger: if four blood markers cannot be sourced, switch to rheumatoid arthritis.
 
 **ADR-002 (2026-11-20) Hidden state.** Inflammatory activity A, fibrostenotic burden F, drug exposure E, all on [0, 1]. F never decreases. Views see A through per-view first-order lags; image features load on both A and F. [A]
@@ -30,4 +32,4 @@ Format: ID, date, decision, alternatives, evidence tag. Evidence: [V] verified, 
 
 **ADR-014 (2026-11-21) Freeze scope.** `m3v freeze` hashes the thresholds, the checker model and the checker and observed-schema source. Held-out evaluation refuses to run on mismatch. A cosmetic or typing change to checker code requires re-freezing with the dev results shown identical before and after (done once, after a robustness fix for tiny images and a typing clean-up); the held-out data had not been evaluated at that point.
 
-**ADR-015 (2026-11-21) What was not done.** The independent Part 4 renderer (needs an isolated author), the model-written letters (needs hardware), a Docker build (no Docker on the build machine) and verification of blocked primary sources. Each has a documented command in docs/part4_protocol.md or docs/readout_guide.md.
+**ADR-015 (2026-11-21) What was not done.** The genuine independent Part 4 renderer run needs an isolated author; model-written letters need suitable local hardware and a pinned model; blocked primary sources still need full verification. Docker build and run were subsequently validated on 2026-12-01. Stand-in renderer output is harness evidence, not independent evidence.
