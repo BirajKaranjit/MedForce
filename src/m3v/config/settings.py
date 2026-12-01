@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 from collections.abc import Mapping
+from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, ValidationError, model_validator
@@ -44,10 +45,32 @@ class Settings(BaseModel):
     def from_env(cls, environ: Mapping[str, str] | None = None) -> Settings:
         """Build settings from ``M3V_*`` variables (defaults if unset).
 
+        If no explicit mapping is supplied, values are loaded from ``.env`` and then
+        overridden by real process environment variables. This keeps the normal project
+        offline while allowing local Hugging Face settings without a credentials package.
+
         Raises:
             SettingsError: on invalid values or inconsistent combinations.
         """
-        env = os.environ if environ is None else environ
+        if environ is None:
+            env_values: dict[str, str] = {}
+            env_file = Path(__file__).resolve().parents[3] / ".env"
+            if env_file.is_file():
+                for raw_line in env_file.read_text(encoding="utf-8").splitlines():
+                    line = raw_line.strip()
+                    if not line or line.startswith("#") or "=" not in line:
+                        continue
+                    key, value = line.split("=", 1)
+                    key = key.strip()
+                    if key.startswith("M3V_"):
+                        value = value.strip()
+                        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+                            value = value[1:-1]
+                        env_values[key] = value
+            env_values.update({key: value for key, value in os.environ.items() if key.startswith("M3V_")})
+            env = env_values
+        else:
+            env = dict(environ)
         mapping = {
             "renderer": "M3V_RENDERER",
             "extractor": "M3V_EXTRACTOR",
