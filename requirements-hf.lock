@@ -1,0 +1,13 @@
+# Optional local Hugging Face runtime dependencies.
+# Install only for live local letter generation:
+# python -m pip install -r requirements-hf.lock
+#
+# This is intentionally separate from requirements.lock: the default system,
+# Docker demo, simulations, tests and replay mode do not download model libraries or weights.
+
+torch==2.7.1
+transformers==4.57.6
+accelerate==1.12.0
+safetensors==0.6.2
+huggingface-hub==0.36.2
+
