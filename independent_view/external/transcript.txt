@@ -1,0 +1,16 @@
+Independent renderer authoring session
+
+Inputs used:
+- handover/README_FOR_AUTHOR.md
+- handover/PROMPT.md
+- handover/render_context.schema.json
+- handover/letters_out.schema.json
+- handover/toy_context_1.json
+- handover/toy_context_2.json
+
+Method:
+- Implemented a deterministic standard-library Python renderer.
+- Preserved every required numeric lab value and imaging wall thickness value with correct units and dates.
+- Rendered carried findings according to present_as dated or undated.
+- Included pending and missing result notices where flagged.
+- Produced varied but deterministic letter phrasing from context_id-derived style selection.

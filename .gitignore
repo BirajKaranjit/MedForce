@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+runs/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+*.egg-info/
+
+# Logs, Locks & Temporary Files
+*.log
+*.lock
+!requirements.lock
+*.tmp
+*.pub
+
+# IDEs & OS Metadata (Windows + Linux)
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

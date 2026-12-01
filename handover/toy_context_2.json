@@ -1,0 +1,73 @@
+{
+ "schema_version": "render_context.v1",
+ "context_id": "L-TOY-2",
+ "patient_ref": "PTOY0002",
+ "title": "Mr",
+ "surname": "Sample",
+ "age": 51,
+ "visit_date": "2024-09-03",
+ "letter_date": "2024-09-03",
+ "treatment": "ustekinumab",
+ "treatment_event": "switched_today",
+ "steroid_taper": false,
+ "symptoms": "active",
+ "labs": [
+  {
+   "fact_id": "toy-hb",
+   "analyte": "hemoglobin",
+   "value": 11.8,
+   "qualifier": "=",
+   "unit": "g/dL",
+   "collected_on": "2024-09-01",
+   "decimals": 1
+  }
+ ],
+ "labs_pending": true,
+ "missing_analytes": [
+  "platelets"
+ ],
+ "imaging": {
+  "fact_id": "toy-mre",
+  "acquired_on": "2024-08-20",
+  "wall_mm": 8.0,
+  "active": true,
+  "oedema": "marked",
+  "ulcers": true,
+  "stricture": true,
+  "dilatation": false
+ },
+ "imaging_pending": false,
+ "carried": [
+  {
+   "fact_id": "toy-cf",
+   "kind": "lab",
+   "lab": {
+    "fact_id": "toy-cf-lab",
+    "analyte": "crp",
+    "value": 3.1,
+    "qualifier": "=",
+    "unit": "mg/L",
+    "collected_on": "2024-05-10",
+    "decimals": 1
+   },
+   "original_date": "2024-05-10",
+   "present_as": "dated"
+  }
+ ],
+ "opinion": "flare_suspected",
+ "opinion_hedged": false,
+ "plans": [
+  "repeat_bloods",
+  "switch_therapy"
+ ],
+ "counselling": [
+  "smoking",
+  "vaccination"
+ ],
+ "style": {
+  "clinician_id": "Sample",
+  "date_format": "iso",
+  "abbreviate": false,
+  "unit_style": "words"
+ }
+}

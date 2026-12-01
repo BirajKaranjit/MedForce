@@ -1,0 +1,17 @@
+{
+ "request": {
+  "purpose": "letter:L-P05db6643-V04",
+  "prompt": "You are a hospital gastroenterology consultant writing a clinic letter to the patient's GP. Write one realistic letter of 120-220 words in plain UK clinical style, with a salutation and sign-off. Use EVERY number, date and unit below exactly as given; do not invent any other result. Mention opinions, plans and counselling naturally. Output only the letter text.\n\nFACTS (JSON):\n{\n \"patient\": \"Mr Costa, age 25, ileal Crohn's disease\",\n \"visit_date\": \"29/03/2024\",\n \"treatment\": \"adalimumab\",\n \"treatment_event\": \"none\",\n \"steroid_taper\": false,\n \"symptoms\": \"well\",\n \"blood_results\": [\n  \"crp: <0.1 mg/dl (collected 19/01/2024)\",\n  \"albumin: 47 g/l (collected 19/01/2024)\",\n  \"hemoglobin: 149 g/l (collected 19/01/2024)\",\n  \"platelets: 236 x 10^9/L (collected 19/01/2024)\"\n ],\n \"blood_results_pending\": true,\n \"not_reported\": [],\n \"mre\": \"MRE 14/01/2024: terminal ileal wall 4 mm, no active inflammation, oedema none, stricture False\",\n \"mre_report_awaited\": false,\n \"earlier_findings_to_mention\": [],\n \"clinician_opinion\": \"pleased\",\n \"opinion_style\": \"hedged\",\n \"plans\": [\n  \"continue_therapy\",\n  \"repeat_bloods\"\n ],\n \"counselling\": [\n  \"nsaids\",\n  \"adherence\"\n ]\n}",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "main",
+  "params": {
+   "temperature": 0.0,
+   "max_new_tokens": 420
+  }
+ },
+ "response": {
+  "text": "Dear [GP Name],\n\nI am writing to discuss my recent visit to your clinic on [visit_date] where I have been prescribed aldarimumab for the management of ileal Crohn's disease. The treatment has been administered without any adverse effects noted up until now.\n\nIn terms of blood results, I have collected them on [date], which shows a low CRP (<0.1 mg/dL) and an elevated albumin level (47 g/L). This suggests that there may be some improvement in the inflammatory response. However, it is important to note that these results were obtained at the time of administration, so further monitoring is recommended.\n\nRegarding the symptoms, they remain well, indicating that the disease is responding positively to the medication. There have been no significant changes in the levels of hemoglobin, platelets, or white blood cells, suggesting that the disease is not causing severe bleeding or infection.\n\nThe blood results pending indicate that there are no reported abnormalities. It would be advisable to monitor these results closely in the coming weeks to ensure that the disease remains under control.\n\nAs for the MRE report awaiting, it appears that the disease has progressed to a terminal ileal wall of approximately 4mm, with no active inflammation, oedema, or stricture. The report also states that the disease is currently in a non-inflammatory state.\n\nGiven the current status, I recommend continuing the current therapy with aldarimumab. Additionally, adherence to the prescribed regimen is crucial to maintain the effectiveness of the medication.\n\nPlease let me know if you require any additional information or if there are any concerns regarding the ongoing care of Mr Costa.\n\nThank you for your attention to this matter.\n\nYours sincerely,\n\n[Your Full Name]\nGastroenterology Consultant",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "main"
+ }
+}

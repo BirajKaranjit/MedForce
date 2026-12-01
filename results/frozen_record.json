@@ -1,0 +1,8 @@
+{
+ "thresholds_sha256": "6cd031adb0554d147d7d6135459316cbd1b76e12958e73b8442111e4e572f34e",
+ "checker_model_sha256": "bf716fb8d229790e6efc6a0e2fdb1683613a255148ebd652776136cc0854be3b",
+ "checker_code_sha256": "bfb7ac2afe8581293a89c8f49c529a59f556af4f38f71c60538ce090855308b0",
+ "tuned_on": "dev",
+ "dev_run": "/tmp/run_dev1",
+ "frozen_at_epoch": 1795871895
+}

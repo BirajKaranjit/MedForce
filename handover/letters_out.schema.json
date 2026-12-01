@@ -1,0 +1,20 @@
+{
+ "additionalProperties": false,
+ "description": "One line of the independent renderer's output file.",
+ "properties": {
+  "context_id": {
+   "title": "Context Id",
+   "type": "string"
+  },
+  "text": {
+   "title": "Text",
+   "type": "string"
+  }
+ },
+ "required": [
+  "context_id",
+  "text"
+ ],
+ "title": "LetterOut",
+ "type": "object"
+}

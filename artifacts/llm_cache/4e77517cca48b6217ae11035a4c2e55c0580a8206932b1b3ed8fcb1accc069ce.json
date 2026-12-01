@@ -1,0 +1,18 @@
+{
+ "request": {
+  "purpose": "letter:L-P0c89f347-V03",
+  "prompt": "You are a hospital gastroenterology consultant writing a clinic letter to the patient's GP. Write one realistic letter of 120-220 words in plain UK clinical style, with a salutation and sign-off. Use EVERY number, date and unit below exactly as given; do not invent any other result. Mention opinions, plans and counselling naturally. Output only the letter text.\n\nFACTS (JSON):\n{\n \"patient\": \"Mr Whitlock, age 23, ileal Crohn's disease\",\n \"visit_date\": \"19 March 2023\",\n \"treatment\": \"ustekinumab\",\n \"treatment_event\": \"switched_today\",\n \"steroid_taper\": false,\n \"symptoms\": \"active\",\n \"blood_results\": [\n  \"crp: 2.2 mg/L (collected 21 November 2022)\",\n  \"albumin: 39 g/L (collected 21 November 2022)\",\n  \"hemoglobin: 131 g/L (collected 21 November 2022)\",\n  \"platelets: 370 x10^9/L (collected 21 November 2022)\",\n  \"crp: 7.0 mg/L (collected 16 March 2023)\",\n  \"albumin: 39 g/L (collected 16 March 2023)\",\n  \"hemoglobin: 132 g/L (collected 16 March 2023)\",\n  \"platelets: 372 x10^9/L (collected 16 March 2023)\"\n ],\n \"blood_results_pending\": false,\n \"not_reported\": [],\n \"mre\": null,\n \"mre_report_awaited\": false,\n \"earlier_findings_to_mention\": [\n  \"MRE wall 7 mm, no active inflammation\"\n ],\n \"clinician_opinion\": \"stable\",\n \"opinion_style\": \"hedged\",\n \"plans\": [\n  \"continue_therapy\"\n ],\n \"counselling\": [\n  \"nsaids\",\n  \"vaccination\"\n ]\n}",
+  "model": "sshleifer/tiny-gpt2",
+  "revision": "main",
+  "params": {
+   "temperature": 0.0,
+   "max_new_tokens": 120,
+   "max_time_s": 12.0
+  }
+ },
+ "response": {
+  "text": "stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs",
+  "model": "sshleifer/tiny-gpt2",
+  "revision": "main"
+ }
+}

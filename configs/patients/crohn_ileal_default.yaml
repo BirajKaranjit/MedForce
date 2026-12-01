@@ -1,0 +1,405 @@
+# Default patient/world preset (patient_preset.v1). Every parameter names the ledger rule behind it.
+# Dynamics were calibrated against the sourced response-time ordering (see ledger R-DYN-ACTIVITY, R-IMG-LAG);
+# everything else is a labelled engineering assumption.
+schema_version: patient_preset.v1
+preset_name: crohn_ileal_default
+time_unit: day
+dynamics:
+  a_max:
+    value: 0.85
+    unit: index
+    ledger_id: R-DYN-ACTIVITY
+  a_max_sd:
+    value: 0.05
+    unit: index
+    ledger_id: R-DYN-ACTIVITY
+  gamma_per_day:
+    value: 0.002
+    unit: 1/day
+    ledger_id: R-DYN-ACTIVITY
+  kappa_per_day:
+    value: 0.0125
+    unit: 1/day
+    ledger_id: R-DYN-ACTIVITY
+  kappa_cv:
+    value: 0.25
+    unit: fraction
+    ledger_id: R-DYN-ACTIVITY
+  eta_efficacy:
+    value: 0.75
+    unit: fraction
+    ledger_id: R-DYN-ACTIVITY
+  eta_sd:
+    value: 0.08
+    unit: fraction
+    ledger_id: R-DYN-ACTIVITY
+  sigma_a_per_sqrt_day:
+    value: 0.012
+    unit: index/sqrt(day)
+    ledger_id: R-DYN-ACTIVITY
+  a0_mean:
+    value: 0.72
+    unit: index
+    ledger_id: R-DYN-ACTIVITY
+  a0_sd:
+    value: 0.08
+    unit: index
+    ledger_id: R-DYN-ACTIVITY
+  start_delay_days_max:
+    value: 10.0
+    unit: days
+    ledger_id: R-DYN-ACTIVITY
+  tau_e_days:
+    value: 14.0
+    unit: days
+    ledger_id: R-DYN-DRUG
+  tau_w_days:
+    value: 28.0
+    unit: days
+    ledger_id: R-DYN-DRUG
+  kappa_steroid_per_day:
+    value: 0.006
+    unit: 1/day
+    ledger_id: R-DYN-DRUG
+  steroid_bridge_days:
+    value: 56.0
+    unit: days
+    ledger_id: R-DYN-DRUG
+  phi_fibrosis_per_day:
+    value: 0.0012
+    unit: 1/day
+    ledger_id: R-DYN-FIBROSIS
+  f0_max:
+    value: 0.12
+    unit: index
+    ledger_id: R-DYN-FIBROSIS
+  flare_lambda0_per_day:
+    value: 0.0007
+    unit: 1/day
+    ledger_id: R-DYN-FLARE
+  flare_lambda1_per_day:
+    value: 0.0014
+    unit: 1/day
+    ledger_id: R-DYN-FLARE
+  flare_size_mean:
+    value: 0.35
+    unit: index
+    ledger_id: R-DYN-FLARE
+  flare_size_concentration:
+    value: 6.0
+    unit: dimensionless
+    ledger_id: R-DYN-FLARE
+  loss_onset_hazard_per_day:
+    value: 0.0008
+    unit: 1/day
+    ledger_id: R-DYN-LOSS
+  eta_inf:
+    value: 0.3
+    unit: fraction
+    ledger_id: R-DYN-LOSS
+  loss_decay_tau_days:
+    value: 90.0
+    unit: days
+    ledger_id: R-DYN-LOSS
+  switch_a_threshold:
+    value: 0.4
+    unit: index
+    ledger_id: R-DYN-LOSS
+  switch_persist_days:
+    value: 42.0
+    unit: days
+    ledger_id: R-DYN-LOSS
+  switch_min_day:
+    value: 120.0
+    unit: days
+    ledger_id: R-DYN-LOSS
+schedule:
+  mean_gap_days:
+    value: 120.0
+    unit: days
+    ledger_id: R-SCH-VISITS
+  gamma_shape:
+    value: 4.0
+    unit: dimensionless
+    ledger_id: R-SCH-VISITS
+  follow_up_days:
+    value: 1100.0
+    unit: days
+    ledger_id: R-SCH-VISITS
+  min_gap_days:
+    value: 21.0
+    unit: days
+    ledger_id: R-SCH-VISITS
+  followup_after_flare_prob:
+    value: 0.7
+    unit: probability
+    ledger_id: R-SCH-VISITS
+  followup_delay_min_days:
+    value: 10.0
+    unit: days
+    ledger_id: R-SCH-VISITS
+  followup_delay_max_days:
+    value: 28.0
+    unit: days
+    ledger_id: R-SCH-VISITS
+  followup_min_flare_size:
+    value: 0.12
+    unit: index
+    ledger_id: R-SCH-VISITS
+  mre_response_check_days:
+    value: 90.0
+    unit: days
+    ledger_id: R-SCH-IMAGING
+  mre_min_interval_days:
+    value: 120.0
+    unit: days
+    ledger_id: R-SCH-IMAGING
+  mre_prob_after_min:
+    value: 0.35
+    unit: probability
+    ledger_id: R-SCH-IMAGING
+  mre_long_interval_days:
+    value: 240.0
+    unit: days
+    ledger_id: R-SCH-IMAGING
+  mre_prob_after_long:
+    value: 0.6
+    unit: probability
+    ledger_id: R-SCH-IMAGING
+  mre_after_flare_prob:
+    value: 0.6
+    unit: probability
+    ledger_id: R-SCH-IMAGING
+  mre_lead_days_max:
+    value: 5.0
+    unit: days
+    ledger_id: R-SCH-IMAGING
+  mre_report_delay_days_max:
+    value: 6.0
+    unit: days
+    ledger_id: R-SCH-IMAGING
+views:
+  lab_collect_lead_days_max:
+    value: 3.0
+    unit: days
+    ledger_id: R-LAB-TIMING
+  lab_report_delay_days_max:
+    value: 3.0
+    unit: days
+    ledger_id: R-LAB-TIMING
+  missing_value_prob:
+    value: 0.03
+    unit: probability
+    ledger_id: R-LAB-TIMING
+  panel_missing_prob:
+    value: 0.02
+    unit: probability
+    ledger_id: R-LAB-TIMING
+  lab_noncanonical_unit_prob:
+    value: 0.15
+    unit: probability
+    ledger_id: R-LAB-TIMING
+  tau_crp_days:
+    value: 2.0
+    unit: days
+    ledger_id: R-LAB-CRP-KINETICS
+  crp_silent_fraction:
+    value: 0.15
+    unit: fraction
+    ledger_id: R-LAB-CRP-KINETICS
+  crp_baseline_mg_per_l:
+    value: 0.8
+    unit: mg/L
+    ledger_id: R-LAB-CRP-KINETICS
+  crp_gain:
+    value: 5.4
+    unit: 1/index
+    ledger_id: R-LAB-CRP-KINETICS
+  crp_silent_gain:
+    value: 1.0
+    unit: 1/index
+    ledger_id: R-LAB-CRP-KINETICS
+  crp_noise_logsd:
+    value: 0.25
+    unit: log units
+    ledger_id: R-LAB-CRP-KINETICS
+  crp_lod_mg_per_l:
+    value: 1.0
+    unit: mg/L
+    ledger_id: R-LAB-CRP-KINETICS
+  alb_baseline_g_per_l:
+    value: 42.0
+    unit: g/L
+    ledger_id: R-LAB-ALB-LEVEL
+  alb_gain_g_per_l:
+    value: 14.0
+    unit: g/L
+    ledger_id: R-LAB-ALB-LEVEL
+  alb_noise_sd:
+    value: 1.2
+    unit: g/L
+    ledger_id: R-LAB-ALB-LEVEL
+  alb_patient_sd:
+    value: 2.0
+    unit: g/L
+    ledger_id: R-LAB-ALB-LEVEL
+  hb_baseline_female:
+    value: 135.0
+    unit: g/L
+    ledger_id: R-LAB-HB-LEVEL
+  hb_baseline_male:
+    value: 150.0
+    unit: g/L
+    ledger_id: R-LAB-HB-LEVEL
+  hb_gain:
+    value: 35.0
+    unit: g/L
+    ledger_id: R-LAB-HB-LEVEL
+  hb_noise_sd:
+    value: 5.0
+    unit: g/L
+    ledger_id: R-LAB-HB-LEVEL
+  hb_patient_sd:
+    value: 6.0
+    unit: g/L
+    ledger_id: R-LAB-HB-LEVEL
+  plt_baseline:
+    value: 250.0
+    unit: 10^9/L
+    ledger_id: R-LAB-PLT-LEVEL
+  plt_gain:
+    value: 260.0
+    unit: 10^9/L
+    ledger_id: R-LAB-PLT-LEVEL
+  plt_noise_sd:
+    value: 25.0
+    unit: 10^9/L
+    ledger_id: R-LAB-PLT-LEVEL
+  tau_alb_days:
+    value: 21.0
+    unit: days
+    ledger_id: R-LAB-LAGS
+  tau_hb_days:
+    value: 60.0
+    unit: days
+    ledger_id: R-LAB-LAGS
+  tau_plt_days:
+    value: 10.0
+    unit: days
+    ledger_id: R-LAB-LAGS
+  albumin_bcg_bias_mean_g_per_l:
+    value: 3.5
+    unit: g/L
+    ledger_id: R-LAB-ALB-ASSAY-FORM
+  albumin_bcg_bias_low_alb_slope:
+    value: 0.15
+    unit: g/L per g/L below 40
+    ledger_id: R-LAB-ALB-ASSAY-FORM
+  albumin_bcg_bias_per_crp:
+    value: 0.02
+    unit: g/L per mg/L
+    ledger_id: R-LAB-ALB-ASSAY-FORM
+  tau_img_days:
+    value: 46.0
+    unit: days
+    ledger_id: R-IMG-LAG
+  wall_normal_mm:
+    value: 3.0
+    unit: mm
+    ledger_id: R-IMG-WALL
+  wall_gain_activity_mm:
+    value: 6.0
+    unit: mm
+    ledger_id: R-IMG-WALL
+  wall_gain_fibrosis_mm:
+    value: 4.0
+    unit: mm
+    ledger_id: R-IMG-WALL
+  wall_healed_mm:
+    value: 5.5
+    unit: mm
+    ledger_id: R-IMG-WALL
+  lumen_normal_mm:
+    value: 12.0
+    unit: mm
+    ledger_id: R-IMG-LUMEN
+  lumen_gain_fibrosis_mm:
+    value: 8.0
+    unit: mm
+    ledger_id: R-IMG-LUMEN
+  lumen_gain_activity_mm:
+    value: 2.0
+    unit: mm
+    ledger_id: R-IMG-LUMEN
+  dilatation_max_mm:
+    value: 8.0
+    unit: mm
+    ledger_id: R-IMG-DILAT
+  dilatation_f0:
+    value: 0.35
+    unit: index
+    ledger_id: R-IMG-DILAT
+  dilatation_k:
+    value: 12.0
+    unit: 1/index
+    ledger_id: R-IMG-DILAT
+  ulcer_activity_threshold:
+    value: 0.4
+    unit: index
+    ledger_id: R-IMG-ULCER
+  ulcer_max_count:
+    value: 6.0
+    unit: count
+    ledger_id: R-IMG-ULCER
+  pixel_spacing_mm:
+    value: 0.8
+    unit: mm
+    ledger_id: R-IMG-RENDER
+  image_noise_sd:
+    value: 0.025
+    unit: intensity
+    ledger_id: R-IMG-RENDER
+  wall_intensity_base:
+    value: 0.45
+    unit: intensity
+    ledger_id: R-IMG-RENDER
+  wall_intensity_oedema_gain:
+    value: 0.25
+    unit: intensity
+    ledger_id: R-IMG-RENDER
+  lumen_intensity:
+    value: 0.9
+    unit: intensity
+    ledger_id: R-IMG-RENDER
+  background_intensity:
+    value: 0.12
+    unit: intensity
+    ledger_id: R-IMG-RENDER
+  symptom_noise_sd:
+    value: 0.2
+    unit: index
+    ledger_id: R-LET-SYMPTOMS
+  symptom_mild_threshold:
+    value: 0.25
+    unit: index
+    ledger_id: R-LET-SYMPTOMS
+  symptom_active_threshold:
+    value: 0.5
+    unit: index
+    ledger_id: R-LET-SYMPTOMS
+  carry_forward_prob:
+    value: 0.4
+    unit: probability
+    ledger_id: R-LET-QUIRKS
+  carry_undated_prob:
+    value: 0.5
+    unit: probability
+    ledger_id: R-LET-QUIRKS
+  unhedged_opinion_prob:
+    value: 0.35
+    unit: probability
+    ledger_id: R-LET-QUIRKS
+  imaging_misread_severity:
+    value: 0.5
+    unit: severity
+    ledger_id: R-LET-QUIRKS

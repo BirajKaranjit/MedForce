@@ -1,0 +1,18 @@
+{
+ "request": {
+  "purpose": "letter:L-P0e76d1a3-V01",
+  "prompt": "You are a hospital gastroenterology consultant writing a clinic letter to the patient's GP. Write one realistic letter of 120-220 words in plain UK clinical style, with a salutation and sign-off. Use EVERY number, date and unit below exactly as given; do not invent any other result. Mention opinions, plans and counselling naturally. Output only the letter text.\n\nFACTS (JSON):\n{\n \"patient\": \"Ms Quintero, age 33, ileal Crohn's disease\",\n \"visit_date\": \"25 Dec 2022\",\n \"treatment\": \"adalimumab\",\n \"treatment_event\": \"none\",\n \"steroid_taper\": false,\n \"symptoms\": \"well\",\n \"blood_results\": [\n  \"crp: 83 mg/l (collected 22 Oct 2022)\",\n  \"albumin: 34 g/l (collected 22 Oct 2022)\",\n  \"hemoglobin: 107 g/l (collected 22 Oct 2022)\",\n  \"platelets: 531 x 10^9/L (collected 22 Oct 2022)\",\n  \"crp: 4.9 mg/l (collected 22 Dec 2022)\",\n  \"albumin: 38 g/l (collected 22 Dec 2022)\",\n  \"hemoglobin: 118 g/l (collected 22 Dec 2022)\",\n  \"platelets: 357 x 10^9/L (collected 22 Dec 2022)\"\n ],\n \"blood_results_pending\": false,\n \"not_reported\": [],\n \"mre\": \"MRE 22 Oct 2022: terminal ileal wall 8 mm, active inflammation, oedema marked, stricture False\",\n \"mre_report_awaited\": false,\n \"earlier_findings_to_mention\": [],\n \"clinician_opinion\": \"pleased\",\n \"opinion_style\": \"hedged\",\n \"plans\": [\n  \"continue_therapy\",\n  \"repeat_bloods\"\n ],\n \"counselling\": [\n  \"adherence\",\n  \"vaccination\"\n ]\n}",
+  "model": "sshleifer/tiny-gpt2",
+  "revision": "main",
+  "params": {
+   "temperature": 0.0,
+   "max_new_tokens": 120,
+   "max_time_s": 12.0
+  }
+ },
+ "response": {
+  "text": "factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors",
+  "model": "sshleifer/tiny-gpt2",
+  "revision": "main"
+ }
+}

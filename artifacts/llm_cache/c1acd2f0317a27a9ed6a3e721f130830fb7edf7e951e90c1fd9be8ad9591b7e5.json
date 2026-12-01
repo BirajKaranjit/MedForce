@@ -1,0 +1,18 @@
+{
+ "request": {
+  "purpose": "letter:L-P0d843829-V05",
+  "prompt": "You are a hospital gastroenterology consultant writing a clinic letter to the patient's GP. Write one realistic letter of 120-220 words in plain UK clinical style, with a salutation and sign-off. Use EVERY number, date and unit below exactly as given; do not invent any other result. Mention opinions, plans and counselling naturally. Output only the letter text.\n\nFACTS (JSON):\n{\n \"patient\": \"Mr Hargreaves, age 39, ileal Crohn's disease\",\n \"visit_date\": \"30 Jul 2023\",\n \"treatment\": \"adalimumab\",\n \"treatment_event\": \"none\",\n \"steroid_taper\": false,\n \"symptoms\": \"mild\",\n \"blood_results\": [\n  \"crp: <1 mg/l (collected 27 Jul 2023)\",\n  \"albumin: 41 g/l (collected 27 Jul 2023)\",\n  \"hemoglobin: 142 g/l (collected 27 Jul 2023)\",\n  \"platelets: 324 x 10^9/L (collected 27 Jul 2023)\"\n ],\n \"blood_results_pending\": false,\n \"not_reported\": [],\n \"mre\": null,\n \"mre_report_awaited\": false,\n \"earlier_findings_to_mention\": [],\n \"clinician_opinion\": \"pleased\",\n \"opinion_style\": \"hedged\",\n \"plans\": [\n  \"continue_therapy\",\n  \"repeat_bloods\"\n ],\n \"counselling\": [\n  \"smoking\",\n  \"vaccination\"\n ]\n}",
+  "model": "sshleifer/tiny-gpt2",
+  "revision": "main",
+  "params": {
+   "temperature": 0.0,
+   "max_new_tokens": 120,
+   "max_time_s": 12.0
+  }
+ },
+ "response": {
+  "text": "factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors factors",
+  "model": "sshleifer/tiny-gpt2",
+  "revision": "main"
+ }
+}

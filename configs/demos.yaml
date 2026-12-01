@@ -1,0 +1,37 @@
+# Scripted live-readout scenarios (demo.v1). Seeds were chosen by a search so that each scenario
+# illustrates its intended behaviour with the FROZEN checker; the expectation is regression-tested.
+# Other seeds can behave differently (see the failure list in the report).
+schema_version: demo.v1
+scenarios:
+  clean:
+    description: Clean patient with only benign quirks; nothing should be flagged.
+    profile: clean
+    seed: 7001
+    index: 0
+    forced: []
+    forced_flare_days: []
+    expect: {flagged_views: []}
+  wrong-letter:
+    description: One wrong number in a letter; the sentence is contradicted and the letter is flagged.
+    profile: clean
+    seed: 7001
+    index: 0
+    forced: [{type: letter_number_error, visit_index: 4}]
+    forced_flare_days: []
+    expect: {flagged_views: [letter]}
+  lab-shift:
+    description: Laboratory change with an albumin method shift; the checker flags the labs from the change onward.
+    profile: clean
+    seed: 7001
+    index: 0
+    forced: [{type: lab_change, visit_index: 4, variant: albumin_assay}]
+    forced_flare_days: []
+    expect: {flagged_views: [labs]}
+  flare-lag:
+    description: Genuine flare with a lagging image; views disagree for a while but no fault is raised.
+    profile: clean
+    seed: 7009
+    index: 0
+    forced: []
+    forced_flare_days: [420]
+    expect: {flagged_views: []}

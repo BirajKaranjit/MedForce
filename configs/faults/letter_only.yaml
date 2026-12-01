@@ -1,0 +1,35 @@
+# Fault profile (fault_profile.v1). Probabilities are evaluation-design choices, not clinical facts.
+schema_version: fault_profile.v1
+name: letter_only
+letter_error:
+  per_letter_prob: 0.25
+  kinds:
+    digit_swap: 0.3
+    decimal_shift: 0.3
+    proportional: 0.4
+  proportional_range:
+  - 0.15
+  - 0.6
+  imaging_target_prob: 0.25
+lab_change:
+  weights:
+    none: 0.6
+    benign: 0.4
+    albumin_assay: 0
+    hb_calibration: 0
+    crp_unit_slip: 0
+  hb_offset_range:
+  - 4.0
+  - 10.0
+  earliest_visit: 2
+  min_visits_after: 2
+image:
+  per_image_prob: 0.0
+  wrong_region_fraction: 0.3
+  severity_range:
+  - 0.05
+  - 1.0
+  artefact_weights:
+    ghost: 0.4
+    dropout: 0.4
+    banding: 0.2

@@ -1,0 +1,17 @@
+{
+ "request": {
+  "purpose": "letter:L-P05db6643-V03",
+  "prompt": "You are a hospital gastroenterology consultant writing a clinic letter to the patient's GP. Write one realistic letter of 120-220 words in plain UK clinical style, with a salutation and sign-off. Use EVERY number, date and unit below exactly as given; do not invent any other result. Mention opinions, plans and counselling naturally. Output only the letter text.\n\nFACTS (JSON):\n{\n \"patient\": \"Mr Costa, age 25, ileal Crohn's disease\",\n \"visit_date\": \"19/01/2024\",\n \"treatment\": \"adalimumab\",\n \"treatment_event\": \"none\",\n \"steroid_taper\": false,\n \"symptoms\": \"well\",\n \"blood_results\": [\n  \"crp: 0.15 mg/dl (collected 12/07/2023)\",\n  \"albumin: 45 g/l (collected 12/07/2023)\",\n  \"hemoglobin: 160 g/l (collected 12/07/2023)\",\n  \"platelets: 258 x 10^9/L (collected 12/07/2023)\"\n ],\n \"blood_results_pending\": true,\n \"not_reported\": [],\n \"mre\": \"MRE 13/07/2023: terminal ileal wall 4 mm, no active inflammation, oedema none, stricture False\",\n \"mre_report_awaited\": true,\n \"earlier_findings_to_mention\": [],\n \"clinician_opinion\": \"pleased\",\n \"opinion_style\": \"stated as fact\",\n \"plans\": [\n  \"continue_therapy\",\n  \"repeat_bloods\"\n ],\n \"counselling\": [\n  \"vaccination\"\n ]\n}",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "main",
+  "params": {
+   "temperature": 0.0,
+   "max_new_tokens": 420
+  }
+ },
+ "response": {
+  "text": "Dear [GP’s Name],\n\nI am writing to discuss my recent visit to your clinic on [Visit Date] where I have been prescribed aldarimumab for the management of ileal Crohn's disease. The treatment has been administered without any adverse reactions noted up until now.\n\nIn terms of blood results, I have collected them on [Date] and they show:\n\n- CRP: 0.15 mg/dL (Collected 12/07/2023)\n- Albumin: 45 g/L (Collected 12/07/2023)\n- Hemoglobin: 160 g/L (Collected 12/07/2023)\n- Platelets: 258 x 10^9/L (Collected 12/07/2023)\n\nThe results are within normal limits. However, there is an ongoing need for further monitoring due to the presence of oedema and stricture. It would be beneficial to schedule another blood test at a later time to ensure that the condition remains stable.\n\nRegarding the MRE report, it was received on [Date], which indicates that the disease has progressed to a terminal ileal wall of approximately 4mm in diameter, with no active inflammation, oedema, or stricture. This finding necessitates a re-evaluation of the current treatment plan.\n\nAs for earlier findings, there were no significant observations during this visit. My next steps will involve continuing the medication and possibly scheduling another blood test to monitor the progress of the disease.\n\nMy primary concern is the ongoing need for continued monitoring and the potential for the disease to progress. I am currently planning to continue with the current therapy while also considering vaccination options to prevent future infections.\n\nThank you for your understanding and guidance. I look forward to your feedback on these matters.\n\nBest regards,\n\n[Your Full Name]\n[Your Contact Information]\n[Your Specialty]\n\n[Date]",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "main"
+ }
+}

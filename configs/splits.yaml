@@ -1,0 +1,5 @@
+# Dataset layout (ADR-006). Patients never span splits; smoke is a subset of dev.
+schema_version: splits.v1
+smoke:    {seeds: [0],                                   patients_per_seed: 3,  max_letters_hint: 30}
+dev:      {seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],        patients_per_seed: 6,  max_letters_hint: 630}
+held_out: {seeds: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109], patients_per_seed: 10, max_letters_hint: 1050}

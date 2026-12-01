@@ -1,0 +1,18 @@
+{
+ "request": {
+  "purpose": "letter:L-P0abb8ac0-V07",
+  "prompt": "You are a hospital gastroenterology consultant writing a clinic letter to the patient's GP. Write one realistic letter of 120-220 words in plain UK clinical style, with a salutation and sign-off. Use EVERY number, date and unit below exactly as given; do not invent any other result. Mention opinions, plans and counselling naturally. Output only the letter text.\n\nFACTS (JSON):\n{\n \"patient\": \"Ms Lindgren, age 31, ileal Crohn's disease\",\n \"visit_date\": \"1 July 2025\",\n \"treatment\": \"adalimumab\",\n \"treatment_event\": \"none\",\n \"steroid_taper\": false,\n \"symptoms\": \"well\",\n \"blood_results\": [\n  \"crp: 2.0 mg/L (collected 19 November 2024)\",\n  \"albumin: 4.1 g/dL (collected 19 November 2024)\",\n  \"hemoglobin: 131 g/L (collected 19 November 2024)\",\n  \"platelets: 327 x10^9/L (collected 19 November 2024)\",\n  \"crp: 4.3 mg/L (collected 30 June 2025)\",\n  \"albumin: 4.1 g/dL (collected 30 June 2025)\",\n  \"hemoglobin: 132 g/L (collected 30 June 2025)\",\n  \"platelets: 363 x10^9/L (collected 30 June 2025)\"\n ],\n \"blood_results_pending\": false,\n \"not_reported\": [],\n \"mre\": \"MRE 26 June 2025: terminal ileal wall 6 mm, no active inflammation, oedema none, stricture True\",\n \"mre_report_awaited\": false,\n \"earlier_findings_to_mention\": [],\n \"clinician_opinion\": \"stricture_concern\",\n \"opinion_style\": \"stated as fact\",\n \"plans\": [\n  \"repeat_mre\",\n  \"dietitian\"\n ],\n \"counselling\": [\n  \"nsaids\",\n  \"smoking\"\n ]\n}",
+  "model": "sshleifer/tiny-gpt2",
+  "revision": "main",
+  "params": {
+   "temperature": 0.0,
+   "max_new_tokens": 120,
+   "max_time_s": 12.0
+  }
+ },
+ "response": {
+  "text": "stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs",
+  "model": "sshleifer/tiny-gpt2",
+  "revision": "main"
+ }
+}

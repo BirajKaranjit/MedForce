@@ -1,0 +1,17 @@
+{
+ "request": {
+  "purpose": "letter:L-P05db6643-V00",
+  "prompt": "You are a hospital gastroenterology consultant writing a clinic letter to the patient's GP. Write one realistic letter of 120-220 words in plain UK clinical style, with a salutation and sign-off. Use EVERY number, date and unit below exactly as given; do not invent any other result. Mention opinions, plans and counselling naturally. Output only the letter text.\n\nFACTS (JSON):\n{\n \"patient\": \"Mr Costa, age 24, ileal Crohn's disease\",\n \"visit_date\": \"19/09/2022\",\n \"treatment\": \"adalimumab\",\n \"treatment_event\": \"started_today\",\n \"steroid_taper\": false,\n \"symptoms\": \"mild\",\n \"blood_results\": [],\n \"blood_results_pending\": true,\n \"not_reported\": [],\n \"mre\": null,\n \"mre_report_awaited\": true,\n \"earlier_findings_to_mention\": [],\n \"clinician_opinion\": \"stable\",\n \"opinion_style\": \"hedged\",\n \"plans\": [\n  \"continue_therapy\"\n ],\n \"counselling\": [\n  \"adherence\"\n ]\n}",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "main",
+  "params": {
+   "temperature": 0.0,
+   "max_new_tokens": 420
+  }
+ },
+ "response": {
+  "text": "Dear [GP Name],\n\nI am writing to discuss my recent visit to your clinic for treatment of ileal Crohn's disease. I have been following up on my symptoms since yesterday, and while they have improved slightly, I still feel that there is room for improvement.\n\nThe treatment plan has been to start adalimumab today. I understand that this medication may cause some side effects, but I am willing to tolerate them if it helps me manage my condition better.\n\nIn terms of blood results, I have not received any reports yet. However, I will be monitoring these closely to ensure that any changes are appropriate.\n\nRegarding the earlier findings, I have not reported them to you yet. It would be helpful if we could discuss what might be causing these issues.\n\nAs for my adherence to the treatment plan, I am committed to continuing with it. I believe that with proper management, I can achieve a good quality of life.\n\nThank you for considering my case. Please let me know if you need any further information or assistance.\n\nBest regards,\n\n[Your Full Name]  \n[Your Contact Information]  \n[Your Hospital/GP Email Address]",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "main"
+ }
+}

@@ -1,0 +1,51 @@
+# Checker-side observation and dynamics model (ledger R-CHK-*). Deliberately coarser than, and
+# different from, the generator's parameters (ADR-003): the checker must not learn the
+# generator's habits. Every value is an engineering assumption.
+schema_version: patient_preset.v1
+preset_name: checker_model
+time_unit: day
+dynamics:
+  trans_mu:          {value: 0.35,  unit: index,      ledger_id: R-CHK-DYNAMICS}
+  trans_tau:         {value: 90.0,  unit: days,       ledger_id: R-CHK-DYNAMICS}
+  trans_sd_base:     {value: 0.03,  unit: index,      ledger_id: R-CHK-DYNAMICS}
+  trans_sd_rate:     {value: 0.10,  unit: index,      ledger_id: R-CHK-DYNAMICS}
+  trans_sd_max:      {value: 0.30,  unit: index,      ledger_id: R-CHK-DYNAMICS}
+  trans_jump_w:      {value: 0.10,  unit: probability, ledger_id: R-CHK-DYNAMICS}
+  f_inc_per_120d:    {value: 0.04,  unit: index,      ledger_id: R-CHK-DYNAMICS}
+  f_prior_mean:      {value: 0.12,  unit: index,      ledger_id: R-CHK-DYNAMICS}
+views:
+  crp_baseline:      {value: 0.9,   unit: mg/L,       ledger_id: R-CHK-LABS}
+  crp_gain:          {value: 4.8,   unit: 1/index,    ledger_id: R-CHK-LABS}
+  crp_silent_gain:   {value: 1.2,   unit: 1/index,    ledger_id: R-CHK-LABS}
+  crp_silent_w:      {value: 0.15,  unit: probability, ledger_id: R-CHK-LABS}
+  crp_sd:            {value: 0.55,  unit: log units,  ledger_id: R-CHK-LABS}
+  alb_base:          {value: 41.5,  unit: g/L,        ledger_id: R-CHK-LABS}
+  alb_gain:          {value: 12.0,  unit: g/L,        ledger_id: R-CHK-LABS}
+  alb_sd:            {value: 3.0,   unit: g/L,        ledger_id: R-CHK-LABS}
+  hb_base:           {value: 142.0, unit: g/L,        ledger_id: R-CHK-LABS}
+  hb_gain:           {value: 30.0,  unit: g/L,        ledger_id: R-CHK-LABS}
+  hb_sd:             {value: 12.0,  unit: g/L,        ledger_id: R-CHK-LABS}
+  plt_base:          {value: 255.0, unit: 10^9/L,     ledger_id: R-CHK-LABS}
+  plt_gain:          {value: 230.0, unit: 10^9/L,     ledger_id: R-CHK-LABS}
+  plt_sd:            {value: 60.0,  unit: 10^9/L,     ledger_id: R-CHK-LABS}
+  tau_crp:           {value: 3.0,   unit: days,       ledger_id: R-CHK-LAGS}
+  tau_alb:           {value: 25.0,  unit: days,       ledger_id: R-CHK-LAGS}
+  tau_hb:            {value: 50.0,  unit: days,       ledger_id: R-CHK-LAGS}
+  tau_plt:           {value: 12.0,  unit: days,       ledger_id: R-CHK-LAGS}
+  tau_img:           {value: 50.0,  unit: days,       ledger_id: R-CHK-LAGS}
+  outlier_eps:       {value: 0.08,  unit: probability, ledger_id: R-CHK-LABS}
+  outlier_scale:     {value: 3.0,   unit: sd multiple, ledger_id: R-CHK-LABS}
+  wall_base:         {value: 3.0,   unit: mm,         ledger_id: R-CHK-IMAGE}
+  wall_gain_a:       {value: 5.5,   unit: mm,         ledger_id: R-CHK-IMAGE}
+  wall_gain_f:       {value: 3.5,   unit: mm,         ledger_id: R-CHK-IMAGE}
+  wall_sd:           {value: 1.8,   unit: mm,         ledger_id: R-CHK-IMAGE}
+  oed_sd:            {value: 0.22,  unit: index,      ledger_id: R-CHK-IMAGE}
+  lumen_base:        {value: 12.5,  unit: mm,         ledger_id: R-CHK-IMAGE}
+  lumen_gain_f:      {value: 9.0,   unit: mm,         ledger_id: R-CHK-IMAGE}
+  lumen_gain_a:      {value: 1.5,   unit: mm,         ledger_id: R-CHK-IMAGE}
+  lumen_sd:          {value: 2.0,   unit: mm,         ledger_id: R-CHK-IMAGE}
+  up_base:           {value: 12.5,  unit: mm,         ledger_id: R-CHK-IMAGE}
+  up_gain:           {value: 6.0,   unit: mm,         ledger_id: R-CHK-IMAGE}
+  up_k:              {value: 10.0,  unit: 1/index,    ledger_id: R-CHK-IMAGE}
+  up_f0:             {value: 0.35,  unit: index,      ledger_id: R-CHK-IMAGE}
+  up_sd:             {value: 2.2,   unit: mm,         ledger_id: R-CHK-IMAGE}

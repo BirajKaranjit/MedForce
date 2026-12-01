@@ -1,0 +1,54 @@
+{
+ "schema_version": "render_context.v1",
+ "context_id": "L-TOY-1",
+ "patient_ref": "PTOY0001",
+ "title": "Ms",
+ "surname": "Example",
+ "age": 34,
+ "visit_date": "2024-02-14",
+ "letter_date": "2024-02-14",
+ "treatment": "adalimumab",
+ "treatment_event": "none",
+ "steroid_taper": false,
+ "symptoms": "mild",
+ "labs": [
+  {
+   "fact_id": "toy-crp",
+   "analyte": "crp",
+   "value": 6.5,
+   "qualifier": "=",
+   "unit": "mg/L",
+   "collected_on": "2024-02-12",
+   "decimals": 1
+  },
+  {
+   "fact_id": "toy-alb",
+   "analyte": "albumin",
+   "value": 37.0,
+   "qualifier": "=",
+   "unit": "g/L",
+   "collected_on": "2024-02-12",
+   "decimals": 0
+  }
+ ],
+ "labs_pending": false,
+ "missing_analytes": [],
+ "imaging": null,
+ "imaging_pending": true,
+ "carried": [],
+ "opinion": "stable",
+ "opinion_hedged": true,
+ "plans": [
+  "continue_therapy",
+  "repeat_bloods"
+ ],
+ "counselling": [
+  "adherence"
+ ],
+ "style": {
+  "clinician_id": "Example",
+  "date_format": "dmy_text",
+  "abbreviate": true,
+  "unit_style": "slash"
+ }
+}

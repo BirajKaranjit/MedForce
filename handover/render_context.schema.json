@@ -1,0 +1,412 @@
+{
+ "$defs": {
+  "Analyte": {
+   "description": "Blood markers modelled in v1 (faecal calprotectin is excluded: stool, not blood).",
+   "enum": [
+    "crp",
+    "albumin",
+    "hemoglobin",
+    "platelets"
+   ],
+   "title": "Analyte",
+   "type": "string"
+  },
+  "CarriedFact": {
+   "additionalProperties": false,
+   "description": "An earlier finding copied forward; ``present_as`` says whether its date is kept.",
+   "properties": {
+    "fact_id": {
+     "title": "Fact Id",
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "lab",
+      "imaging"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "lab": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/LabFact"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "imaging": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ImagingFact"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "original_date": {
+     "format": "date",
+     "title": "Original Date",
+     "type": "string"
+    },
+    "present_as": {
+     "enum": [
+      "dated",
+      "undated"
+     ],
+     "title": "Present As",
+     "type": "string"
+    }
+   },
+   "required": [
+    "fact_id",
+    "kind",
+    "original_date",
+    "present_as"
+   ],
+   "title": "CarriedFact",
+   "type": "object"
+  },
+  "ImagingFact": {
+   "additionalProperties": false,
+   "description": "A radiology report summary for one MRE.",
+   "properties": {
+    "fact_id": {
+     "title": "Fact Id",
+     "type": "string"
+    },
+    "acquired_on": {
+     "format": "date",
+     "title": "Acquired On",
+     "type": "string"
+    },
+    "wall_mm": {
+     "title": "Wall Mm",
+     "type": "number"
+    },
+    "active": {
+     "title": "Active",
+     "type": "boolean"
+    },
+    "oedema": {
+     "enum": [
+      "none",
+      "mild",
+      "marked"
+     ],
+     "title": "Oedema",
+     "type": "string"
+    },
+    "ulcers": {
+     "title": "Ulcers",
+     "type": "boolean"
+    },
+    "stricture": {
+     "title": "Stricture",
+     "type": "boolean"
+    },
+    "dilatation": {
+     "title": "Dilatation",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "fact_id",
+    "acquired_on",
+    "wall_mm",
+    "active",
+    "oedema",
+    "ulcers",
+    "stricture",
+    "dilatation"
+   ],
+   "title": "ImagingFact",
+   "type": "object"
+  },
+  "LabFact": {
+   "additionalProperties": false,
+   "description": "A laboratory value as the clinician will quote it (``decimals`` = digits to show).",
+   "properties": {
+    "fact_id": {
+     "title": "Fact Id",
+     "type": "string"
+    },
+    "analyte": {
+     "$ref": "#/$defs/Analyte"
+    },
+    "value": {
+     "title": "Value",
+     "type": "number"
+    },
+    "qualifier": {
+     "default": "=",
+     "enum": [
+      "=",
+      "<",
+      ">"
+     ],
+     "title": "Qualifier",
+     "type": "string"
+    },
+    "unit": {
+     "title": "Unit",
+     "type": "string"
+    },
+    "collected_on": {
+     "format": "date",
+     "title": "Collected On",
+     "type": "string"
+    },
+    "decimals": {
+     "maximum": 3,
+     "minimum": 0,
+     "title": "Decimals",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "fact_id",
+    "analyte",
+    "value",
+    "unit",
+    "collected_on",
+    "decimals"
+   ],
+   "title": "LabFact",
+   "type": "object"
+  },
+  "StyleProfile": {
+   "additionalProperties": false,
+   "description": "Per-clinician writing conventions.",
+   "properties": {
+    "clinician_id": {
+     "title": "Clinician Id",
+     "type": "string"
+    },
+    "date_format": {
+     "enum": [
+      "dmy_text",
+      "dmy_short",
+      "dmy_slash",
+      "iso",
+      "ordinal"
+     ],
+     "title": "Date Format",
+     "type": "string"
+    },
+    "abbreviate": {
+     "title": "Abbreviate",
+     "type": "boolean"
+    },
+    "unit_style": {
+     "enum": [
+      "slash",
+      "lower",
+      "words"
+     ],
+     "title": "Unit Style",
+     "type": "string"
+    }
+   },
+   "required": [
+    "clinician_id",
+    "date_format",
+    "abbreviate",
+    "unit_style"
+   ],
+   "title": "StyleProfile",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "description": "Everything needed to write one clinic letter.",
+ "properties": {
+  "schema_version": {
+   "const": "render_context.v1",
+   "default": "render_context.v1",
+   "title": "Schema Version",
+   "type": "string"
+  },
+  "context_id": {
+   "title": "Context Id",
+   "type": "string"
+  },
+  "patient_ref": {
+   "title": "Patient Ref",
+   "type": "string"
+  },
+  "title": {
+   "enum": [
+    "Mr",
+    "Ms"
+   ],
+   "title": "Title",
+   "type": "string"
+  },
+  "surname": {
+   "title": "Surname",
+   "type": "string"
+  },
+  "age": {
+   "title": "Age",
+   "type": "integer"
+  },
+  "visit_date": {
+   "format": "date",
+   "title": "Visit Date",
+   "type": "string"
+  },
+  "letter_date": {
+   "format": "date",
+   "title": "Letter Date",
+   "type": "string"
+  },
+  "treatment": {
+   "enum": [
+    "none",
+    "adalimumab",
+    "ustekinumab"
+   ],
+   "title": "Treatment",
+   "type": "string"
+  },
+  "treatment_event": {
+   "default": "none",
+   "enum": [
+    "none",
+    "started_today",
+    "switched_today"
+   ],
+   "title": "Treatment Event",
+   "type": "string"
+  },
+  "steroid_taper": {
+   "default": false,
+   "title": "Steroid Taper",
+   "type": "boolean"
+  },
+  "symptoms": {
+   "enum": [
+    "well",
+    "mild",
+    "active"
+   ],
+   "title": "Symptoms",
+   "type": "string"
+  },
+  "labs": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/LabFact"
+   },
+   "title": "Labs",
+   "type": "array"
+  },
+  "labs_pending": {
+   "default": false,
+   "title": "Labs Pending",
+   "type": "boolean"
+  },
+  "missing_analytes": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/Analyte"
+   },
+   "title": "Missing Analytes",
+   "type": "array"
+  },
+  "imaging": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/ImagingFact"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null
+  },
+  "imaging_pending": {
+   "default": false,
+   "title": "Imaging Pending",
+   "type": "boolean"
+  },
+  "carried": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/CarriedFact"
+   },
+   "title": "Carried",
+   "type": "array"
+  },
+  "opinion": {
+   "enum": [
+    "pleased",
+    "concerned",
+    "flare_suspected",
+    "stable",
+    "stricture_concern"
+   ],
+   "title": "Opinion",
+   "type": "string"
+  },
+  "opinion_hedged": {
+   "default": true,
+   "title": "Opinion Hedged",
+   "type": "boolean"
+  },
+  "plans": {
+   "default": [],
+   "items": {
+    "enum": [
+     "repeat_bloods",
+     "repeat_mre",
+     "switch_therapy",
+     "continue_therapy",
+     "colonoscopy",
+     "dietitian"
+    ],
+    "type": "string"
+   },
+   "title": "Plans",
+   "type": "array"
+  },
+  "counselling": {
+   "default": [],
+   "items": {
+    "enum": [
+     "nsaids",
+     "smoking",
+     "adherence",
+     "vaccination"
+    ],
+    "type": "string"
+   },
+   "title": "Counselling",
+   "type": "array"
+  },
+  "style": {
+   "$ref": "#/$defs/StyleProfile"
+  }
+ },
+ "required": [
+  "context_id",
+  "patient_ref",
+  "title",
+  "surname",
+  "age",
+  "visit_date",
+  "letter_date",
+  "treatment",
+  "symptoms",
+  "opinion",
+  "style"
+ ],
+ "title": "RenderContext",
+ "type": "object"
+}

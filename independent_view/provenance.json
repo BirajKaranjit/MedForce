@@ -1,0 +1,10 @@
+{
+ "bundle_sha256": "a64802a4e5d53b6bda91fcc4d40c525ebeffed156af10873f94694ec95d95df2",
+ "author": "GitHub Copilot fallback author",
+ "model_or_person": "GPT-5.3-Codex",
+ "transcript": "independent_view/external/transcript.txt",
+ "transcript_sha256": "572c0ff1c144e9367c0269838bb81ccfeb253cf843c09e6d32dfb751b2961205",
+ "renderer_sha256": "bcfd8daaed61e020d1ac9e224c790279033146db16f1fc7c0de8be53a5280d7d",
+ "recorded_at": "2026-11-30T14:58:51.742952+00:00",
+ "independent": true
+}

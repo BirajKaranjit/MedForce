@@ -1,0 +1,978 @@
+# Rule/source ledger (ledger.v1). SOURCED_RULE entries are verified (secondary or primary); everything else is a labelled assumption.
+# Dynamics gamma/kappa and tau_img were calibrated to the sourced anti-TNF response-time ordering; see tools/calibrate.py.
+schema_version: ledger.v1
+entries:
+- rule_id: R-SRC-ANTI-TNF-TIMING
+  view: latent
+  variable: ordering and rough size of response times under anti-TNF therapy
+  equation: 'mean weeks to target: clinical response 2-4, clinical remission 4-6, CRP normalisation 9, calprotectin decrease 11, endoscopic healing
+    17'
+  tag: SOURCED_RULE
+  source:
+    citation: 'Srinivasan AR. Treat to target in Crohn''s disease: a practical guide for clinicians. World J Gastroenterol 2024;30(1):50-69. doi:10.3748/wjg.v30.i1.50'
+    url: https://www.wjgnet.com/1007-9327/tables/v30/i1/50.htm
+    location: Table 1 (anti-TNF row; all five values cite the review's reference 4)
+    source_type: review
+    supports: Under anti-TNF therapy, biochemical normalisation precedes endoscopic healing; CRP about 9 weeks, endoscopic healing about 17 weeks
+      (means, 'a guide' only per the table footnote).
+  verification:
+    status: verified_secondary
+    verified_on: 2026-11-21
+    method: Table 1 read in full from the publisher page; the primary study behind reference 4 has not been read
+  assumptions:
+  - Means, not distributions; no variance is given, so spread across patients is an assumption.
+  parameters:
+  - name: anchors.crp_normalisation_weeks
+    value: 9
+    unit: weeks
+    rationale: Table 1, anti-TNF
+  - name: anchors.calprotectin_decrease_weeks
+    value: 11
+    unit: weeks
+    rationale: Table 1, anti-TNF
+  - name: anchors.endoscopic_healing_weeks
+    value: 17
+    unit: weeks
+    rationale: Table 1, anti-TNF
+  uncertainty: Review-level source; adalimumab 12 wk and infliximab 24 wk for endoscopic healing show wide spread.
+  tests:
+  - planned:test_simulated_lag_ordering_matches_anchors
+- rule_id: R-SRC-STRIDE2-TARGETS
+  view: latent
+  variable: definition of biochemical remission and healing targets
+  equation: 'biomarker normalisation: CRP below upper limit of normal and faecal calprotectin below 250 ug/g; transmural healing is adjunctive
+    with no consensus definition'
+  tag: SOURCED_RULE
+  source:
+    citation: STRIDE-II recommendations as tabulated in Srinivasan 2024 (World J Gastroenterol 30(1):50-69), Table 2
+    url: https://www.wjgnet.com/1007-9327/tables/v30/i1/50.htm
+    location: Table 2 (STRIDE-II endorsed targets, Crohn's disease)
+    source_type: guideline
+    supports: CRP below the upper limit of normal is the endorsed biomarker target; transmural healing assessed by imaging has no agreed definition
+      yet.
+  verification:
+    status: verified_secondary
+    verified_on: 2026-11-21
+    method: Table 2 read from a review; the STRIDE-II paper itself (Gastroenterology 2021, PubMed 33359090) could not be fetched
+  parameters: []
+  uncertainty: Consensus targets; upper limit of normal is laboratory-specific.
+  tests:
+  - planned:test_letter_remission_anchor
+- rule_id: R-LAB-ALB-ASSAY-SRC
+  view: labs
+  variable: albumin assay bias between dye-binding methods
+  equation: BCG is positively biased vs capillary zone electrophoresis; BCP agrees with it; bias grows at low albumin and correlates with CRP
+    and alpha-1-globulin
+  tag: SOURCED_RULE
+  source:
+    citation: 'Garcia Moreira V et al. Overestimation of albumin measured by bromocresol green vs bromocresol purple method: influence of acute-phase
+      globulins. Lab Med 2018 (PMID 29790973)'
+    url: https://read.qxmd.com/read/29790973/overestimation-of-albumin-measured-by-bromocresol-green-vs-bromocresol-purple-method-influence-of-acute-phase-globulins
+    location: Abstract (results and conclusion)
+    source_type: method_study
+    supports: In 165 samples BCG read about 3.5 g/L above electrophoresis while BCP was within 1 g/L; bias was larger at lower albumin and tracked
+      CRP (r about 0.73).
+  verification:
+    status: verified_primary
+    verified_on: 2026-11-21
+    method: Abstract of the primary paper read; full text not read
+  assumptions:
+  - 'One laboratory, one analyser pair, 165 samples: magnitudes are platform-specific.'
+  parameters:
+  - name: study.bcg_minus_cze_mean_g_per_l
+    value: 3.54
+    unit: g/L
+    rationale: reported mean bias of BCG vs CZE
+  uncertainty: Abstract-level; slopes and intercepts not available.
+  tests:
+  - planned:test_assay_shift_depends_on_albumin_level
+- rule_id: R-DYN-ACTIVITY
+  view: latent
+  variable: inflammatory activity A
+  equation: dA = [gamma*(A_max - A) - kappa*eta(t)*E(t)*A - kappa_s*S(t)*A] dt + sigma*dW + flare jumps, clipped to [0,1]
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - Untreated disease drifts toward a high-activity set-point; drug removal acts proportionally to current activity.
+  - gamma and kappa were calibrated to the sourced mean time to CRP normalisation (about 9 weeks); the functional form and all other values are
+    placeholders.
+  parameters:
+  - name: dynamics.a_max
+    value: 0.85
+    unit: index
+    rationale: 'placeholder: high-activity set-point'
+  - name: dynamics.a_max_sd
+    value: 0.05
+    unit: index
+    rationale: placeholder inter-patient spread
+  - name: dynamics.gamma_per_day
+    value: 0.002
+    unit: 1/day
+    rationale: slow untreated drift; calibrated so median CRP normalisation is about 63 d (9 wk, R-SRC-ANTI-TNF-TIMING)
+  - name: dynamics.kappa_per_day
+    value: 0.0125
+    unit: 1/day
+    rationale: calibrated so median CRP normalisation is about 63 d (9 wk, R-SRC-ANTI-TNF-TIMING)
+  - name: dynamics.kappa_cv
+    value: 0.25
+    unit: fraction
+    rationale: placeholder inter-patient response heterogeneity
+  - name: dynamics.eta_efficacy
+    value: 0.75
+    unit: fraction
+    rationale: 'placeholder: partial response'
+  - name: dynamics.eta_sd
+    value: 0.08
+    unit: fraction
+    rationale: placeholder
+  - name: dynamics.sigma_a_per_sqrt_day
+    value: 0.012
+    unit: index/sqrt(day)
+    rationale: placeholder process noise
+  - name: dynamics.a0_mean
+    value: 0.72
+    unit: index
+    rationale: 'placeholder: moderate-to-severe at presentation'
+  - name: dynamics.a0_sd
+    value: 0.08
+    unit: index
+    rationale: placeholder
+  - name: dynamics.start_delay_days_max
+    value: 10.0
+    unit: days
+    rationale: placeholder delay between presentation and drug start
+  uncertainty: 'High: a transparent mechanistic simulator, not a validated clinical model.'
+  tests:
+  - tests/unit/test_sim.py::test_calibration_matches_sourced_anchors
+- rule_id: R-DYN-DRUG
+  view: latent
+  variable: drug exposure E and steroid bridge
+  equation: E(t) = 1 - exp(-(t - t_start)/tau_E) on drug; decays with tau_w after stopping; steroid bridge adds -kappa_s*S*A for a fixed period
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - First-order build-up and washout; no pharmacokinetic model.
+  parameters:
+  - name: dynamics.tau_e_days
+    value: 14.0
+    unit: days
+    rationale: placeholder response delay
+  - name: dynamics.tau_w_days
+    value: 28.0
+    unit: days
+    rationale: placeholder washout
+  - name: dynamics.kappa_steroid_per_day
+    value: 0.006
+    unit: 1/day
+    rationale: placeholder steroid bridge effect
+  - name: dynamics.steroid_bridge_days
+    value: 56.0
+    unit: days
+    rationale: placeholder bridge duration
+  uncertainty: High.
+  tests:
+  - tests/unit/test_sim.py::test_drug_exposure_rises_and_activity_falls
+- rule_id: R-DYN-FIBROSIS
+  view: latent
+  variable: fibrostenotic burden F
+  equation: dF = phi*A*(1 - F) dt ; F never decreases
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - Fibrosis accrues in proportion to cumulative inflammation and is irreversible under medical therapy (simplification; not verified).
+  parameters:
+  - name: dynamics.phi_fibrosis_per_day
+    value: 0.0012
+    unit: 1/day
+    rationale: 'placeholder: F near 0.3 after about 3 years at a typical mean activity of about 0.25'
+  - name: dynamics.f0_max
+    value: 0.12
+    unit: index
+    rationale: placeholder maximum initial fibrosis
+  uncertainty: High.
+  tests:
+  - tests/unit/test_sim.py::test_fibrosis_is_monotone_and_bounded
+  candidate_sources:
+  - citation: Foti PV et al. Medicina 2021 (inflammation and fibrosis coexist in most surgical strictures)
+    url: https://doaj.org/article/5ee067bb3a5e4b2dbf60048dac89fd68
+    location: not read (search snippet only)
+    source_type: primary_paper
+    supports: 'unverified: inflammation and fibrosis coexist in strictures; pre-stenotic dilatation tracks fibrosis'
+- rule_id: R-DYN-FLARE
+  view: latent
+  variable: genuine flares
+  equation: flare jumps ~ Bernoulli(lambda0 + lambda1*(1 - E*eta/eta0)) per day; size ~ Beta with the given mean; A += size*(1 - A)
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - Flare rate rises when protection is low. No relapse-rate source read.
+  parameters:
+  - name: dynamics.flare_lambda0_per_day
+    value: 0.0007
+    unit: 1/day
+    rationale: placeholder background rate
+  - name: dynamics.flare_lambda1_per_day
+    value: 0.0014
+    unit: 1/day
+    rationale: placeholder extra rate when unprotected
+  - name: dynamics.flare_size_mean
+    value: 0.35
+    unit: index
+    rationale: placeholder
+  - name: dynamics.flare_size_concentration
+    value: 6.0
+    unit: dimensionless
+    rationale: placeholder Beta concentration
+  uncertainty: High.
+  tests:
+  - tests/unit/test_sim.py::test_flares_occur_and_raise_activity
+- rule_id: R-DYN-LOSS
+  view: latent
+  variable: secondary loss of response and drug switch
+  equation: after an exponential onset time eta decays toward eta_inf; if A stays above a threshold for a persistence window after a minimum time,
+    switch to second line (new eta, no loss)
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - Loss of response is modelled so that a switch to second-line therapy is clinically motivated; the switch rule uses true A as a proxy for the
+    clinician's judgement. No source read.
+  parameters:
+  - name: dynamics.loss_onset_hazard_per_day
+    value: 0.0008
+    unit: 1/day
+    rationale: placeholder
+  - name: dynamics.eta_inf
+    value: 0.3
+    unit: fraction
+    rationale: placeholder residual efficacy
+  - name: dynamics.loss_decay_tau_days
+    value: 90.0
+    unit: days
+    rationale: placeholder
+  - name: dynamics.switch_a_threshold
+    value: 0.4
+    unit: index
+    rationale: placeholder clinical trigger for switching
+  - name: dynamics.switch_persist_days
+    value: 42.0
+    unit: days
+    rationale: placeholder
+  - name: dynamics.switch_min_day
+    value: 120.0
+    unit: days
+    rationale: placeholder minimum time on first drug before switching
+  uncertainty: High.
+  tests:
+  - tests/unit/test_sim.py::test_some_patients_switch_to_second_line
+- rule_id: R-SCH-VISITS
+  view: schedule
+  variable: visit dates
+  equation: gaps ~ Gamma(shape, mean/shape) days with a minimum gap; extra follow-up visit 10-28 days after flares; fixed follow-up window
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - Irregular visits roughly every 4 months over about 3 years (ADR-006). No real follow-up data read.
+  parameters:
+  - name: schedule.mean_gap_days
+    value: 120.0
+    unit: days
+    rationale: dataset sizing (ADR-006)
+  - name: schedule.gamma_shape
+    value: 4.0
+    unit: dimensionless
+    rationale: moderate irregularity
+  - name: schedule.follow_up_days
+    value: 1100.0
+    unit: days
+    rationale: about 3 years
+  - name: schedule.min_gap_days
+    value: 21.0
+    unit: days
+    rationale: no two scheduled visits closer than 3 weeks
+  - name: schedule.followup_after_flare_prob
+    value: 0.7
+    unit: probability
+    rationale: denser follow-up after flares
+  - name: schedule.followup_delay_min_days
+    value: 10.0
+    unit: days
+    rationale: placeholder
+  - name: schedule.followup_delay_max_days
+    value: 28.0
+    unit: days
+    rationale: placeholder
+  - name: schedule.followup_min_flare_size
+    value: 0.12
+    unit: index
+    rationale: flares smaller than this do not trigger an extra visit
+  uncertainty: Medium.
+  tests:
+  - tests/unit/test_schedule.py::test_visits_are_irregular_and_ordered
+- rule_id: R-SCH-IMAGING
+  view: schedule
+  variable: MRE scheduling and reporting
+  equation: baseline scan; one response-assessment scan about 150 d after drug start; later scans with interval-dependent probability; reports
+    available 1-6 days after acquisition
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - Scan frequency and reporting delay are placeholders.
+  parameters:
+  - name: schedule.mre_response_check_days
+    value: 90.0
+    unit: days
+    rationale: one response-assessment scan about 3 months after drug start (while healing is still catching up)
+  - name: schedule.mre_min_interval_days
+    value: 120.0
+    unit: days
+    rationale: placeholder
+  - name: schedule.mre_prob_after_min
+    value: 0.35
+    unit: probability
+    rationale: 'placeholder: about 4 scans per patient'
+  - name: schedule.mre_long_interval_days
+    value: 240.0
+    unit: days
+    rationale: placeholder
+  - name: schedule.mre_prob_after_long
+    value: 0.6
+    unit: probability
+    rationale: placeholder
+  - name: schedule.mre_after_flare_prob
+    value: 0.6
+    unit: probability
+    rationale: clinicians often image after a flare (when the image is most likely to lag)
+  - name: schedule.mre_lead_days_max
+    value: 5.0
+    unit: days
+    rationale: scan acquired up to 5 days before the visit
+  - name: schedule.mre_report_delay_days_max
+    value: 6.0
+    unit: days
+    rationale: report available 1-6 days after the scan
+  uncertainty: Medium.
+  tests:
+  - tests/unit/test_schedule.py::test_imaging_schedule
+- rule_id: R-LAB-TIMING
+  view: labs
+  variable: blood draw and reporting timing; missingness; unit format
+  equation: collected 0-3 d before the visit; reported 0-3 d later; analyte-level and panel-level missingness; some laboratories report in mg/dL
+    or g/dL
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - All values are placeholders; delayed results and non-canonical unit labels are deliberate benign quirks.
+  parameters:
+  - name: views.lab_collect_lead_days_max
+    value: 3.0
+    unit: days
+    rationale: bloods drawn up to 3 days before the visit
+  - name: views.lab_report_delay_days_max
+    value: 3.0
+    unit: days
+    rationale: results reported 0-3 days after collection
+  - name: views.missing_value_prob
+    value: 0.03
+    unit: probability
+    rationale: single analyte not reported
+  - name: views.panel_missing_prob
+    value: 0.02
+    unit: probability
+    rationale: whole panel missing
+  - name: views.lab_noncanonical_unit_prob
+    value: 0.15
+    unit: probability
+    rationale: a laboratory reports CRP, albumin or haemoglobin in mg/dL or g/dL (benign unit-format quirk)
+  uncertainty: Medium.
+  tests:
+  - tests/unit/test_labs.py::test_timing_missingness_and_units
+- rule_id: R-LAB-CRP-KINETICS
+  view: labs
+  variable: CRP response to disease activity
+  equation: CRP = crp0*exp(g*m_crp)*lognormal noise with dm/dt = (A - m)/tau_crp ; CRP-silent patients use a much smaller gain; values below the
+    limit are censored
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - CRP follows activity with a lag of a few days; 2 days is a placeholder.
+  - The 15% CRP-silent share is taken from an unverified snippet.
+  parameters:
+  - name: views.tau_crp_days
+    value: 2.0
+    unit: days
+    rationale: short lag consistent with a half-life of about a day (unverified)
+  - name: views.crp_silent_fraction
+    value: 0.15
+    unit: fraction
+    rationale: unverified snippet value
+  - name: views.crp_baseline_mg_per_l
+    value: 0.8
+    unit: mg/L
+    rationale: placeholder healthy baseline
+  - name: views.crp_gain
+    value: 5.4
+    unit: 1/index
+    rationale: 'placeholder: CRP about 60 mg/L at A=0.8'
+  - name: views.crp_silent_gain
+    value: 1.0
+    unit: 1/index
+    rationale: 'placeholder: CRP-silent patients barely respond'
+  - name: views.crp_noise_logsd
+    value: 0.25
+    unit: log units
+    rationale: placeholder biological plus analytic variation
+  - name: views.crp_lod_mg_per_l
+    value: 1.0
+    unit: mg/L
+    rationale: placeholder reporting limit
+  uncertainty: Medium; to be replaced by a verified value when the source is read.
+  tests:
+  - tests/unit/test_labs.py::test_crp_silent_patients_barely_respond
+  candidate_sources:
+  - citation: Cappello M, Morreale GC. The role of laboratory tests in Crohn's disease. Clin Med Insights Gastroenterol 2016 (PMC4991576)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4991576
+    location: not read (publisher blocked automated access); half-life about 19 h and about 15% non-responders seen only in a search snippet
+    source_type: review
+    supports: 'unverified: CRP half-life and share of patients who do not mount a CRP response'
+- rule_id: R-LAB-ALB-LEVEL
+  view: labs
+  variable: albumin (negative acute-phase protein)
+  equation: alb = alb0 - gain*m_alb + patient offset + noise (BCP-equivalent scale)
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - Level, gain and noise are placeholders.
+  parameters:
+  - name: views.alb_baseline_g_per_l
+    value: 42.0
+    unit: g/L
+    rationale: placeholder (BCP-equivalent scale)
+  - name: views.alb_gain_g_per_l
+    value: 14.0
+    unit: g/L
+    rationale: 'placeholder: albumin about 31 g/L at A=0.8'
+  - name: views.alb_noise_sd
+    value: 1.2
+    unit: g/L
+    rationale: placeholder
+  - name: views.alb_patient_sd
+    value: 2.0
+    unit: g/L
+    rationale: placeholder between-patient spread
+  uncertainty: High.
+  tests:
+  - tests/unit/test_labs.py::test_albumin_falls_with_activity
+- rule_id: R-LET-SYMPTOMS
+  view: letter
+  variable: symptom statement in letters
+  equation: 'symptom_score = A_true + N(0, sd): well below the mild threshold, active above the active threshold'
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - 'Clinician-knowledge model (documented): the clinician sees the patient, so symptoms depend on true activity, but only loosely. Placeholders.'
+  parameters:
+  - name: views.symptom_noise_sd
+    value: 0.2
+    unit: index
+    rationale: 'clinician-knowledge model: symptoms follow true activity only loosely'
+  - name: views.symptom_mild_threshold
+    value: 0.25
+    unit: index
+    rationale: placeholder
+  - name: views.symptom_active_threshold
+    value: 0.5
+    unit: index
+    rationale: placeholder
+  uncertainty: High.
+  tests:
+  - tests/unit/test_letters.py::test_symptoms_follow_activity_loosely
+- rule_id: R-LET-QUIRKS
+  view: letter
+  variable: benign letter quirks and opinions
+  equation: copy-forward of earlier findings (dated or undated), hedged vs asserted opinions, misreading of artefact-degraded scans
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - Probabilities are placeholders chosen so quirks occur often enough to be tested.
+  parameters:
+  - name: views.carry_forward_prob
+    value: 0.4
+    unit: probability
+    rationale: a letter copies an earlier finding forward
+  - name: views.carry_undated_prob
+    value: 0.5
+    unit: probability
+    rationale: a copied-forward finding is presented without its date (temporally stale quirk)
+  - name: views.unhedged_opinion_prob
+    value: 0.35
+    unit: probability
+    rationale: the clinician states disease status as fact rather than as an opinion
+  - name: views.imaging_misread_severity
+    value: 0.5
+    unit: severity
+    rationale: dropout artefacts at or above this severity are misread as thin wall
+  uncertainty: Medium.
+  tests:
+  - tests/unit/test_letters.py::test_carried_forward_and_pending_results
+- rule_id: R-LAB-HB-LEVEL
+  view: labs
+  variable: haemoglobin
+  equation: Hb = Hb0(sex) - gain*m_hb + patient offset + noise
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - Placeholders; slowest marker.
+  parameters:
+  - name: views.hb_baseline_female
+    value: 135.0
+    unit: g/L
+    rationale: placeholder
+  - name: views.hb_baseline_male
+    value: 150.0
+    unit: g/L
+    rationale: placeholder
+  - name: views.hb_gain
+    value: 35.0
+    unit: g/L
+    rationale: placeholder
+  - name: views.hb_noise_sd
+    value: 5.0
+    unit: g/L
+    rationale: placeholder
+  - name: views.hb_patient_sd
+    value: 6.0
+    unit: g/L
+    rationale: placeholder
+  uncertainty: High.
+  tests:
+  - tests/unit/test_labs.py::test_haemoglobin_is_slow
+- rule_id: R-LAB-PLT-LEVEL
+  view: labs
+  variable: platelets (reactive)
+  equation: plt = plt0 + gain*m_plt + noise
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - Placeholders.
+  parameters:
+  - name: views.plt_baseline
+    value: 250.0
+    unit: 10^9/L
+    rationale: placeholder
+  - name: views.plt_gain
+    value: 260.0
+    unit: 10^9/L
+    rationale: placeholder reactive thrombocytosis
+  - name: views.plt_noise_sd
+    value: 25.0
+    unit: 10^9/L
+    rationale: placeholder
+  uncertainty: High.
+  tests:
+  - tests/unit/test_labs.py::test_platelets_rise_with_activity
+- rule_id: R-LAB-LAGS
+  view: labs
+  variable: albumin, haemoglobin and platelet lags behind activity
+  equation: dm_v/dt = (A - m_v)/tau_v
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - No source read for these lags. Ordering (platelets faster than albumin faster than haemoglobin) is a plausibility assumption.
+  parameters:
+  - name: views.tau_alb_days
+    value: 21.0
+    unit: days
+    rationale: placeholder
+  - name: views.tau_hb_days
+    value: 60.0
+    unit: days
+    rationale: 'placeholder: slow marker'
+  - name: views.tau_plt_days
+    value: 10.0
+    unit: days
+    rationale: 'placeholder: reactive marker'
+  uncertainty: High.
+  tests:
+  - tests/unit/test_labs.py::test_lag_ordering
+- rule_id: R-LAB-ALB-ASSAY-FORM
+  view: labs
+  variable: albumin reported by a BCG laboratory versus a BCP laboratory
+  equation: alb_bcg = alb_bcp + b0 + b1*max(0, 40 - alb_bcp) + b2*crp ; a lab change BCG to BCP removes this bias
+  tag: ENGINEERING_ASSUMPTION
+  candidate_sources:
+  - citation: Ann Clin Biochem 2015, doi:10.1177/0004563215599560 (reported a BCG to BCP laboratory change of about -6 g/L)
+    url: https://sage.cnpereading.com/doi/10.1177/0004563215599560
+    location: not read (only seen in a search snippet)
+    source_type: method_study
+    supports: 'unverified: size of a real BCG to BCP laboratory switch'
+  assumptions:
+  - Direction and the ~3.5 g/L mean come from R-LAB-ALB-ASSAY-SRC; the linear form and slopes b1, b2 are invented to produce a level- and inflammation-dependent
+    bias.
+  - Slopes are not sourced; they must not be reported as clinical facts.
+  parameters:
+  - name: views.albumin_bcg_bias_mean_g_per_l
+    value: 3.5
+    unit: g/L
+    rationale: rounded from the sourced 3.54 g/L mean
+  - name: views.albumin_bcg_bias_low_alb_slope
+    value: 0.15
+    unit: g/L per g/L below 40
+    rationale: assumed so bias is larger at low albumin (direction sourced, size not)
+  - name: views.albumin_bcg_bias_per_crp
+    value: 0.02
+    unit: g/L per mg/L
+    rationale: assumed so bias rises with inflammation (direction sourced, size not)
+  uncertainty: 'High: functional form is an assumption; sensitivity analysis planned.'
+  tests:
+  - tests/unit/test_labs.py::test_albumin_assay_bias_depends_on_level_and_crp
+- rule_id: R-IMG-LAG
+  view: image
+  variable: lag of image features behind disease activity
+  equation: dm_img/dt = (A - m_img)/tau_img ; tau_img calibrated so median wall normalisation (wall <= wall_healed) after drug start falls near
+    the sourced endoscopic-healing time
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - 'Imaging is assumed to lag like endoscopic healing (about 17 weeks vs 9 for CRP). That equivalence is an assumption: transmural healing has
+    no consensus definition.'
+  parameters:
+  - name: views.tau_img_days
+    value: 46.0
+    unit: days
+    rationale: calibrated so median wall normalisation (wall at most 5.5 mm) is about 119 d (17 wk)
+  uncertainty: High.
+  tests:
+  - tests/unit/test_sim.py::test_calibration_matches_sourced_anchors
+- rule_id: R-IMG-WALL
+  view: image
+  variable: ileal wall thickness
+  equation: wall_mm = w0 + a*m_img + b*F
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - Wall thickness loads on both inflammation and fibrosis (direction from unverified snippets; coefficients invented).
+  parameters:
+  - name: views.wall_normal_mm
+    value: 3.0
+    unit: mm
+    rationale: placeholder normal ileal wall
+  - name: views.wall_gain_activity_mm
+    value: 6.0
+    unit: mm
+    rationale: placeholder
+  - name: views.wall_gain_fibrosis_mm
+    value: 4.0
+    unit: mm
+    rationale: placeholder
+  - name: views.wall_healed_mm
+    value: 5.5
+    unit: mm
+    rationale: definition of image normalisation used for calibration (no consensus exists)
+  uncertainty: High.
+  tests:
+  - tests/unit/test_image.py::test_wall_follows_mapping
+  candidate_sources:
+  - citation: MRE literature (PMC10476777; Foti 2021; Sakai 2024 review)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10476777
+    location: not read (search snippets only)
+    source_type: review
+    supports: 'unverified: MaRIA combines wall thickness, enhancement, oedema, ulcers; wall thickness and oedema also associate with fibrosis'
+- rule_id: R-IMG-LUMEN
+  view: image
+  variable: minimum lumen diameter at the stricture
+  equation: lumen_min_mm = L0 - c*F - d*m_img
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - Narrowing driven mainly by F (assumption).
+  parameters:
+  - name: views.lumen_normal_mm
+    value: 12.0
+    unit: mm
+    rationale: placeholder
+  - name: views.lumen_gain_fibrosis_mm
+    value: 8.0
+    unit: mm
+    rationale: placeholder narrowing at F=1
+  - name: views.lumen_gain_activity_mm
+    value: 2.0
+    unit: mm
+    rationale: placeholder narrowing from oedema
+  uncertainty: High.
+  tests:
+  - tests/unit/test_image.py::test_lumen_narrows_with_fibrosis
+- rule_id: R-IMG-DILAT
+  view: image
+  variable: pre-stenotic dilatation
+  equation: upstream_lumen_mm = L0 + D*sigmoid(k*(F - F0))
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - Dilatation tracks F (direction from an unverified snippet).
+  parameters:
+  - name: views.dilatation_max_mm
+    value: 8.0
+    unit: mm
+    rationale: placeholder
+  - name: views.dilatation_f0
+    value: 0.35
+    unit: index
+    rationale: placeholder
+  - name: views.dilatation_k
+    value: 12.0
+    unit: 1/index
+    rationale: placeholder
+  uncertainty: High.
+  tests:
+  - tests/unit/test_image.py::test_dilatation_needs_fibrosis
+- rule_id: R-IMG-ULCER
+  view: image
+  variable: mucosal ulcers (dark notches)
+  equation: n_ulcers = round(max_count*(m_img - thr)/(1 - thr)) for m_img above the threshold
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - Placeholder.
+  parameters:
+  - name: views.ulcer_activity_threshold
+    value: 0.4
+    unit: index
+    rationale: placeholder
+  - name: views.ulcer_max_count
+    value: 6.0
+    unit: count
+    rationale: placeholder
+  uncertainty: High.
+  tests:
+  - tests/unit/test_image.py::test_ulcers_need_activity
+- rule_id: R-IMG-RENDER
+  view: image
+  variable: rendering conventions
+  equation: schematic T2-like coronal image, 192x96 px, fluid bright, wall intermediate (brighter with oedema), background dark; deterministic
+    numpy drawing plus Gaussian noise
+  tag: IMPLEMENTATION_CHOICE
+  parameters:
+  - name: views.pixel_spacing_mm
+    value: 0.8
+    unit: mm
+    rationale: rendering choice
+  - name: views.image_noise_sd
+    value: 0.025
+    unit: intensity
+    rationale: rendering choice
+  - name: views.wall_intensity_base
+    value: 0.45
+    unit: intensity
+    rationale: 'rendering choice (schematic T2: wall intermediate)'
+  - name: views.wall_intensity_oedema_gain
+    value: 0.25
+    unit: intensity
+    rationale: rendering choice (oedema brightens wall)
+  - name: views.lumen_intensity
+    value: 0.9
+    unit: intensity
+    rationale: rendering choice (fluid bright)
+  - name: views.background_intensity
+    value: 0.12
+    unit: intensity
+    rationale: rendering choice (dark)
+  uncertainty: 'Not clinical: a schematic, not an MRI simulator.'
+  tests:
+  - tests/unit/test_image.py::test_render_is_deterministic
+- rule_id: R-CHK-DYNAMICS
+  view: checker
+  variable: checker dynamics prior over A and F
+  equation: A_now ~ mixture of Gaussian reversion toward a long-run mean (sd grows with the gap) and a uniform jump; F non-decreasing exponential
+    increments
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - Checker-side prior; values are coarse engineering assumptions, intentionally not copied from the generator, with inflated uncertainty.
+  parameters:
+  - name: dynamics.trans_mu
+    value: 0.35
+    unit: index
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: dynamics.trans_tau
+    value: 90.0
+    unit: days
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: dynamics.trans_sd_base
+    value: 0.03
+    unit: index
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: dynamics.trans_sd_rate
+    value: 0.1
+    unit: index
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: dynamics.trans_sd_max
+    value: 0.3
+    unit: index
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: dynamics.trans_jump_w
+    value: 0.1
+    unit: probability
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: dynamics.f_inc_per_120d
+    value: 0.04
+    unit: index
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: dynamics.f_prior_mean
+    value: 0.12
+    unit: index
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  uncertainty: High.
+  tests:
+  - tests/unit/test_checker.py::test_state_estimate_tracks_truth_on_clean_data
+- rule_id: R-CHK-LABS
+  view: checker
+  variable: checker observation model for blood markers
+  equation: ln CRP ~ N(c0 + g*m, sd) with a CRP-silent mixture; other markers linear in m; heavy-tailed outlier component
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - Checker-side prior; values are coarse engineering assumptions, intentionally not copied from the generator, with inflated uncertainty.
+  parameters:
+  - name: views.crp_baseline
+    value: 0.9
+    unit: mg/L
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.crp_gain
+    value: 4.8
+    unit: 1/index
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.crp_silent_gain
+    value: 1.2
+    unit: 1/index
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.crp_silent_w
+    value: 0.15
+    unit: probability
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.crp_sd
+    value: 0.55
+    unit: log units
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.alb_base
+    value: 41.5
+    unit: g/L
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.alb_gain
+    value: 12.0
+    unit: g/L
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.alb_sd
+    value: 3.0
+    unit: g/L
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.hb_base
+    value: 142.0
+    unit: g/L
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.hb_gain
+    value: 30.0
+    unit: g/L
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.hb_sd
+    value: 12.0
+    unit: g/L
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.plt_base
+    value: 255.0
+    unit: 10^9/L
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.plt_gain
+    value: 230.0
+    unit: 10^9/L
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.plt_sd
+    value: 60.0
+    unit: 10^9/L
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.outlier_eps
+    value: 0.08
+    unit: probability
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.outlier_scale
+    value: 3.0
+    unit: sd multiple
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  uncertainty: High.
+  tests:
+  - tests/unit/test_checker.py::test_state_estimate_tracks_truth_on_clean_data
+- rule_id: R-CHK-LAGS
+  view: checker
+  variable: checker observation-delay time constants
+  equation: m_v = w_v*A_now + (1 - w_v)*A_prev with w_v = 1 - exp(-gap/tau_v)
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - Checker-side prior; values are coarse engineering assumptions, intentionally not copied from the generator, with inflated uncertainty.
+  parameters:
+  - name: views.tau_crp
+    value: 3.0
+    unit: days
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.tau_alb
+    value: 25.0
+    unit: days
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.tau_hb
+    value: 50.0
+    unit: days
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.tau_plt
+    value: 12.0
+    unit: days
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.tau_img
+    value: 50.0
+    unit: days
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  uncertainty: High.
+  tests:
+  - tests/unit/test_checker.py::test_state_estimate_tracks_truth_on_clean_data
+- rule_id: R-CHK-IMAGE
+  view: checker
+  variable: checker observation model for image measurements
+  equation: wall ~ N(w0 + a*m + b*F_hat, sd); oedema ~ N(m, sd); lumen_min and upstream lumen inform F
+  tag: ENGINEERING_ASSUMPTION
+  assumptions:
+  - Checker-side prior; values are coarse engineering assumptions, intentionally not copied from the generator, with inflated uncertainty.
+  parameters:
+  - name: views.wall_base
+    value: 3.0
+    unit: mm
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.wall_gain_a
+    value: 5.5
+    unit: mm
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.wall_gain_f
+    value: 3.5
+    unit: mm
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.wall_sd
+    value: 1.8
+    unit: mm
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.oed_sd
+    value: 0.22
+    unit: index
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.lumen_base
+    value: 12.5
+    unit: mm
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.lumen_gain_f
+    value: 9.0
+    unit: mm
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.lumen_gain_a
+    value: 1.5
+    unit: mm
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.lumen_sd
+    value: 2.0
+    unit: mm
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.up_base
+    value: 12.5
+    unit: mm
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.up_gain
+    value: 6.0
+    unit: mm
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.up_k
+    value: 10.0
+    unit: 1/index
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.up_f0
+    value: 0.35
+    unit: index
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  - name: views.up_sd
+    value: 2.2
+    unit: mm
+    rationale: checker prior, coarser than and different from the generator's value (ADR-003)
+  uncertainty: High.
+  tests:
+  - tests/unit/test_checker.py::test_state_estimate_tracks_truth_on_clean_data

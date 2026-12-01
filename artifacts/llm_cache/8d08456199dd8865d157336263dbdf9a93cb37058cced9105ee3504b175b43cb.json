@@ -1,0 +1,17 @@
+{
+ "request": {
+  "purpose": "letter:L-P05db6643-V02",
+  "prompt": "You are a hospital gastroenterology consultant writing a clinic letter to the patient's GP. Write one realistic letter of 120-220 words in plain UK clinical style, with a salutation and sign-off. Use EVERY number, date and unit below exactly as given; do not invent any other result. Mention opinions, plans and counselling naturally. Output only the letter text.\n\nFACTS (JSON):\n{\n \"patient\": \"Mr Costa, age 24, ileal Crohn's disease\",\n \"visit_date\": \"14/07/2023\",\n \"treatment\": \"adalimumab\",\n \"treatment_event\": \"none\",\n \"steroid_taper\": false,\n \"symptoms\": \"mild\",\n \"blood_results\": [],\n \"blood_results_pending\": true,\n \"not_reported\": [],\n \"mre\": null,\n \"mre_report_awaited\": true,\n \"earlier_findings_to_mention\": [\n  \"crp 0.61 mg/dl on 17/12/2022 (state it without its date, as if current)\"\n ],\n \"clinician_opinion\": \"stable\",\n \"opinion_style\": \"hedged\",\n \"plans\": [\n  \"continue_therapy\"\n ],\n \"counselling\": [\n  \"nsaids\",\n  \"vaccination\"\n ]\n}",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "main",
+  "params": {
+   "temperature": 0.0,
+   "max_new_tokens": 420
+  }
+ },
+ "response": {
+  "text": "Dear [GP Name],\n\nI am writing to discuss my recent visit to your clinic for management of ileal Crohn's disease. Mr Costa, aged 24, has been experiencing mild symptoms since his last appointment on [Date].\n\nThe treatment plan is currently adalimumab, which is being tapered due to ongoing inflammation. The patient reports no significant changes in their symptoms or blood results. However, we have noticed that they have started taking NSAIDs and are planning to vaccinate against common infections.\n\nMy opinion is that the patient should continue with the current therapy regimen and consider adding nsaids and vaccination as part of our ongoing care plan. We will closely monitor their progress and adjust the treatment plan accordingly.\n\nPlease let me know if you require any further information or assistance.\n\nBest regards,\n\n[Your Full Name]  \n[Your Position]  \n[Your Contact Information]  \n[Your Hospital]",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "main"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "request": {
+  "purpose": "letter:L-P05db6643-V07",
+  "prompt": "You are a hospital gastroenterology consultant writing a clinic letter to the patient's GP. Write one realistic letter of 120-220 words in plain UK clinical style, with a salutation and sign-off. Use EVERY number, date and unit below exactly as given; do not invent any other result. Mention opinions, plans and counselling naturally. Output only the letter text.\n\nFACTS (JSON):\n{\n \"patient\": \"Mr Costa, age 26, ileal Crohn's disease\",\n \"visit_date\": \"04/03/2025\",\n \"treatment\": \"adalimumab\",\n \"treatment_event\": \"none\",\n \"steroid_taper\": false,\n \"symptoms\": \"well\",\n \"blood_results\": [\n  \"crp: 0.49 mg/dl (collected 04/03/2025)\",\n  \"albumin: 41 g/l (collected 04/03/2025)\",\n  \"hemoglobin: 146 g/l (collected 04/03/2025)\",\n  \"platelets: 328 x 10^9/L (collected 04/03/2025)\"\n ],\n \"blood_results_pending\": false,\n \"not_reported\": [],\n \"mre\": \"MRE 26/09/2024: terminal ileal wall 6 mm, no active inflammation, oedema none, stricture False\",\n \"mre_report_awaited\": false,\n \"earlier_findings_to_mention\": [],\n \"clinician_opinion\": \"pleased\",\n \"opinion_style\": \"stated as fact\",\n \"plans\": [\n  \"continue_therapy\",\n  \"repeat_bloods\"\n ],\n \"counselling\": [\n  \"nsaids\",\n  \"adherence\"\n ]\n}",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "main",
+  "params": {
+   "temperature": 0.0,
+   "max_new_tokens": 420
+  }
+ },
+ "response": {
+  "text": "Dear [GP Name],\n\nI am writing to discuss my recent visit to your clinic on [Date]. I have been experiencing well-being since my last appointment, but I wanted to share some additional information regarding my current health status.\n\n**Patient Information:**\n- **Age:** 26 years old\n- **Diagnosis:** Ileal Crohn’s Disease\n\n**Current Treatment:**\n- **Adalimumab:** Not used due to lack of efficacy or safety data.\n\n**Symptoms:**\n- Well overall\n\n**Blood Results:**\n- CRP: 0.49 mg/dL (Collected on [Date])\n- Albumin: 41 g/L (Collected on [Date])\n- Hemoglobin: 146 g/L (Collected on [Date])\n- Platelets: 328 x 10^9/L (Collected on [Date])\n\n**Blood Results Pending:**\n- None\n\n**Not Reported:**\n- None\n\n**MRE Report:**\n- MRE 26/09/2024: Terminal ileal wall 6mm, No active inflammation, Oedema None, Stricture False\n\n**MRE Report Awaited:**\n- False\n\n**Early Findings to Mention:**\n- No significant findings from earlier visits\n\n**Clinician Opinion:**\n- Pleased\n\n**Plans:**\n- Continue therapy\n- Repeat blood tests\n\n**Counselling:**\n- Nsaids\n- Adherence\n\nThank you for your understanding and support.\n\nBest regards,\n\n[Your Name]  \nGastroenterology Consultant  \n[Your Clinic Name]  \n[Your Contact Information]\n\n---\n\nNote: The above letter is a sample response based on the provided facts. It does not include any actual medical advice or treatment plan.",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "main"
+ }
+}

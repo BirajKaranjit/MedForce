@@ -1,0 +1,17 @@
+{
+ "request": {
+  "purpose": "letter:L-P05db6643-V09",
+  "prompt": "You are a hospital gastroenterology consultant writing a clinic letter to the patient's GP. Write one realistic letter of 120-220 words in plain UK clinical style, with a salutation and sign-off. Use EVERY number, date and unit below exactly as given; do not invent any other result. Mention opinions, plans and counselling naturally. Output only the letter text.\n\nFACTS (JSON):\n{\n \"patient\": \"Mr Costa, age 26, ileal Crohn's disease\",\n \"visit_date\": \"10/08/2025\",\n \"treatment\": \"ustekinumab\",\n \"treatment_event\": \"switched_today\",\n \"steroid_taper\": false,\n \"symptoms\": \"mild\",\n \"blood_results\": [\n  \"crp: 0.64 mg/dl (collected 27/05/2025)\",\n  \"albumin: 43 g/l (collected 27/05/2025)\",\n  \"hemoglobin: 131 g/l (collected 27/05/2025)\",\n  \"crp: 0.48 mg/dl (collected 09/08/2025)\",\n  \"albumin: 40 g/l (collected 09/08/2025)\",\n  \"hemoglobin: 144 g/l (collected 09/08/2025)\",\n  \"platelets: 329 x 10^9/L (collected 09/08/2025)\"\n ],\n \"blood_results_pending\": false,\n \"not_reported\": [],\n \"mre\": null,\n \"mre_report_awaited\": false,\n \"earlier_findings_to_mention\": [],\n \"clinician_opinion\": \"pleased\",\n \"opinion_style\": \"stated as fact\",\n \"plans\": [\n  \"continue_therapy\",\n  \"repeat_bloods\"\n ],\n \"counselling\": [\n  \"nsaids\",\n  \"smoking\"\n ]\n}",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "main",
+  "params": {
+   "temperature": 0.0,
+   "max_new_tokens": 420
+  }
+ },
+ "response": {
+  "text": "Dear [GP's Name],\n\nI am writing to discuss my recent visit to your clinic for treatment of ileal Crohn's disease. I have been following up on my symptoms since the start of my treatment, and I am pleased to report that my blood tests have returned to normal levels.\n\nThe ustekinumab treatment has been effective in managing my Crohn's disease symptoms. However, I would like to mention that I have been tapering my steroid use due to concerns about potential side effects. My blood results show that I am now at a lower CRP level, indicating a reduction in inflammation.\n\nIn terms of my current medications, I am continuing to take my prescribed NSAIDs and smoking cessation advice from my doctor. I am also encouraged to continue monitoring my platelet count and follow-up appointments if needed.\n\nI hope this information is helpful. Please let me know if you need any further details or assistance.\n\nBest regards,\n\n[Your Full Name]  \n[Your Contact Information]  \n[Date]",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "main"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "request": {
+  "purpose": "letter:L-P05db6643-V05",
+  "prompt": "You are a hospital gastroenterology consultant writing a clinic letter to the patient's GP. Write one realistic letter of 120-220 words in plain UK clinical style, with a salutation and sign-off. Use EVERY number, date and unit below exactly as given; do not invent any other result. Mention opinions, plans and counselling naturally. Output only the letter text.\n\nFACTS (JSON):\n{\n \"patient\": \"Mr Costa, age 25, ileal Crohn's disease\",\n \"visit_date\": \"10 June 2024\",\n \"treatment\": \"adalimumab\",\n \"treatment_event\": \"none\",\n \"steroid_taper\": false,\n \"symptoms\": \"mild\",\n \"blood_results\": [\n  \"crp: 0.15 mg/dL (collected 28 March 2024)\",\n  \"albumin: 44 g/L (collected 28 March 2024)\",\n  \"hemoglobin: 147 g/L (collected 28 March 2024)\",\n  \"platelets: 277 x10^9/L (collected 28 March 2024)\"\n ],\n \"blood_results_pending\": true,\n \"not_reported\": [],\n \"mre\": null,\n \"mre_report_awaited\": false,\n \"earlier_findings_to_mention\": [],\n \"clinician_opinion\": \"pleased\",\n \"opinion_style\": \"hedged\",\n \"plans\": [\n  \"continue_therapy\",\n  \"repeat_bloods\"\n ],\n \"counselling\": [\n  \"nsaids\"\n ]\n}",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "main",
+  "params": {
+   "temperature": 0.0,
+   "max_new_tokens": 420
+  }
+ },
+ "response": {
+  "text": "Dear [GP’s Name],\n\nI am writing to discuss my recent visit to your clinic on [Visit Date] where I have been prescribed aldarmitabes for my ileal Crohn's disease. The treatment has been ongoing without any significant side effects noted so far.\n\nThe initial blood results show that my CRP is at 0.15 mg/dL, albumin levels are 44 g/L, hemoglobin is 147 g/L, and platelet count is 277 x10^9/L. These findings suggest an improvement in my condition but it is important to monitor these parameters closely.\n\nRegarding the blood results pending, I will continue monitoring them regularly. Additionally, I plan to repeat my blood tests every month until I can make further adjustments to my medication regimen.\n\nIn terms of my earlier findings, there were no significant changes or concerns mentioned. However, it would be beneficial to review these findings periodically to ensure they remain within acceptable limits.\n\nAs for my current medications, I am currently taking nsaids such as omeprazole and pantoprazole. My GP has advised me to continue with these medications while continuing with aldarmitabes.\n\nMy next steps will depend on the outcomes of my blood test results. If the CRP remains low and the albumin levels improve, I may consider reducing my dose of aldarmitabes. If the CRP continues to rise or if the albumin levels fall, I may need to increase the dosage of aldarmitabes.\n\nOverall, I am pleased with my response to the treatment and look forward to continued progress in managing my Crohn's disease.\n\nThank you for your attention to this matter.\n\nBest regards,\n\n[Your Full Name]\n[Your Contact Information]\n[Your Specialty]\n\n[Date]",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "main"
+ }
+}

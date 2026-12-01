@@ -1,0 +1,18 @@
+{
+ "request": {
+  "purpose": "letter:L-P0d843829-V06",
+  "prompt": "You are a hospital gastroenterology consultant writing a clinic letter to the patient's GP. Write one realistic letter of 120-220 words in plain UK clinical style, with a salutation and sign-off. Use EVERY number, date and unit below exactly as given; do not invent any other result. Mention opinions, plans and counselling naturally. Output only the letter text.\n\nFACTS (JSON):\n{\n \"patient\": \"Mr Hargreaves, age 39, ileal Crohn's disease\",\n \"visit_date\": \"2 Jan 2024\",\n \"treatment\": \"adalimumab\",\n \"treatment_event\": \"none\",\n \"steroid_taper\": false,\n \"symptoms\": \"mild\",\n \"blood_results\": [\n  \"crp: <1 mg/l (collected 30 Dec 2023)\",\n  \"albumin: 37 g/l (collected 30 Dec 2023)\",\n  \"hemoglobin: 147 g/l (collected 30 Dec 2023)\",\n  \"platelets: 298 x 10^9/L (collected 30 Dec 2023)\"\n ],\n \"blood_results_pending\": false,\n \"not_reported\": [],\n \"mre\": null,\n \"mre_report_awaited\": false,\n \"earlier_findings_to_mention\": [\n  \"crp <1 mg/l on 27 Jul 2023\"\n ],\n \"clinician_opinion\": \"pleased\",\n \"opinion_style\": \"stated as fact\",\n \"plans\": [\n  \"continue_therapy\",\n  \"repeat_bloods\"\n ],\n \"counselling\": [\n  \"adherence\",\n  \"vaccination\"\n ]\n}",
+  "model": "sshleifer/tiny-gpt2",
+  "revision": "main",
+  "params": {
+   "temperature": 0.0,
+   "max_new_tokens": 120,
+   "max_time_s": 12.0
+  }
+ },
+ "response": {
+  "text": "stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs stairs",
+  "model": "sshleifer/tiny-gpt2",
+  "revision": "main"
+ }
+}
