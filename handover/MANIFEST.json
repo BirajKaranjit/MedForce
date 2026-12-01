@@ -1,11 +1,11 @@
 {
  "files": {
-  "PROMPT.md": "cf10266576855f84294488d0853c9c4bec05e057af75dc2860ae50591d75d6a4",
-  "README_FOR_AUTHOR.md": "ee39385dbf5761b6796af96033201cfaf406c136afbd82ad5af44e863c93b717",
-  "letters_out.schema.json": "cf41d927bb141b27bc0b7a4e826ab1bc0352002dbb395bab0056fc6f55ccb107",
-  "render_context.schema.json": "6f958afbc23b49bb4c953c128dcd5f6ec77253e91a58d53182573609502ff01f",
-  "toy_context_1.json": "e7ce37ff19700206bab67482c54d312683ba3afaa6361100444533e3f7a58c00",
-  "toy_context_2.json": "72590a5e994da9b678d7b614662f337151eb1c05b8cdfed24c46453e3a221995"
+  "PROMPT.md": "2b6f9545b4b645ddd8364e929cf7cdc369faeb490fe966dfbf2ddf468ef5dcca",
+  "README_FOR_AUTHOR.md": "07804e7625306eef313be1f64b0caea933cba94333cde34c8e7b9b02881ef89e",
+  "letters_out.schema.json": "2afb99a204e8d6a79f42b2b767c9211d811de59a1b4ebfee96c6dcc60b3d6379",
+  "render_context.schema.json": "328d5dc535248f656d9f8a5e9d083a246272c522db496f5fd8dfa080de7a2381",
+  "toy_context_1.json": "f069f2e297dc349ab483b252b4547a3cfad8cddcaf5925816d126a841ed22da0",
+  "toy_context_2.json": "95d2a3494048a48b894681d55403fc9c16cad6987cc6d541e5c60800d3f52bb9"
  },
- "bundle_sha256": "a64802a4e5d53b6bda91fcc4d40c525ebeffed156af10873f94694ec95d95df2"
+ "bundle_sha256": "c52378529293ecbf7698d7cced04b0554b4c16c24a88b144710412c644d78c0e"
 }
