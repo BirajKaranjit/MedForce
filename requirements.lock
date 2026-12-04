@@ -18,7 +18,7 @@ ruff==0.17.6
 sortedcontainers==2.4.0
 types-PyYAML==6.0.12.20261113
 typing-inspection==0.4.5
-typing_extensions==4.21.0
+typing_extensions==4.16.0
 
 # Optional Hugging Face/local-model dependencies are pinned separately in
 # requirements-hf.lock so the default Docker and offline replay stay lightweight.
