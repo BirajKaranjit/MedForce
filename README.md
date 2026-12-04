@@ -214,27 +214,6 @@ From `results/held_out/report_T.md`:
 
 These are synthetic-data results, not clinical performance estimates.
 
-## Live readout changes
-
-```powershell
-# Try a different seed
-m3v demo --scenario lab-shift --seed 7010
-
-# Change the image lag
-m3v demo --scenario flare-lag --set views.tau_img_days=150
-
-# Force a fault
-m3v simulate --split smoke --out runs/x --limit 3 --force letter_number_error:4
-m3v simulate --split smoke --out runs/x --limit 3 --force lab_change:4:albumin_assay
-m3v simulate --split smoke --out runs/x --limit 3 --force image_artefact:2
-
-# Recheck a live cohort
-m3v check-run --run-dir runs/x
-m3v evaluate --run-dir runs/x
-```
-
-Do not rerun held-out evaluation after checker changes unless the checker is re-tuned on dev data and frozen again.
-
 ## Independent Part 4 letters
 
 Clean-room handover tooling is included, but a genuine independent run requires real provenance.
