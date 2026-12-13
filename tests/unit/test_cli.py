@@ -84,6 +84,108 @@ def test_simulate_check_run_evaluate_report(tmp_path: Path) -> None:
     assert (tmp_path / "run" / "results" / "report_T.md").is_file()
 
 
+def test_generate_views_accepts_patients_folder_and_letters_jsonl(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    run = tmp_path / "run"
+    assert main(["simulate", "--split", "smoke", "--out", str(run), "--limit", "1"]) == 0
+    contexts_path = run / "contexts.jsonl"
+    assert main(
+        [
+            "export-contexts",
+            "--run-dir",
+            str(run / "patients"),
+            "--out",
+            str(contexts_path),
+        ]
+    ) == 0
+    assert contexts_path.is_file()
+    patient_dir = next((run / "patients").iterdir())
+    contexts = json.loads((patient_dir / "context" / "contexts.json").read_text(encoding="utf-8"))
+    letters_path = tmp_path / "letters.jsonl"
+    letters_path.write_text(
+        "".join(
+            json.dumps({"context_id": context["context_id"], "text": "Independent test letter."}) + "\n"
+            for context in contexts
+        ),
+        encoding="utf-8",
+    )
+
+    assert main(
+        [
+            "generate-views",
+            "--run-dir",
+            str(run / "patients"),
+            "--renderer",
+            "external_file",
+            "--letters",
+            str(letters_path),
+        ]
+    ) == 0
+    assert (patient_dir / "observed_H" / "bundle.json").is_file()
+    assert "ingested" in capsys.readouterr().out
+
+
+def test_generate_views_requires_letters_jsonl_for_external_file(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (tmp_path / "patients").mkdir()
+    assert main(
+        [
+            "generate-views",
+            "--run-dir",
+            str(tmp_path),
+            "--renderer",
+            "external_file",
+        ]
+    ) == 2
+    assert "--letters is required" in capsys.readouterr().err
+
+
+def test_generate_views_wizard_explains_external_file_inputs(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    import main as launcher
+
+    values = iter(["", "runs/demo", "runs/demo/letters_I.jsonl", ""])
+    monkeypatch.setattr("builtins.input", lambda _prompt="": next(values))
+    args = launcher._prompt_for_arguments(
+        "generate-views", launcher._command_parsers()["generate-views"]
+    )
+    prompts = capsys.readouterr().out
+    assert args == [
+        "--run-dir",
+        "runs/demo",
+        "--renderer",
+        "external_file",
+        "--name",
+        "I",
+        "--letters",
+        "runs/demo/letters_I.jsonl",
+    ]
+    assert "Simulation already created the built-in letters" in prompts
+    assert "run export-contexts" in prompts
+    assert "do not enter renderer.py as a choice" in prompts
+    assert "Press Enter to use the default." in prompts
+
+
+def test_argument_wizard_shows_numbered_choices_and_default(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    import main as launcher
+
+    values = iter(["", "runs/demo", "", "", "", "", ""])
+    monkeypatch.setattr("builtins.input", lambda _prompt="": next(values))
+    args = launcher._prompt_for_arguments(
+        "simulate", launcher._command_parsers()["simulate"]
+    )
+    prompts = capsys.readouterr().out
+    assert args[:4] == ["--split", "smoke", "--out", "runs/demo"]
+    assert "1. smoke (default)" in prompts
+    assert "Press Enter to use the default." in prompts
+    assert "Folder where generated patient data and run metadata will be written." in prompts
+
+
 def test_check_run_accepts_patient_or_observed_directory(
     tmp_path: Path,
     sample_bundle: ObservedBundle,

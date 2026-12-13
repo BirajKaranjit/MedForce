@@ -226,7 +226,10 @@ m3v export-contexts --run-dir runs/held_part4 --out contexts.jsonl
 
 Send `handover/` and `contexts.jsonl` to the independent author. Send no hidden truth, source code, seeds or checker design.
 
-Ingest the returned JSON Lines file:
+Simulation already creates the built-in template letters (`observed_T`). `generate-views`
+is an optional later step that adds a second set of letters from another renderer. For an
+external renderer, run its Python script first to turn exported contexts into a letters
+JSON Lines file; pass that JSONL output to `--letters`, not the renderer script itself:
 
 ```powershell
 m3v generate-views --run-dir runs/held_part4 --renderer external_file --letters independent_letters.jsonl --name I

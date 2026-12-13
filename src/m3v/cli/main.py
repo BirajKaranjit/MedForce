@@ -279,7 +279,18 @@ def _cmd_handover(args: argparse.Namespace) -> int:
 def _cmd_export_contexts(args: argparse.Namespace) -> int:
     from m3v.independent import export_contexts
 
-    print(f"export-contexts: {export_contexts(Path(args.run_dir), Path(args.out))} public contexts written to {args.out}")
+    run = Path(args.run_dir)
+    if run.name == "patients":
+        run = run.parent
+    if not (run / "patients").is_dir():
+        print(
+            f"export-contexts: {args.run_dir!r} is not a generated run folder "
+            "or its patients/ folder; expected a folder containing patients/.",
+            file=sys.stderr,
+        )
+        return 2
+    count = export_contexts(run, Path(args.out))
+    print(f"export-contexts: {count} public contexts written to {args.out}")
     return 0
 
 
@@ -288,8 +299,35 @@ def _cmd_generate_views(args: argparse.Namespace) -> int:
     from m3v.orchestrate import hf_letters
 
     run = Path(args.run_dir)
+    if run.name == "patients":
+        run = run.parent
+    if not (run / "patients").is_dir():
+        print(
+            f"generate-views: {args.run_dir!r} is not a generated run folder "
+            "or its patients/ folder; expected a folder containing patients/.",
+            file=sys.stderr,
+        )
+        return 2
     if args.renderer == "external_file":
-        rep = ingest_external(run, Path(args.letters), args.name)
+        if not args.letters:
+            print(
+                "generate-views: --letters is required with --renderer external_file; "
+                "provide the JSONL file produced by running the external renderer.",
+                file=sys.stderr,
+            )
+            return 2
+        letters = Path(args.letters)
+        if not letters.is_file():
+            print(f"generate-views: letters JSONL file not found: {letters}", file=sys.stderr)
+            return 2
+        if letters.suffix.lower() != ".jsonl":
+            print(
+                f"generate-views: expected a .jsonl output file, not {letters.name!r}; "
+                "run the renderer.py script first to create the letters file.",
+                file=sys.stderr,
+            )
+            return 2
+        rep = ingest_external(run, letters, args.name)
         print(
             f"generate-views: ingested {rep['letters']} letters as observed_{args.name}; {len(rep['altered_numbers'])} letters with altered numbers"
         )
