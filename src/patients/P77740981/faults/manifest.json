@@ -1,0 +1,100 @@
+{
+ "faults": [
+  {
+   "active_visit_ids": [
+    "P77740981-V00"
+   ],
+   "fault_id": "P77740981-F00",
+   "fault_type": "image_artefact",
+   "parameters": {
+    "kind": "ghost"
+   },
+   "patient_id": "P77740981",
+   "severity": 0.7464270402766988,
+   "view": "image"
+  },
+  {
+   "active_visit_ids": [
+    "P77740981-V00"
+   ],
+   "fault_id": "P77740981-F01",
+   "fault_type": "letter_number_error",
+   "parameters": {
+    "kind": "decimal_shift",
+    "original": 115.0,
+    "shown": 1150.0,
+    "target": "hemoglobin"
+   },
+   "patient_id": "P77740981",
+   "severity": 2.302585092994046,
+   "view": "letter"
+  },
+  {
+   "active_visit_ids": [
+    "P77740981-V06"
+   ],
+   "fault_id": "P77740981-F02",
+   "fault_type": "letter_number_error",
+   "parameters": {
+    "kind": "proportional",
+    "original": 43.0,
+    "shown": 21.0,
+    "target": "albumin"
+   },
+   "patient_id": "P77740981",
+   "severity": 0.7166776779701395,
+   "view": "letter"
+  }
+ ],
+ "genuine_changes": [],
+ "patient_id": "P77740981",
+ "quirks": [
+  {
+   "kind": "benign_lab_change",
+   "visit_ids": [
+    "P77740981-V04",
+    "P77740981-V05",
+    "P77740981-V06",
+    "P77740981-V07",
+    "P77740981-V08"
+   ]
+  },
+  {
+   "kind": "copied_forward_undated",
+   "visit_ids": [
+    "P77740981-V01"
+   ]
+  },
+  {
+   "kind": "copied_forward_undated",
+   "visit_ids": [
+    "P77740981-V02"
+   ]
+  },
+  {
+   "kind": "copied_forward_dated",
+   "visit_ids": [
+    "P77740981-V03"
+   ]
+  },
+  {
+   "kind": "copied_forward_undated",
+   "visit_ids": [
+    "P77740981-V04"
+   ]
+  },
+  {
+   "kind": "delayed_result",
+   "visit_ids": [
+    "P77740981-V05"
+   ]
+  },
+  {
+   "kind": "missing_result",
+   "visit_ids": [
+    "P77740981-V06"
+   ]
+  }
+ ],
+ "schema_version": "fault_manifest.v1"
+}

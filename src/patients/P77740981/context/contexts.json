@@ -1,0 +1,735 @@
+[
+ {
+  "age": 43,
+  "carried": [],
+  "context_id": "L-P77740981-V00",
+  "counselling": [],
+  "imaging": null,
+  "imaging_pending": true,
+  "labs": [
+   {
+    "analyte": "crp",
+    "collected_on": "2022-08-21",
+    "decimals": 0,
+    "fact_id": "P77740981-V00-crp",
+    "qualifier": "=",
+    "unit": "mg/L",
+    "value": 22.0
+   },
+   {
+    "analyte": "albumin",
+    "collected_on": "2022-08-21",
+    "decimals": 0,
+    "fact_id": "P77740981-V00-albumin",
+    "qualifier": "=",
+    "unit": "g/L",
+    "value": 41.0
+   },
+   {
+    "analyte": "hemoglobin",
+    "collected_on": "2022-08-21",
+    "decimals": 0,
+    "fact_id": "P77740981-V00-hemoglobin",
+    "qualifier": "=",
+    "unit": "g/L",
+    "value": 1150.0
+   },
+   {
+    "analyte": "platelets",
+    "collected_on": "2022-08-21",
+    "decimals": 0,
+    "fact_id": "P77740981-V00-platelets",
+    "qualifier": "=",
+    "unit": "10^9/L",
+    "value": 391.0
+   }
+  ],
+  "labs_pending": false,
+  "letter_date": "2022-08-21",
+  "missing_analytes": [],
+  "opinion": "flare_suspected",
+  "opinion_hedged": false,
+  "patient_ref": "P77740981",
+  "plans": [
+   "repeat_bloods",
+   "switch_therapy"
+  ],
+  "schema_version": "render_context.v1",
+  "steroid_taper": false,
+  "style": {
+   "abbreviate": true,
+   "clinician_id": "Aldridge",
+   "date_format": "dmy_text",
+   "unit_style": "slash"
+  },
+  "surname": "Nowak",
+  "symptoms": "active",
+  "title": "Ms",
+  "treatment": "adalimumab",
+  "treatment_event": "started_today",
+  "visit_date": "2022-08-21"
+ },
+ {
+  "age": 43,
+  "carried": [
+   {
+    "fact_id": "P77740981-V01-cf",
+    "imaging": null,
+    "kind": "lab",
+    "lab": {
+     "analyte": "crp",
+     "collected_on": "2022-08-21",
+     "decimals": 0,
+     "fact_id": "P77740981-V00-crp",
+     "qualifier": "=",
+     "unit": "mg/L",
+     "value": 22.0
+    },
+    "original_date": "2022-08-21",
+    "present_as": "undated"
+   }
+  ],
+  "context_id": "L-P77740981-V01",
+  "counselling": [
+   "smoking"
+  ],
+  "imaging": {
+   "acquired_on": "2022-08-21",
+   "active": true,
+   "dilatation": false,
+   "fact_id": "P77740981-V00-img",
+   "oedema": "mild",
+   "stricture": false,
+   "ulcers": true,
+   "wall_mm": 7.0
+  },
+  "imaging_pending": false,
+  "labs": [
+   {
+    "analyte": "crp",
+    "collected_on": "2022-11-08",
+    "decimals": 1,
+    "fact_id": "P77740981-V01-crp",
+    "qualifier": "=",
+    "unit": "mg/L",
+    "value": 5.2
+   },
+   {
+    "analyte": "albumin",
+    "collected_on": "2022-11-08",
+    "decimals": 0,
+    "fact_id": "P77740981-V01-albumin",
+    "qualifier": "=",
+    "unit": "g/L",
+    "value": 44.0
+   },
+   {
+    "analyte": "hemoglobin",
+    "collected_on": "2022-11-08",
+    "decimals": 0,
+    "fact_id": "P77740981-V01-hemoglobin",
+    "qualifier": "=",
+    "unit": "g/L",
+    "value": 117.0
+   },
+   {
+    "analyte": "platelets",
+    "collected_on": "2022-11-08",
+    "decimals": 0,
+    "fact_id": "P77740981-V01-platelets",
+    "qualifier": "=",
+    "unit": "10^9/L",
+    "value": 287.0
+   }
+  ],
+  "labs_pending": false,
+  "letter_date": "2022-11-10",
+  "missing_analytes": [],
+  "opinion": "stable",
+  "opinion_hedged": true,
+  "patient_ref": "P77740981",
+  "plans": [
+   "continue_therapy"
+  ],
+  "schema_version": "render_context.v1",
+  "steroid_taper": false,
+  "style": {
+   "abbreviate": true,
+   "clinician_id": "Aldridge",
+   "date_format": "dmy_text",
+   "unit_style": "slash"
+  },
+  "surname": "Nowak",
+  "symptoms": "well",
+  "title": "Ms",
+  "treatment": "adalimumab",
+  "treatment_event": "none",
+  "visit_date": "2022-11-10"
+ },
+ {
+  "age": 43,
+  "carried": [
+   {
+    "fact_id": "P77740981-V02-cf",
+    "imaging": null,
+    "kind": "lab",
+    "lab": {
+     "analyte": "crp",
+     "collected_on": "2022-11-08",
+     "decimals": 1,
+     "fact_id": "P77740981-V01-crp",
+     "qualifier": "=",
+     "unit": "mg/L",
+     "value": 5.2
+    },
+    "original_date": "2022-11-08",
+    "present_as": "undated"
+   }
+  ],
+  "context_id": "L-P77740981-V02",
+  "counselling": [],
+  "imaging": null,
+  "imaging_pending": true,
+  "labs": [
+   {
+    "analyte": "crp",
+    "collected_on": "2023-07-06",
+    "decimals": 0,
+    "fact_id": "P77740981-V02-crp",
+    "qualifier": "=",
+    "unit": "mg/L",
+    "value": 32.0
+   },
+   {
+    "analyte": "albumin",
+    "collected_on": "2023-07-06",
+    "decimals": 0,
+    "fact_id": "P77740981-V02-albumin",
+    "qualifier": "=",
+    "unit": "g/L",
+    "value": 41.0
+   },
+   {
+    "analyte": "hemoglobin",
+    "collected_on": "2023-07-06",
+    "decimals": 0,
+    "fact_id": "P77740981-V02-hemoglobin",
+    "qualifier": "=",
+    "unit": "g/L",
+    "value": 132.0
+   },
+   {
+    "analyte": "platelets",
+    "collected_on": "2023-07-06",
+    "decimals": 0,
+    "fact_id": "P77740981-V02-platelets",
+    "qualifier": "=",
+    "unit": "10^9/L",
+    "value": 389.0
+   }
+  ],
+  "labs_pending": false,
+  "letter_date": "2023-07-09",
+  "missing_analytes": [],
+  "opinion": "flare_suspected",
+  "opinion_hedged": true,
+  "patient_ref": "P77740981",
+  "plans": [
+   "repeat_bloods",
+   "switch_therapy"
+  ],
+  "schema_version": "render_context.v1",
+  "steroid_taper": false,
+  "style": {
+   "abbreviate": true,
+   "clinician_id": "Aldridge",
+   "date_format": "dmy_text",
+   "unit_style": "slash"
+  },
+  "surname": "Nowak",
+  "symptoms": "active",
+  "title": "Ms",
+  "treatment": "adalimumab",
+  "treatment_event": "none",
+  "visit_date": "2023-07-09"
+ },
+ {
+  "age": 44,
+  "carried": [
+   {
+    "fact_id": "P77740981-V03-cf",
+    "imaging": null,
+    "kind": "lab",
+    "lab": {
+     "analyte": "crp",
+     "collected_on": "2023-07-06",
+     "decimals": 0,
+     "fact_id": "P77740981-V02-crp",
+     "qualifier": "=",
+     "unit": "mg/L",
+     "value": 32.0
+    },
+    "original_date": "2023-07-06",
+    "present_as": "dated"
+   }
+  ],
+  "context_id": "L-P77740981-V03",
+  "counselling": [
+   "smoking",
+   "adherence"
+  ],
+  "imaging": {
+   "acquired_on": "2023-08-27",
+   "active": true,
+   "dilatation": false,
+   "fact_id": "P77740981-V03-img",
+   "oedema": "mild",
+   "stricture": false,
+   "ulcers": true,
+   "wall_mm": 6.0
+  },
+  "imaging_pending": false,
+  "labs": [
+   {
+    "analyte": "crp",
+    "collected_on": "2023-08-27",
+    "decimals": 1,
+    "fact_id": "P77740981-V03-crp",
+    "qualifier": "=",
+    "unit": "mg/L",
+    "value": 6.9
+   },
+   {
+    "analyte": "albumin",
+    "collected_on": "2023-08-27",
+    "decimals": 0,
+    "fact_id": "P77740981-V03-albumin",
+    "qualifier": "=",
+    "unit": "g/L",
+    "value": 40.0
+   },
+   {
+    "analyte": "hemoglobin",
+    "collected_on": "2023-08-27",
+    "decimals": 0,
+    "fact_id": "P77740981-V03-hemoglobin",
+    "qualifier": "=",
+    "unit": "g/L",
+    "value": 124.0
+   },
+   {
+    "analyte": "platelets",
+    "collected_on": "2023-08-27",
+    "decimals": 0,
+    "fact_id": "P77740981-V03-platelets",
+    "qualifier": "=",
+    "unit": "10^9/L",
+    "value": 404.0
+   }
+  ],
+  "labs_pending": false,
+  "letter_date": "2023-08-30",
+  "missing_analytes": [],
+  "opinion": "stable",
+  "opinion_hedged": false,
+  "patient_ref": "P77740981",
+  "plans": [
+   "continue_therapy"
+  ],
+  "schema_version": "render_context.v1",
+  "steroid_taper": false,
+  "style": {
+   "abbreviate": true,
+   "clinician_id": "Aldridge",
+   "date_format": "dmy_text",
+   "unit_style": "slash"
+  },
+  "surname": "Nowak",
+  "symptoms": "mild",
+  "title": "Ms",
+  "treatment": "ustekinumab",
+  "treatment_event": "switched_today",
+  "visit_date": "2023-08-30"
+ },
+ {
+  "age": 44,
+  "carried": [
+   {
+    "fact_id": "P77740981-V04-cf",
+    "imaging": null,
+    "kind": "lab",
+    "lab": {
+     "analyte": "crp",
+     "collected_on": "2023-08-27",
+     "decimals": 1,
+     "fact_id": "P77740981-V03-crp",
+     "qualifier": "=",
+     "unit": "mg/L",
+     "value": 6.9
+    },
+    "original_date": "2023-08-27",
+    "present_as": "undated"
+   }
+  ],
+  "context_id": "L-P77740981-V04",
+  "counselling": [],
+  "imaging": null,
+  "imaging_pending": false,
+  "labs": [
+   {
+    "analyte": "crp",
+    "collected_on": "2024-05-30",
+    "decimals": 1,
+    "fact_id": "P77740981-V04-crp",
+    "qualifier": "=",
+    "unit": "mg/L",
+    "value": 4.6
+   },
+   {
+    "analyte": "albumin",
+    "collected_on": "2024-05-30",
+    "decimals": 0,
+    "fact_id": "P77740981-V04-albumin",
+    "qualifier": "=",
+    "unit": "g/L",
+    "value": 44.0
+   },
+   {
+    "analyte": "hemoglobin",
+    "collected_on": "2024-05-30",
+    "decimals": 0,
+    "fact_id": "P77740981-V04-hemoglobin",
+    "qualifier": "=",
+    "unit": "g/L",
+    "value": 126.0
+   },
+   {
+    "analyte": "platelets",
+    "collected_on": "2024-05-30",
+    "decimals": 0,
+    "fact_id": "P77740981-V04-platelets",
+    "qualifier": "=",
+    "unit": "10^9/L",
+    "value": 346.0
+   }
+  ],
+  "labs_pending": false,
+  "letter_date": "2024-06-01",
+  "missing_analytes": [],
+  "opinion": "pleased",
+  "opinion_hedged": true,
+  "patient_ref": "P77740981",
+  "plans": [
+   "continue_therapy",
+   "repeat_bloods"
+  ],
+  "schema_version": "render_context.v1",
+  "steroid_taper": false,
+  "style": {
+   "abbreviate": true,
+   "clinician_id": "Aldridge",
+   "date_format": "dmy_text",
+   "unit_style": "slash"
+  },
+  "surname": "Nowak",
+  "symptoms": "mild",
+  "title": "Ms",
+  "treatment": "ustekinumab",
+  "treatment_event": "none",
+  "visit_date": "2024-06-01"
+ },
+ {
+  "age": 45,
+  "carried": [],
+  "context_id": "L-P77740981-V05",
+  "counselling": [],
+  "imaging": null,
+  "imaging_pending": true,
+  "labs": [],
+  "labs_pending": true,
+  "letter_date": "2024-10-14",
+  "missing_analytes": [],
+  "opinion": "stable",
+  "opinion_hedged": true,
+  "patient_ref": "P77740981",
+  "plans": [
+   "continue_therapy"
+  ],
+  "schema_version": "render_context.v1",
+  "steroid_taper": false,
+  "style": {
+   "abbreviate": true,
+   "clinician_id": "Aldridge",
+   "date_format": "dmy_text",
+   "unit_style": "slash"
+  },
+  "surname": "Nowak",
+  "symptoms": "well",
+  "title": "Ms",
+  "treatment": "ustekinumab",
+  "treatment_event": "none",
+  "visit_date": "2024-10-14"
+ },
+ {
+  "age": 45,
+  "carried": [],
+  "context_id": "L-P77740981-V06",
+  "counselling": [
+   "adherence"
+  ],
+  "imaging": {
+   "acquired_on": "2024-10-12",
+   "active": false,
+   "dilatation": false,
+   "fact_id": "P77740981-V05-img",
+   "oedema": "none",
+   "stricture": true,
+   "ulcers": false,
+   "wall_mm": 6.0
+  },
+  "imaging_pending": false,
+  "labs": [
+   {
+    "analyte": "crp",
+    "collected_on": "2024-10-14",
+    "decimals": 1,
+    "fact_id": "P77740981-V05-crp",
+    "qualifier": "=",
+    "unit": "mg/L",
+    "value": 3.5
+   },
+   {
+    "analyte": "albumin",
+    "collected_on": "2024-10-14",
+    "decimals": 0,
+    "fact_id": "P77740981-V05-albumin",
+    "qualifier": "=",
+    "unit": "g/L",
+    "value": 21.0
+   },
+   {
+    "analyte": "hemoglobin",
+    "collected_on": "2024-10-14",
+    "decimals": 0,
+    "fact_id": "P77740981-V05-hemoglobin",
+    "qualifier": "=",
+    "unit": "g/L",
+    "value": 124.0
+   },
+   {
+    "analyte": "platelets",
+    "collected_on": "2024-10-14",
+    "decimals": 0,
+    "fact_id": "P77740981-V05-platelets",
+    "qualifier": "=",
+    "unit": "10^9/L",
+    "value": 299.0
+   },
+   {
+    "analyte": "albumin",
+    "collected_on": "2025-01-20",
+    "decimals": 0,
+    "fact_id": "P77740981-V06-albumin",
+    "qualifier": "=",
+    "unit": "g/L",
+    "value": 45.0
+   },
+   {
+    "analyte": "hemoglobin",
+    "collected_on": "2025-01-20",
+    "decimals": 0,
+    "fact_id": "P77740981-V06-hemoglobin",
+    "qualifier": "=",
+    "unit": "g/L",
+    "value": 122.0
+   },
+   {
+    "analyte": "platelets",
+    "collected_on": "2025-01-20",
+    "decimals": 0,
+    "fact_id": "P77740981-V06-platelets",
+    "qualifier": "=",
+    "unit": "10^9/L",
+    "value": 286.0
+   }
+  ],
+  "labs_pending": false,
+  "letter_date": "2025-01-22",
+  "missing_analytes": [
+   "crp"
+  ],
+  "opinion": "stricture_concern",
+  "opinion_hedged": true,
+  "patient_ref": "P77740981",
+  "plans": [
+   "repeat_mre",
+   "dietitian"
+  ],
+  "schema_version": "render_context.v1",
+  "steroid_taper": false,
+  "style": {
+   "abbreviate": true,
+   "clinician_id": "Varga",
+   "date_format": "dmy_short",
+   "unit_style": "lower"
+  },
+  "surname": "Nowak",
+  "symptoms": "well",
+  "title": "Ms",
+  "treatment": "ustekinumab",
+  "treatment_event": "none",
+  "visit_date": "2025-01-22"
+ },
+ {
+  "age": 45,
+  "carried": [],
+  "context_id": "L-P77740981-V07",
+  "counselling": [],
+  "imaging": {
+   "acquired_on": "2025-05-03",
+   "active": false,
+   "dilatation": false,
+   "fact_id": "P77740981-V07-img",
+   "oedema": "none",
+   "stricture": true,
+   "ulcers": false,
+   "wall_mm": 6.0
+  },
+  "imaging_pending": false,
+  "labs": [
+   {
+    "analyte": "crp",
+    "collected_on": "2025-05-07",
+    "decimals": 1,
+    "fact_id": "P77740981-V07-crp",
+    "qualifier": "=",
+    "unit": "mg/L",
+    "value": 1.7
+   },
+   {
+    "analyte": "albumin",
+    "collected_on": "2025-05-07",
+    "decimals": 0,
+    "fact_id": "P77740981-V07-albumin",
+    "qualifier": "=",
+    "unit": "g/L",
+    "value": 46.0
+   },
+   {
+    "analyte": "hemoglobin",
+    "collected_on": "2025-05-07",
+    "decimals": 0,
+    "fact_id": "P77740981-V07-hemoglobin",
+    "qualifier": "=",
+    "unit": "g/L",
+    "value": 137.0
+   },
+   {
+    "analyte": "platelets",
+    "collected_on": "2025-05-07",
+    "decimals": 0,
+    "fact_id": "P77740981-V07-platelets",
+    "qualifier": "=",
+    "unit": "10^9/L",
+    "value": 287.0
+   }
+  ],
+  "labs_pending": false,
+  "letter_date": "2025-05-07",
+  "missing_analytes": [],
+  "opinion": "stricture_concern",
+  "opinion_hedged": true,
+  "patient_ref": "P77740981",
+  "plans": [
+   "repeat_mre",
+   "dietitian"
+  ],
+  "schema_version": "render_context.v1",
+  "steroid_taper": false,
+  "style": {
+   "abbreviate": true,
+   "clinician_id": "Aldridge",
+   "date_format": "dmy_text",
+   "unit_style": "slash"
+  },
+  "surname": "Nowak",
+  "symptoms": "mild",
+  "title": "Ms",
+  "treatment": "ustekinumab",
+  "treatment_event": "none",
+  "visit_date": "2025-05-07"
+ },
+ {
+  "age": 45,
+  "carried": [],
+  "context_id": "L-P77740981-V08",
+  "counselling": [
+   "smoking",
+   "adherence"
+  ],
+  "imaging": null,
+  "imaging_pending": false,
+  "labs": [
+   {
+    "analyte": "crp",
+    "collected_on": "2025-07-28",
+    "decimals": 0,
+    "fact_id": "P77740981-V08-crp",
+    "qualifier": "<",
+    "unit": "mg/L",
+    "value": 1.0
+   },
+   {
+    "analyte": "albumin",
+    "collected_on": "2025-07-28",
+    "decimals": 0,
+    "fact_id": "P77740981-V08-albumin",
+    "qualifier": "=",
+    "unit": "g/L",
+    "value": 48.0
+   },
+   {
+    "analyte": "hemoglobin",
+    "collected_on": "2025-07-28",
+    "decimals": 0,
+    "fact_id": "P77740981-V08-hemoglobin",
+    "qualifier": "=",
+    "unit": "g/L",
+    "value": 131.0
+   },
+   {
+    "analyte": "platelets",
+    "collected_on": "2025-07-28",
+    "decimals": 0,
+    "fact_id": "P77740981-V08-platelets",
+    "qualifier": "=",
+    "unit": "10^9/L",
+    "value": 278.0
+   }
+  ],
+  "labs_pending": false,
+  "letter_date": "2025-07-30",
+  "missing_analytes": [],
+  "opinion": "pleased",
+  "opinion_hedged": true,
+  "patient_ref": "P77740981",
+  "plans": [
+   "continue_therapy",
+   "repeat_bloods"
+  ],
+  "schema_version": "render_context.v1",
+  "steroid_taper": false,
+  "style": {
+   "abbreviate": true,
+   "clinician_id": "Aldridge",
+   "date_format": "dmy_text",
+   "unit_style": "slash"
+  },
+  "surname": "Nowak",
+  "symptoms": "active",
+  "title": "Ms",
+  "treatment": "ustekinumab",
+  "treatment_event": "none",
+  "visit_date": "2025-07-30"
+ }
+]

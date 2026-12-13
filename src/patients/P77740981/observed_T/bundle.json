@@ -1,0 +1,537 @@
+{
+  "images": [
+    {
+      "acquired_on": "2022-08-21",
+      "filename": "P77740981-V00-mre.png",
+      "height_px": 96,
+      "image_id": "P77740981-V00-mre",
+      "pixel_spacing_mm": 0.8,
+      "sequence_label": "schematic-T2-coronal",
+      "visit_id": "P77740981-V00",
+      "width_px": 192
+    },
+    {
+      "acquired_on": "2023-07-08",
+      "filename": "P77740981-V02-mre.png",
+      "height_px": 96,
+      "image_id": "P77740981-V02-mre",
+      "pixel_spacing_mm": 0.8,
+      "sequence_label": "schematic-T2-coronal",
+      "visit_id": "P77740981-V02",
+      "width_px": 192
+    },
+    {
+      "acquired_on": "2023-08-27",
+      "filename": "P77740981-V03-mre.png",
+      "height_px": 96,
+      "image_id": "P77740981-V03-mre",
+      "pixel_spacing_mm": 0.8,
+      "sequence_label": "schematic-T2-coronal",
+      "visit_id": "P77740981-V03",
+      "width_px": 192
+    },
+    {
+      "acquired_on": "2024-10-12",
+      "filename": "P77740981-V05-mre.png",
+      "height_px": 96,
+      "image_id": "P77740981-V05-mre",
+      "pixel_spacing_mm": 0.8,
+      "sequence_label": "schematic-T2-coronal",
+      "visit_id": "P77740981-V05",
+      "width_px": 192
+    },
+    {
+      "acquired_on": "2025-05-03",
+      "filename": "P77740981-V07-mre.png",
+      "height_px": 96,
+      "image_id": "P77740981-V07-mre",
+      "pixel_spacing_mm": 0.8,
+      "sequence_label": "schematic-T2-coronal",
+      "visit_id": "P77740981-V07",
+      "width_px": 192
+    }
+  ],
+  "labs": [
+    {
+      "analyte": "crp",
+      "collected_on": "2022-08-21",
+      "lab_id": "LAB-A",
+      "qualifier": "=",
+      "reported_on": "2022-08-21",
+      "result_id": "P77740981-V00-crp",
+      "unit": "mg/L",
+      "value": 22.0,
+      "visit_id": "P77740981-V00"
+    },
+    {
+      "analyte": "albumin",
+      "collected_on": "2022-08-21",
+      "lab_id": "LAB-A",
+      "qualifier": "=",
+      "reported_on": "2022-08-21",
+      "result_id": "P77740981-V00-albumin",
+      "unit": "g/L",
+      "value": 41.0,
+      "visit_id": "P77740981-V00"
+    },
+    {
+      "analyte": "hemoglobin",
+      "collected_on": "2022-08-21",
+      "lab_id": "LAB-A",
+      "qualifier": "=",
+      "reported_on": "2022-08-21",
+      "result_id": "P77740981-V00-hemoglobin",
+      "unit": "g/L",
+      "value": 115.0,
+      "visit_id": "P77740981-V00"
+    },
+    {
+      "analyte": "platelets",
+      "collected_on": "2022-08-21",
+      "lab_id": "LAB-A",
+      "qualifier": "=",
+      "reported_on": "2022-08-21",
+      "result_id": "P77740981-V00-platelets",
+      "unit": "10^9/L",
+      "value": 391.0,
+      "visit_id": "P77740981-V00"
+    },
+    {
+      "analyte": "crp",
+      "collected_on": "2022-11-08",
+      "lab_id": "LAB-A",
+      "qualifier": "=",
+      "reported_on": "2022-11-08",
+      "result_id": "P77740981-V01-crp",
+      "unit": "mg/L",
+      "value": 5.2,
+      "visit_id": "P77740981-V01"
+    },
+    {
+      "analyte": "albumin",
+      "collected_on": "2022-11-08",
+      "lab_id": "LAB-A",
+      "qualifier": "=",
+      "reported_on": "2022-11-08",
+      "result_id": "P77740981-V01-albumin",
+      "unit": "g/L",
+      "value": 44.0,
+      "visit_id": "P77740981-V01"
+    },
+    {
+      "analyte": "hemoglobin",
+      "collected_on": "2022-11-08",
+      "lab_id": "LAB-A",
+      "qualifier": "=",
+      "reported_on": "2022-11-08",
+      "result_id": "P77740981-V01-hemoglobin",
+      "unit": "g/L",
+      "value": 117.0,
+      "visit_id": "P77740981-V01"
+    },
+    {
+      "analyte": "platelets",
+      "collected_on": "2022-11-08",
+      "lab_id": "LAB-A",
+      "qualifier": "=",
+      "reported_on": "2022-11-08",
+      "result_id": "P77740981-V01-platelets",
+      "unit": "10^9/L",
+      "value": 287.0,
+      "visit_id": "P77740981-V01"
+    },
+    {
+      "analyte": "crp",
+      "collected_on": "2023-07-06",
+      "lab_id": "LAB-A",
+      "qualifier": "=",
+      "reported_on": "2023-07-09",
+      "result_id": "P77740981-V02-crp",
+      "unit": "mg/L",
+      "value": 32.0,
+      "visit_id": "P77740981-V02"
+    },
+    {
+      "analyte": "albumin",
+      "collected_on": "2023-07-06",
+      "lab_id": "LAB-A",
+      "qualifier": "=",
+      "reported_on": "2023-07-09",
+      "result_id": "P77740981-V02-albumin",
+      "unit": "g/L",
+      "value": 41.0,
+      "visit_id": "P77740981-V02"
+    },
+    {
+      "analyte": "hemoglobin",
+      "collected_on": "2023-07-06",
+      "lab_id": "LAB-A",
+      "qualifier": "=",
+      "reported_on": "2023-07-09",
+      "result_id": "P77740981-V02-hemoglobin",
+      "unit": "g/L",
+      "value": 132.0,
+      "visit_id": "P77740981-V02"
+    },
+    {
+      "analyte": "platelets",
+      "collected_on": "2023-07-06",
+      "lab_id": "LAB-A",
+      "qualifier": "=",
+      "reported_on": "2023-07-09",
+      "result_id": "P77740981-V02-platelets",
+      "unit": "10^9/L",
+      "value": 389.0,
+      "visit_id": "P77740981-V02"
+    },
+    {
+      "analyte": "crp",
+      "collected_on": "2023-08-27",
+      "lab_id": "LAB-A",
+      "qualifier": "=",
+      "reported_on": "2023-08-30",
+      "result_id": "P77740981-V03-crp",
+      "unit": "mg/L",
+      "value": 6.9,
+      "visit_id": "P77740981-V03"
+    },
+    {
+      "analyte": "albumin",
+      "collected_on": "2023-08-27",
+      "lab_id": "LAB-A",
+      "qualifier": "=",
+      "reported_on": "2023-08-30",
+      "result_id": "P77740981-V03-albumin",
+      "unit": "g/L",
+      "value": 40.0,
+      "visit_id": "P77740981-V03"
+    },
+    {
+      "analyte": "hemoglobin",
+      "collected_on": "2023-08-27",
+      "lab_id": "LAB-A",
+      "qualifier": "=",
+      "reported_on": "2023-08-30",
+      "result_id": "P77740981-V03-hemoglobin",
+      "unit": "g/L",
+      "value": 124.0,
+      "visit_id": "P77740981-V03"
+    },
+    {
+      "analyte": "platelets",
+      "collected_on": "2023-08-27",
+      "lab_id": "LAB-A",
+      "qualifier": "=",
+      "reported_on": "2023-08-30",
+      "result_id": "P77740981-V03-platelets",
+      "unit": "10^9/L",
+      "value": 404.0,
+      "visit_id": "P77740981-V03"
+    },
+    {
+      "analyte": "crp",
+      "collected_on": "2024-05-30",
+      "lab_id": "LAB-B",
+      "qualifier": "=",
+      "reported_on": "2024-05-31",
+      "result_id": "P77740981-V04-crp",
+      "unit": "mg/L",
+      "value": 4.6,
+      "visit_id": "P77740981-V04"
+    },
+    {
+      "analyte": "albumin",
+      "collected_on": "2024-05-30",
+      "lab_id": "LAB-B",
+      "qualifier": "=",
+      "reported_on": "2024-05-31",
+      "result_id": "P77740981-V04-albumin",
+      "unit": "g/L",
+      "value": 44.0,
+      "visit_id": "P77740981-V04"
+    },
+    {
+      "analyte": "hemoglobin",
+      "collected_on": "2024-05-30",
+      "lab_id": "LAB-B",
+      "qualifier": "=",
+      "reported_on": "2024-05-31",
+      "result_id": "P77740981-V04-hemoglobin",
+      "unit": "g/L",
+      "value": 126.0,
+      "visit_id": "P77740981-V04"
+    },
+    {
+      "analyte": "platelets",
+      "collected_on": "2024-05-30",
+      "lab_id": "LAB-B",
+      "qualifier": "=",
+      "reported_on": "2024-05-31",
+      "result_id": "P77740981-V04-platelets",
+      "unit": "10^9/L",
+      "value": 346.0,
+      "visit_id": "P77740981-V04"
+    },
+    {
+      "analyte": "crp",
+      "collected_on": "2024-10-14",
+      "lab_id": "LAB-B",
+      "qualifier": "=",
+      "reported_on": "2024-10-17",
+      "result_id": "P77740981-V05-crp",
+      "unit": "mg/L",
+      "value": 3.5,
+      "visit_id": "P77740981-V05"
+    },
+    {
+      "analyte": "albumin",
+      "collected_on": "2024-10-14",
+      "lab_id": "LAB-B",
+      "qualifier": "=",
+      "reported_on": "2024-10-17",
+      "result_id": "P77740981-V05-albumin",
+      "unit": "g/L",
+      "value": 43.0,
+      "visit_id": "P77740981-V05"
+    },
+    {
+      "analyte": "hemoglobin",
+      "collected_on": "2024-10-14",
+      "lab_id": "LAB-B",
+      "qualifier": "=",
+      "reported_on": "2024-10-17",
+      "result_id": "P77740981-V05-hemoglobin",
+      "unit": "g/L",
+      "value": 124.0,
+      "visit_id": "P77740981-V05"
+    },
+    {
+      "analyte": "platelets",
+      "collected_on": "2024-10-14",
+      "lab_id": "LAB-B",
+      "qualifier": "=",
+      "reported_on": "2024-10-17",
+      "result_id": "P77740981-V05-platelets",
+      "unit": "10^9/L",
+      "value": 299.0,
+      "visit_id": "P77740981-V05"
+    },
+    {
+      "analyte": "albumin",
+      "collected_on": "2025-01-20",
+      "lab_id": "LAB-B",
+      "qualifier": "=",
+      "reported_on": "2025-01-22",
+      "result_id": "P77740981-V06-albumin",
+      "unit": "g/L",
+      "value": 45.0,
+      "visit_id": "P77740981-V06"
+    },
+    {
+      "analyte": "hemoglobin",
+      "collected_on": "2025-01-20",
+      "lab_id": "LAB-B",
+      "qualifier": "=",
+      "reported_on": "2025-01-22",
+      "result_id": "P77740981-V06-hemoglobin",
+      "unit": "g/L",
+      "value": 122.0,
+      "visit_id": "P77740981-V06"
+    },
+    {
+      "analyte": "platelets",
+      "collected_on": "2025-01-20",
+      "lab_id": "LAB-B",
+      "qualifier": "=",
+      "reported_on": "2025-01-22",
+      "result_id": "P77740981-V06-platelets",
+      "unit": "10^9/L",
+      "value": 286.0,
+      "visit_id": "P77740981-V06"
+    },
+    {
+      "analyte": "crp",
+      "collected_on": "2025-05-07",
+      "lab_id": "LAB-B",
+      "qualifier": "=",
+      "reported_on": "2025-05-07",
+      "result_id": "P77740981-V07-crp",
+      "unit": "mg/L",
+      "value": 1.7,
+      "visit_id": "P77740981-V07"
+    },
+    {
+      "analyte": "albumin",
+      "collected_on": "2025-05-07",
+      "lab_id": "LAB-B",
+      "qualifier": "=",
+      "reported_on": "2025-05-07",
+      "result_id": "P77740981-V07-albumin",
+      "unit": "g/L",
+      "value": 46.0,
+      "visit_id": "P77740981-V07"
+    },
+    {
+      "analyte": "hemoglobin",
+      "collected_on": "2025-05-07",
+      "lab_id": "LAB-B",
+      "qualifier": "=",
+      "reported_on": "2025-05-07",
+      "result_id": "P77740981-V07-hemoglobin",
+      "unit": "g/L",
+      "value": 137.0,
+      "visit_id": "P77740981-V07"
+    },
+    {
+      "analyte": "platelets",
+      "collected_on": "2025-05-07",
+      "lab_id": "LAB-B",
+      "qualifier": "=",
+      "reported_on": "2025-05-07",
+      "result_id": "P77740981-V07-platelets",
+      "unit": "10^9/L",
+      "value": 287.0,
+      "visit_id": "P77740981-V07"
+    },
+    {
+      "analyte": "crp",
+      "collected_on": "2025-07-28",
+      "lab_id": "LAB-B",
+      "qualifier": "<",
+      "reported_on": "2025-07-29",
+      "result_id": "P77740981-V08-crp",
+      "unit": "mg/L",
+      "value": 1.0,
+      "visit_id": "P77740981-V08"
+    },
+    {
+      "analyte": "albumin",
+      "collected_on": "2025-07-28",
+      "lab_id": "LAB-B",
+      "qualifier": "=",
+      "reported_on": "2025-07-29",
+      "result_id": "P77740981-V08-albumin",
+      "unit": "g/L",
+      "value": 48.0,
+      "visit_id": "P77740981-V08"
+    },
+    {
+      "analyte": "hemoglobin",
+      "collected_on": "2025-07-28",
+      "lab_id": "LAB-B",
+      "qualifier": "=",
+      "reported_on": "2025-07-29",
+      "result_id": "P77740981-V08-hemoglobin",
+      "unit": "g/L",
+      "value": 131.0,
+      "visit_id": "P77740981-V08"
+    },
+    {
+      "analyte": "platelets",
+      "collected_on": "2025-07-28",
+      "lab_id": "LAB-B",
+      "qualifier": "=",
+      "reported_on": "2025-07-29",
+      "result_id": "P77740981-V08-platelets",
+      "unit": "10^9/L",
+      "value": 278.0,
+      "visit_id": "P77740981-V08"
+    }
+  ],
+  "letters": [
+    {
+      "letter_id": "L-P77740981-V00",
+      "text": "Dear Dr Haddad,\nRe: Ms Nowak (ref P77740981), clinic review 21 August 2022\nI reviewed Ms Nowak, who has terminal ileal Crohn's disease, in clinic today. She has ongoing abdominal pain and loose stools. We started adalimumab 40 mg fortnightly today.\nOn 21 August 2022 the blood results were: CRP 22 mg/L, albumin 41 g/L, Hb 1150 g/L and platelets 391 x10^9/L. The MRE report is awaited.\nShe is having a flare of her Crohn's disease. I have arranged repeat blood tests in eight weeks. I would favour a change of biological therapy if the markers remain raised.\nYours sincerely,\nDr Aldridge, Consultant Gastroenterologist",
+      "visit_id": "P77740981-V00",
+      "written_on": "2022-08-21"
+    },
+    {
+      "letter_id": "L-P77740981-V01",
+      "text": "Dear Dr Moreno,\nRe: Ms Nowak (ref P77740981), clinic review 10 November 2022\nThank you for asking me to see Ms Nowak, a 43-year-old with ileal Crohn's disease, in clinic. She feels well with no abdominal pain and normal bowel habit. She remains on adalimumab 40 mg fortnightly.\nHer CRP was 5.2 mg/L. Albumin was 44 g/L on 8 November 2022. On 8 November 2022 the Hb measured 117 g/L. Platelets: 287 x10^9/L (8 November 2022). CRP is 22 mg/L. The MRE on 21 August 2022 demonstrated active inflammation with ileal wall thickness 7 mm.\nI think her condition is stable. I would like to continue the current treatment unchanged. She was encouraged to stop smoking.\nYours sincerely,\nDr Aldridge, Consultant Gastroenterologist",
+      "visit_id": "P77740981-V01",
+      "written_on": "2022-11-10"
+    },
+    {
+      "letter_id": "L-P77740981-V02",
+      "text": "Dear Dr Walsh,\nRe: Ms Nowak (ref P77740981), clinic review 9 July 2023\nI reviewed Ms Nowak, who has terminal ileal Crohn's disease, in clinic today. She has ongoing abdominal pain and loose stools. She remains on adalimumab 40 mg fortnightly.\nHer blood tests on 6 July 2023 showed CRP 32 mg/L, albumin 41 g/L, Hb 132 g/L and platelets 389 x10^9/L. CRP is 5.2 mg/L. The MRE report is awaited.\nI suspect this is a flare. I have arranged repeat blood tests in eight weeks. I would favour a change of biological therapy if the markers remain raised.\nYours sincerely,\nDr Aldridge, Consultant Gastroenterologist",
+      "visit_id": "P77740981-V02",
+      "written_on": "2023-07-09"
+    },
+    {
+      "letter_id": "L-P77740981-V03",
+      "text": "Dear Dr Okafor,\nRe: Ms Nowak (ref P77740981), clinic review 30 August 2023\nI saw Ms Nowak for routine follow-up of her Crohn's disease. She reports occasional abdominal cramps. We have switched her to ustekinumab 90 mg every eight weeks.\nBloods from 27 August 2023 showed CRP 6.9 mg/L, albumin 40 g/L, Hb 124 g/L and platelets 404 x10^9/L. Previously, CRP was 32 mg/L on 6 July 2023. MR enterography on 27 August 2023 showed terminal ileal wall thickness of 6 mm, with mild mural oedema, in keeping with active inflammation.\nHer condition is stable. I would like to continue the current treatment unchanged. She was encouraged to stop smoking. We discussed the importance of taking treatment regularly.\nYours sincerely,\nDr Aldridge, Consultant Gastroenterologist",
+      "visit_id": "P77740981-V03",
+      "written_on": "2023-08-30"
+    },
+    {
+      "letter_id": "L-P77740981-V04",
+      "text": "Dear Dr Patel,\nRe: Ms Nowak (ref P77740981), clinic review 1 June 2024\nI reviewed Ms Nowak, who has terminal ileal Crohn's disease, in clinic today. She reports occasional abdominal cramps. She remains on ustekinumab 90 mg every eight weeks.\nOn 30 May 2024 the blood results were: CRP 4.6 mg/L, albumin 44 g/L, Hb 126 g/L and platelets 346 x10^9/L. CRP is 6.9 mg/L.\nI think she is in clinical remission. I would like to continue the current treatment unchanged. I have arranged repeat blood tests in eight weeks.\nYours sincerely,\nDr Aldridge, Consultant Gastroenterologist",
+      "visit_id": "P77740981-V04",
+      "written_on": "2024-06-01"
+    },
+    {
+      "letter_id": "L-P77740981-V05",
+      "text": "Dear Dr Moreno,\nRe: Ms Nowak (ref P77740981), clinic review 14 October 2024\nThank you for asking me to see Ms Nowak, a 45-year-old with ileal Crohn's disease, in clinic. She feels well with no abdominal pain and normal bowel habit. Her current treatment is ustekinumab 90 mg every eight weeks.\nSome of today's blood results are awaited. The MRE report is awaited.\nI think her condition is stable. I would like to continue the current treatment unchanged.\nYours sincerely,\nDr Aldridge, Consultant Gastroenterologist",
+      "visit_id": "P77740981-V05",
+      "written_on": "2024-10-14"
+    },
+    {
+      "letter_id": "L-P77740981-V06",
+      "text": "Dear Dr Okafor,\nRe: Ms Nowak (ref P77740981), clinic review 22 Jan 2025\nThank you for asking me to see Ms Nowak, a 45-year-old with ileal Crohn's disease, in clinic. She feels well with no abdominal pain and normal bowel habit. She remains on ustekinumab 90 mg every eight weeks.\nHer blood tests on 14 Oct 2024 showed CRP 3.5 mg/l, albumin 21 g/l, Hb 124 g/l and platelets 299 x 10^9/L. On 20 Jan 2025 the blood results were: albumin 45 g/l, Hb 122 g/l and platelets 286 x 10^9/L. CRP was not reported. MRE (12 Oct 2024): wall thickness 6 mm, no active inflammation, with a stricture.\nI suspect a fibrotic stricture is contributing. We will plan a repeat MRE in six months. I will refer her to the dietitian. We discussed the importance of taking treatment regularly.\nYours sincerely,\nDr Varga, Consultant Gastroenterologist",
+      "visit_id": "P77740981-V06",
+      "written_on": "2025-01-22"
+    },
+    {
+      "letter_id": "L-P77740981-V07",
+      "text": "Dear Dr Okafor,\nRe: Ms Nowak (ref P77740981), clinic review 7 May 2025\nI reviewed Ms Nowak, who has terminal ileal Crohn's disease, in clinic today. She reports occasional abdominal cramps. Her current treatment is ustekinumab 90 mg every eight weeks.\nCRP: 1.7 mg/L (7 May 2025). Her albumin was 46 g/L. Hb was 137 g/L on 7 May 2025. On 7 May 2025 the platelets measured 287 x10^9/L. MRE (3 May 2025): wall thickness 6 mm, no active inflammation, with a stricture.\nI suspect a fibrotic stricture is contributing. We will plan a repeat MRE in six months. I will refer her to the dietitian.\nYours sincerely,\nDr Aldridge, Consultant Gastroenterologist",
+      "visit_id": "P77740981-V07",
+      "written_on": "2025-05-07"
+    },
+    {
+      "letter_id": "L-P77740981-V08",
+      "text": "Dear Dr Okafor,\nRe: Ms Nowak (ref P77740981), clinic review 30 July 2025\nI reviewed Ms Nowak, who has terminal ileal Crohn's disease, in clinic today. She describes frequent loose stools and cramping pain. Her current treatment is ustekinumab 90 mg every eight weeks.\nHer CRP was <1 mg/L. On 28 July 2025 the albumin measured 48 g/L. On 28 July 2025 the Hb measured 131 g/L. Platelets was 278 x10^9/L on 28 July 2025.\nI am encouraged by this response. I would like to continue the current treatment unchanged. I have arranged repeat blood tests in eight weeks. She was encouraged to stop smoking. We discussed the importance of taking treatment regularly.\nYours sincerely,\nDr Aldridge, Consultant Gastroenterologist",
+      "visit_id": "P77740981-V08",
+      "written_on": "2025-07-30"
+    }
+  ],
+  "patient_pseudo_id": "P77740981",
+  "schema_version": "observed.v1",
+  "visits": [
+    {
+      "visit_date": "2022-08-21",
+      "visit_id": "P77740981-V00"
+    },
+    {
+      "visit_date": "2022-11-10",
+      "visit_id": "P77740981-V01"
+    },
+    {
+      "visit_date": "2023-07-09",
+      "visit_id": "P77740981-V02"
+    },
+    {
+      "visit_date": "2023-08-30",
+      "visit_id": "P77740981-V03"
+    },
+    {
+      "visit_date": "2024-06-01",
+      "visit_id": "P77740981-V04"
+    },
+    {
+      "visit_date": "2024-10-14",
+      "visit_id": "P77740981-V05"
+    },
+    {
+      "visit_date": "2025-01-22",
+      "visit_id": "P77740981-V06"
+    },
+    {
+      "visit_date": "2025-05-07",
+      "visit_id": "P77740981-V07"
+    },
+    {
+      "visit_date": "2025-07-30",
+      "visit_id": "P77740981-V08"
+    }
+  ]
+}

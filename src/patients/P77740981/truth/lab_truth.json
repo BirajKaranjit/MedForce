@@ -1,0 +1,177 @@
+{
+ "P77740981-V00-albumin": {
+  "analyte": "albumin",
+  "lab_id": "LAB-A",
+  "true_value": 35.662
+ },
+ "P77740981-V00-crp": {
+  "analyte": "crp",
+  "lab_id": "LAB-A",
+  "true_value": 14.532
+ },
+ "P77740981-V00-hemoglobin": {
+  "analyte": "hemoglobin",
+  "lab_id": "LAB-A",
+  "true_value": 120.463
+ },
+ "P77740981-V00-platelets": {
+  "analyte": "platelets",
+  "lab_id": "LAB-A",
+  "true_value": 389.607
+ },
+ "P77740981-V01-albumin": {
+  "analyte": "albumin",
+  "lab_id": "LAB-A",
+  "true_value": 38.556
+ },
+ "P77740981-V01-crp": {
+  "analyte": "crp",
+  "lab_id": "LAB-A",
+  "true_value": 3.978
+ },
+ "P77740981-V01-hemoglobin": {
+  "analyte": "hemoglobin",
+  "lab_id": "LAB-A",
+  "true_value": 124.664
+ },
+ "P77740981-V01-platelets": {
+  "analyte": "platelets",
+  "lab_id": "LAB-A",
+  "true_value": 328.521
+ },
+ "P77740981-V02-albumin": {
+  "analyte": "albumin",
+  "lab_id": "LAB-A",
+  "true_value": 36.826
+ },
+ "P77740981-V02-crp": {
+  "analyte": "crp",
+  "lab_id": "LAB-A",
+  "true_value": 28.351
+ },
+ "P77740981-V02-hemoglobin": {
+  "analyte": "hemoglobin",
+  "lab_id": "LAB-A",
+  "true_value": 127.908
+ },
+ "P77740981-V02-platelets": {
+  "analyte": "platelets",
+  "lab_id": "LAB-A",
+  "true_value": 400.714
+ },
+ "P77740981-V03-albumin": {
+  "analyte": "albumin",
+  "lab_id": "LAB-A",
+  "true_value": 36.151
+ },
+ "P77740981-V03-crp": {
+  "analyte": "crp",
+  "lab_id": "LAB-A",
+  "true_value": 8.026
+ },
+ "P77740981-V03-hemoglobin": {
+  "analyte": "hemoglobin",
+  "lab_id": "LAB-A",
+  "true_value": 123.586
+ },
+ "P77740981-V03-platelets": {
+  "analyte": "platelets",
+  "lab_id": "LAB-A",
+  "true_value": 372.829
+ },
+ "P77740981-V04-albumin": {
+  "analyte": "albumin",
+  "lab_id": "LAB-B",
+  "true_value": 40.115
+ },
+ "P77740981-V04-crp": {
+  "analyte": "crp",
+  "lab_id": "LAB-B",
+  "true_value": 3.53
+ },
+ "P77740981-V04-hemoglobin": {
+  "analyte": "hemoglobin",
+  "lab_id": "LAB-B",
+  "true_value": 131.511
+ },
+ "P77740981-V04-platelets": {
+  "analyte": "platelets",
+  "lab_id": "LAB-B",
+  "true_value": 311.914
+ },
+ "P77740981-V05-albumin": {
+  "analyte": "albumin",
+  "lab_id": "LAB-B",
+  "true_value": 39.03
+ },
+ "P77740981-V05-crp": {
+  "analyte": "crp",
+  "lab_id": "LAB-B",
+  "true_value": 3.091
+ },
+ "P77740981-V05-hemoglobin": {
+  "analyte": "hemoglobin",
+  "lab_id": "LAB-B",
+  "true_value": 129.338
+ },
+ "P77740981-V05-platelets": {
+  "analyte": "platelets",
+  "lab_id": "LAB-B",
+  "true_value": 322.555
+ },
+ "P77740981-V06-albumin": {
+  "analyte": "albumin",
+  "lab_id": "LAB-B",
+  "true_value": 40.48
+ },
+ "P77740981-V06-hemoglobin": {
+  "analyte": "hemoglobin",
+  "lab_id": "LAB-B",
+  "true_value": 131.472
+ },
+ "P77740981-V06-platelets": {
+  "analyte": "platelets",
+  "lab_id": "LAB-B",
+  "true_value": 297.615
+ },
+ "P77740981-V07-albumin": {
+  "analyte": "albumin",
+  "lab_id": "LAB-B",
+  "true_value": 40.403
+ },
+ "P77740981-V07-crp": {
+  "analyte": "crp",
+  "lab_id": "LAB-B",
+  "true_value": 2.145
+ },
+ "P77740981-V07-hemoglobin": {
+  "analyte": "hemoglobin",
+  "lab_id": "LAB-B",
+  "true_value": 132.231
+ },
+ "P77740981-V07-platelets": {
+  "analyte": "platelets",
+  "lab_id": "LAB-B",
+  "true_value": 299.947
+ },
+ "P77740981-V08-albumin": {
+  "analyte": "albumin",
+  "lab_id": "LAB-B",
+  "true_value": 41.791
+ },
+ "P77740981-V08-crp": {
+  "analyte": "crp",
+  "lab_id": "LAB-B",
+  "true_value": 0.875
+ },
+ "P77740981-V08-hemoglobin": {
+  "analyte": "hemoglobin",
+  "lab_id": "LAB-B",
+  "true_value": 134.014
+ },
+ "P77740981-V08-platelets": {
+  "analyte": "platelets",
+  "lab_id": "LAB-B",
+  "true_value": 265.171
+ }
+}

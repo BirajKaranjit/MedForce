@@ -1,0 +1,8 @@
+{
+ "split": "held_out",
+ "profile": "default",
+ "preset": "crohn_ileal_default",
+ "patients": [
+  "P77740981"
+ ]
+}

@@ -1,0 +1,67 @@
+[
+ {
+  "carried_stale": [],
+  "context_id": "L-P77740981-V00",
+  "injected": [
+   {
+    "fact_id": "P77740981-V00-hemoglobin",
+    "kind": "decimal_shift",
+    "original_value": 115.0,
+    "shown_value": 1150.0
+   }
+  ]
+ },
+ {
+  "carried_stale": [
+   "P77740981-V01-cf"
+  ],
+  "context_id": "L-P77740981-V01",
+  "injected": []
+ },
+ {
+  "carried_stale": [
+   "P77740981-V02-cf"
+  ],
+  "context_id": "L-P77740981-V02",
+  "injected": []
+ },
+ {
+  "carried_stale": [],
+  "context_id": "L-P77740981-V03",
+  "injected": []
+ },
+ {
+  "carried_stale": [
+   "P77740981-V04-cf"
+  ],
+  "context_id": "L-P77740981-V04",
+  "injected": []
+ },
+ {
+  "carried_stale": [],
+  "context_id": "L-P77740981-V05",
+  "injected": []
+ },
+ {
+  "carried_stale": [],
+  "context_id": "L-P77740981-V06",
+  "injected": [
+   {
+    "fact_id": "P77740981-V05-albumin",
+    "kind": "proportional",
+    "original_value": 43.0,
+    "shown_value": 21.0
+   }
+  ]
+ },
+ {
+  "carried_stale": [],
+  "context_id": "L-P77740981-V07",
+  "injected": []
+ },
+ {
+  "carried_stale": [],
+  "context_id": "L-P77740981-V08",
+  "injected": []
+ }
+]

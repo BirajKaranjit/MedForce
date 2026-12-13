@@ -1,0 +1,957 @@
+{
+ "L-P77740981-V00": [
+  {
+   "end": 15,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "salutation",
+   "start": 0
+  },
+  {
+   "end": 74,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "header",
+   "start": 16
+  },
+  {
+   "end": 152,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "opening",
+   "start": 75
+  },
+  {
+   "end": 201,
+   "expected": null,
+   "fact_ids": [],
+   "kind": "symptoms",
+   "start": 153
+  },
+  {
+   "end": 248,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "treatment",
+   "start": 202
+  },
+  {
+   "end": 358,
+   "expected": "contradicted",
+   "fact_ids": [
+    "P77740981-V00-crp",
+    "P77740981-V00-albumin",
+    "P77740981-V00-hemoglobin",
+    "P77740981-V00-platelets"
+   ],
+   "kind": "lab_current",
+   "start": 249
+  },
+  {
+   "end": 385,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "imaging_pending",
+   "start": 359
+  },
+  {
+   "end": 431,
+   "expected": null,
+   "fact_ids": [],
+   "kind": "status_assertion",
+   "start": 386
+  },
+  {
+   "end": 482,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "plan",
+   "start": 432
+  },
+  {
+   "end": 558,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "plan",
+   "start": 483
+  },
+  {
+   "end": 575,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "closing",
+   "start": 559
+  },
+  {
+   "end": 618,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "signature",
+   "start": 576
+  }
+ ],
+ "L-P77740981-V01": [
+  {
+   "end": 15,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "salutation",
+   "start": 0
+  },
+  {
+   "end": 76,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "header",
+   "start": 16
+  },
+  {
+   "end": 170,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "opening",
+   "start": 77
+  },
+  {
+   "end": 232,
+   "expected": null,
+   "fact_ids": [],
+   "kind": "symptoms",
+   "start": 171
+  },
+  {
+   "end": 277,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "treatment",
+   "start": 233
+  },
+  {
+   "end": 299,
+   "expected": "supported",
+   "fact_ids": [
+    "P77740981-V01-crp"
+   ],
+   "kind": "lab_current",
+   "start": 278
+  },
+  {
+   "end": 338,
+   "expected": "supported",
+   "fact_ids": [
+    "P77740981-V01-albumin"
+   ],
+   "kind": "lab_current",
+   "start": 300
+  },
+  {
+   "end": 382,
+   "expected": "supported",
+   "fact_ids": [
+    "P77740981-V01-hemoglobin"
+   ],
+   "kind": "lab_current",
+   "start": 339
+  },
+  {
+   "end": 424,
+   "expected": "supported",
+   "fact_ids": [
+    "P77740981-V01-platelets"
+   ],
+   "kind": "lab_current",
+   "start": 383
+  },
+  {
+   "end": 440,
+   "expected": "temporally_stale",
+   "fact_ids": [
+    "P77740981-V01-cf"
+   ],
+   "kind": "carried_undated",
+   "start": 425
+  },
+  {
+   "end": 531,
+   "expected": null,
+   "fact_ids": [
+    "P77740981-V00-img"
+   ],
+   "kind": "imaging_current",
+   "start": 441
+  },
+  {
+   "end": 564,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "opinion_hedged",
+   "start": 532
+  },
+  {
+   "end": 622,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "plan",
+   "start": 565
+  },
+  {
+   "end": 658,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "counselling",
+   "start": 623
+  },
+  {
+   "end": 675,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "closing",
+   "start": 659
+  },
+  {
+   "end": 718,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "signature",
+   "start": 676
+  }
+ ],
+ "L-P77740981-V02": [
+  {
+   "end": 14,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "salutation",
+   "start": 0
+  },
+  {
+   "end": 70,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "header",
+   "start": 15
+  },
+  {
+   "end": 148,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "opening",
+   "start": 71
+  },
+  {
+   "end": 197,
+   "expected": null,
+   "fact_ids": [],
+   "kind": "symptoms",
+   "start": 149
+  },
+  {
+   "end": 242,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "treatment",
+   "start": 198
+  },
+  {
+   "end": 347,
+   "expected": "supported",
+   "fact_ids": [
+    "P77740981-V02-crp",
+    "P77740981-V02-albumin",
+    "P77740981-V02-hemoglobin",
+    "P77740981-V02-platelets"
+   ],
+   "kind": "lab_current",
+   "start": 243
+  },
+  {
+   "end": 364,
+   "expected": "temporally_stale",
+   "fact_ids": [
+    "P77740981-V02-cf"
+   ],
+   "kind": "carried_undated",
+   "start": 348
+  },
+  {
+   "end": 391,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "imaging_pending",
+   "start": 365
+  },
+  {
+   "end": 418,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "opinion_hedged",
+   "start": 392
+  },
+  {
+   "end": 469,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "plan",
+   "start": 419
+  },
+  {
+   "end": 545,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "plan",
+   "start": 470
+  },
+  {
+   "end": 562,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "closing",
+   "start": 546
+  },
+  {
+   "end": 605,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "signature",
+   "start": 563
+  }
+ ],
+ "L-P77740981-V03": [
+  {
+   "end": 15,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "salutation",
+   "start": 0
+  },
+  {
+   "end": 74,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "header",
+   "start": 16
+  },
+  {
+   "end": 135,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "opening",
+   "start": 75
+  },
+  {
+   "end": 176,
+   "expected": null,
+   "fact_ids": [],
+   "kind": "symptoms",
+   "start": 136
+  },
+  {
+   "end": 237,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "treatment",
+   "start": 177
+  },
+  {
+   "end": 339,
+   "expected": "supported",
+   "fact_ids": [
+    "P77740981-V03-crp",
+    "P77740981-V03-albumin",
+    "P77740981-V03-hemoglobin",
+    "P77740981-V03-platelets"
+   ],
+   "kind": "lab_current",
+   "start": 238
+  },
+  {
+   "end": 383,
+   "expected": "supported",
+   "fact_ids": [
+    "P77740981-V03-cf"
+   ],
+   "kind": "carried_dated",
+   "start": 340
+  },
+  {
+   "end": 524,
+   "expected": null,
+   "fact_ids": [
+    "P77740981-V03-img"
+   ],
+   "kind": "imaging_current",
+   "start": 384
+  },
+  {
+   "end": 549,
+   "expected": null,
+   "fact_ids": [],
+   "kind": "status_assertion",
+   "start": 525
+  },
+  {
+   "end": 607,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "plan",
+   "start": 550
+  },
+  {
+   "end": 643,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "counselling",
+   "start": 608
+  },
+  {
+   "end": 702,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "counselling",
+   "start": 644
+  },
+  {
+   "end": 719,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "closing",
+   "start": 703
+  },
+  {
+   "end": 762,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "signature",
+   "start": 720
+  }
+ ],
+ "L-P77740981-V04": [
+  {
+   "end": 14,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "salutation",
+   "start": 0
+  },
+  {
+   "end": 70,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "header",
+   "start": 15
+  },
+  {
+   "end": 148,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "opening",
+   "start": 71
+  },
+  {
+   "end": 189,
+   "expected": null,
+   "fact_ids": [],
+   "kind": "symptoms",
+   "start": 149
+  },
+  {
+   "end": 241,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "treatment",
+   "start": 190
+  },
+  {
+   "end": 348,
+   "expected": "supported",
+   "fact_ids": [
+    "P77740981-V04-crp",
+    "P77740981-V04-albumin",
+    "P77740981-V04-hemoglobin",
+    "P77740981-V04-platelets"
+   ],
+   "kind": "lab_current",
+   "start": 242
+  },
+  {
+   "end": 365,
+   "expected": "temporally_stale",
+   "fact_ids": [
+    "P77740981-V04-cf"
+   ],
+   "kind": "carried_undated",
+   "start": 349
+  },
+  {
+   "end": 403,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "opinion_hedged",
+   "start": 366
+  },
+  {
+   "end": 461,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "plan",
+   "start": 404
+  },
+  {
+   "end": 512,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "plan",
+   "start": 462
+  },
+  {
+   "end": 529,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "closing",
+   "start": 513
+  },
+  {
+   "end": 572,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "signature",
+   "start": 530
+  }
+ ],
+ "L-P77740981-V05": [
+  {
+   "end": 15,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "salutation",
+   "start": 0
+  },
+  {
+   "end": 75,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "header",
+   "start": 16
+  },
+  {
+   "end": 169,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "opening",
+   "start": 76
+  },
+  {
+   "end": 231,
+   "expected": null,
+   "fact_ids": [],
+   "kind": "symptoms",
+   "start": 170
+  },
+  {
+   "end": 293,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "treatment",
+   "start": 232
+  },
+  {
+   "end": 336,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "lab_pending",
+   "start": 294
+  },
+  {
+   "end": 363,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "imaging_pending",
+   "start": 337
+  },
+  {
+   "end": 396,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "opinion_hedged",
+   "start": 364
+  },
+  {
+   "end": 454,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "plan",
+   "start": 397
+  },
+  {
+   "end": 471,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "closing",
+   "start": 455
+  },
+  {
+   "end": 514,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "signature",
+   "start": 472
+  }
+ ],
+ "L-P77740981-V06": [
+  {
+   "end": 15,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "salutation",
+   "start": 0
+  },
+  {
+   "end": 71,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "header",
+   "start": 16
+  },
+  {
+   "end": 165,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "opening",
+   "start": 72
+  },
+  {
+   "end": 227,
+   "expected": null,
+   "fact_ids": [],
+   "kind": "symptoms",
+   "start": 166
+  },
+  {
+   "end": 279,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "treatment",
+   "start": 228
+  },
+  {
+   "end": 386,
+   "expected": "contradicted",
+   "fact_ids": [
+    "P77740981-V05-crp",
+    "P77740981-V05-albumin",
+    "P77740981-V05-hemoglobin",
+    "P77740981-V05-platelets"
+   ],
+   "kind": "lab_current",
+   "start": 280
+  },
+  {
+   "end": 480,
+   "expected": "supported",
+   "fact_ids": [
+    "P77740981-V06-albumin",
+    "P77740981-V06-hemoglobin",
+    "P77740981-V06-platelets"
+   ],
+   "kind": "lab_current",
+   "start": 387
+  },
+  {
+   "end": 502,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "lab_missing",
+   "start": 481
+  },
+  {
+   "end": 584,
+   "expected": null,
+   "fact_ids": [
+    "P77740981-V05-img"
+   ],
+   "kind": "imaging_current",
+   "start": 503
+  },
+  {
+   "end": 632,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "opinion_hedged",
+   "start": 585
+  },
+  {
+   "end": 673,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "plan",
+   "start": 633
+  },
+  {
+   "end": 708,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "plan",
+   "start": 674
+  },
+  {
+   "end": 767,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "counselling",
+   "start": 709
+  },
+  {
+   "end": 784,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "closing",
+   "start": 768
+  },
+  {
+   "end": 824,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "signature",
+   "start": 785
+  }
+ ],
+ "L-P77740981-V07": [
+  {
+   "end": 15,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "salutation",
+   "start": 0
+  },
+  {
+   "end": 70,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "header",
+   "start": 16
+  },
+  {
+   "end": 148,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "opening",
+   "start": 71
+  },
+  {
+   "end": 189,
+   "expected": null,
+   "fact_ids": [],
+   "kind": "symptoms",
+   "start": 149
+  },
+  {
+   "end": 251,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "treatment",
+   "start": 190
+  },
+  {
+   "end": 279,
+   "expected": "supported",
+   "fact_ids": [
+    "P77740981-V07-crp"
+   ],
+   "kind": "lab_current",
+   "start": 252
+  },
+  {
+   "end": 303,
+   "expected": "supported",
+   "fact_ids": [
+    "P77740981-V07-albumin"
+   ],
+   "kind": "lab_current",
+   "start": 280
+  },
+  {
+   "end": 333,
+   "expected": "supported",
+   "fact_ids": [
+    "P77740981-V07-hemoglobin"
+   ],
+   "kind": "lab_current",
+   "start": 304
+  },
+  {
+   "end": 383,
+   "expected": "supported",
+   "fact_ids": [
+    "P77740981-V07-platelets"
+   ],
+   "kind": "lab_current",
+   "start": 334
+  },
+  {
+   "end": 464,
+   "expected": null,
+   "fact_ids": [
+    "P77740981-V07-img"
+   ],
+   "kind": "imaging_current",
+   "start": 384
+  },
+  {
+   "end": 512,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "opinion_hedged",
+   "start": 465
+  },
+  {
+   "end": 553,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "plan",
+   "start": 513
+  },
+  {
+   "end": 588,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "plan",
+   "start": 554
+  },
+  {
+   "end": 605,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "closing",
+   "start": 589
+  },
+  {
+   "end": 648,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "signature",
+   "start": 606
+  }
+ ],
+ "L-P77740981-V08": [
+  {
+   "end": 15,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "salutation",
+   "start": 0
+  },
+  {
+   "end": 72,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "header",
+   "start": 16
+  },
+  {
+   "end": 150,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "opening",
+   "start": 73
+  },
+  {
+   "end": 205,
+   "expected": null,
+   "fact_ids": [],
+   "kind": "symptoms",
+   "start": 151
+  },
+  {
+   "end": 267,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "treatment",
+   "start": 206
+  },
+  {
+   "end": 288,
+   "expected": "supported",
+   "fact_ids": [
+    "P77740981-V08-crp"
+   ],
+   "kind": "lab_current",
+   "start": 268
+  },
+  {
+   "end": 333,
+   "expected": "supported",
+   "fact_ids": [
+    "P77740981-V08-albumin"
+   ],
+   "kind": "lab_current",
+   "start": 289
+  },
+  {
+   "end": 374,
+   "expected": "supported",
+   "fact_ids": [
+    "P77740981-V08-hemoglobin"
+   ],
+   "kind": "lab_current",
+   "start": 334
+  },
+  {
+   "end": 417,
+   "expected": "supported",
+   "fact_ids": [
+    "P77740981-V08-platelets"
+   ],
+   "kind": "lab_current",
+   "start": 375
+  },
+  {
+   "end": 451,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "opinion_hedged",
+   "start": 418
+  },
+  {
+   "end": 509,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "plan",
+   "start": 452
+  },
+  {
+   "end": 560,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "plan",
+   "start": 510
+  },
+  {
+   "end": 596,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "counselling",
+   "start": 561
+  },
+  {
+   "end": 655,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "counselling",
+   "start": 597
+  },
+  {
+   "end": 672,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "closing",
+   "start": 656
+  },
+  {
+   "end": 715,
+   "expected": "unverifiable_or_non_claim",
+   "fact_ids": [],
+   "kind": "signature",
+   "start": 673
+  }
+ ]
+}
