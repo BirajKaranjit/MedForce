@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 from collections.abc import Callable
 from pathlib import Path
 
@@ -19,6 +20,20 @@ def test_check_writes_valid_output(
     out = tmp_path / "out.json"
     assert main(["check", "--observed-dir", str(observed), "--out", str(out)]) == 0
     assert '"checker_output.v1"' in out.read_text()
+
+
+def test_check_prints_final_visit_verdicts(
+    tmp_path: Path,
+    sample_bundle: ObservedBundle,
+    write_run: Callable[[ObservedBundle, Path, str], Path],
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    observed = write_run(sample_bundle, tmp_path / "run", "A")
+    assert main(["check", "--observed-dir", str(observed)]) == 0
+    output = capsys.readouterr().out
+    assert '"checker_output.v1"' in output
+    assert "FINAL VISIT VERDICTS" in output
+    assert "P0001-V01:" in output
 
 
 def test_check_refuses_a_directory_with_hidden_data(
@@ -67,6 +82,30 @@ def test_simulate_check_run_evaluate_report(tmp_path: Path) -> None:
     assert main(["evaluate", "--run-dir", run]) == 0
     assert main(["report", "--run-dir", run, "--title", "t"]) == 0
     assert (tmp_path / "run" / "results" / "report_T.md").is_file()
+
+
+def test_check_run_accepts_patient_or_observed_directory(
+    tmp_path: Path,
+    sample_bundle: ObservedBundle,
+    write_run: Callable[[ObservedBundle, Path, str], Path],
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    observed = write_run(sample_bundle, tmp_path / "source", "A")
+    patient_dir = tmp_path / "run" / "patients" / "P0001"
+    patient_dir.mkdir(parents=True)
+    observed = patient_dir / "observed_T"
+    shutil.copytree(tmp_path / "source" / "observed", observed)
+
+    assert main(["check-run", "--run-dir", str(patient_dir)]) == 0
+    assert "1 patients checked (T)" in capsys.readouterr().out
+
+    assert main(["check-run", "--run-dir", str(observed)]) == 0
+    assert "1 patients checked (T)" in capsys.readouterr().out
+
+
+def test_check_run_reports_invalid_run_path(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["check-run", "--run-dir", str(tmp_path / "not-a-run")]) == 2
+    assert "expected a folder containing patients/" in capsys.readouterr().err
 
 
 def test_held_out_flag_refuses_without_a_matching_freeze(

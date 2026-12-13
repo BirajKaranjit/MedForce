@@ -255,11 +255,13 @@ def verify_lab(c: LabClaim, doc: LetterDoc, results: list[LabResult], explicit: 
                     temporal,
                 )
             near = min(ref, key=miss)
+            observed_value = f"{near.qualifier if near.qualifier != '=' else ''}{near.value:g} {near.unit}"
             return ClaimResult(
                 SentenceStatus.CONTRADICTED,
                 _conf_dev(miss(near)),
                 [ev(near, f"result is {near.value} {near.unit}")],
-                f"dated value {c.value} {c.unit} differs from the result of that date",
+                f"letter says {c.value:g} {c.unit}; the observed result is "
+                f"{observed_value} on {near.collected_on.isoformat()}",
                 temporal,
             )
         other = [r for r in mine if match(r)]

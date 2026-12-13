@@ -53,8 +53,22 @@ def _cmd_check(args: argparse.Namespace) -> int:
     text = output.model_dump_json(indent=2) + "\n"
     if args.out:
         Path(args.out).write_text(text, encoding="utf-8")
+        print(f"Checker JSON saved to {args.out}")
     else:
         sys.stdout.write(text)
+    print("\nFINAL VISIT VERDICTS")
+    if not output.adjudications:
+        print("No visit-level decisions were produced.")
+    for adjudication in output.adjudications:
+        suspected = adjudication.suspected_view.value if adjudication.suspected_view else "none"
+        print(
+            f"{adjudication.visit_id}: {adjudication.verdict.value} "
+            f"(suspected view: {suspected})"
+        )
+        if adjudication.verdict.value != "agree":
+            print(f"  Why: {adjudication.rationale}")
+            if adjudication.next_observation:
+                print(f"  Suggested next step: {adjudication.next_observation}")
     return 0
 
 
@@ -150,9 +164,32 @@ def _cmd_simulate(args: argparse.Namespace) -> int:
 
 
 def _cmd_check_run(args: argparse.Namespace) -> int:
-    from m3v.orchestrate import check_run
+    from m3v.orchestrate import check_run, patient_dirs
 
-    print(f"check-run: {check_run(Path(args.run_dir), args.rendering)} patients checked ({args.rendering})")
+    run_dir = Path(args.run_dir)
+    if not (run_dir / "patients").is_dir():
+        if run_dir.name.startswith("observed_") and run_dir.parent.parent.name == "patients":
+            run_dir = run_dir.parents[2]
+        elif run_dir.parent.name == "patients":
+            run_dir = run_dir.parents[1]
+
+    patients_dir = run_dir / "patients"
+    if not patients_dir.is_dir():
+        print(
+            f"check-run: {args.run_dir!r} is not a run folder or a patient/observed folder "
+            "inside one; expected a folder containing patients/.",
+            file=sys.stderr,
+        )
+        return 2
+    if not patient_dirs(run_dir, args.rendering):
+        print(
+            f"check-run: no patients with observed_{args.rendering}/ found under {patients_dir}.",
+            file=sys.stderr,
+        )
+        return 2
+
+    count = check_run(run_dir, args.rendering)
+    print(f"check-run: {count} patients checked ({args.rendering})")
     return 0
 
 

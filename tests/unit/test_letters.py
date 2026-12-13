@@ -159,6 +159,9 @@ def test_verify_lab_supported_contradicted_stale_and_rounding() -> None:
     assert verify_lab(c("CRP 12.3 mg/L"), doc, results, None, TH).status is SentenceStatus.SUPPORTED  # within rounding/CV
     r = verify_lab(c("CRP 21 mg/L"), doc, results, None, TH)
     assert r.status is SentenceStatus.CONTRADICTED and r.conf >= 0.8
+    dated_mismatch = verify_lab(c("CRP 21 mg/L"), doc, results, d2, TH)
+    assert "letter says 21 mg/L" in dated_mismatch.rationale
+    assert "observed result is 12 mg/L on 2025-05-10" in dated_mismatch.rationale
     assert (
         verify_lab(c("CRP 1.8 mg/L"), doc, results, None, TH).status is SentenceStatus.TEMPORALLY_STALE
     )  # undated, matches an earlier result
