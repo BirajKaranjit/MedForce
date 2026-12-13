@@ -42,7 +42,7 @@ _MONTHS = {
     )
 }
 _DATE_PATTERNS = [
-    (re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b"), "ymd"),
+    (re.compile(r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b"), "ymd"),
     (re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b"), "dmy_slash"),
     (
         re.compile(
@@ -52,12 +52,16 @@ _DATE_PATTERNS = [
         "text",
     ),
 ]
+_DATE_LIKE = re.compile(
+    r"\b(?:\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4}|"
+    r"\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]{3,9}\.?,?\s+\d{4})\b",
+)
 _ANALYTES = re.compile(
     r"\b(c[- ]reactive protein|crp|albumin|alb|haemoglobin|hemoglobin|hb|platelet count|platelets?|plt)\b",
     re.I,
 )
 _NUM = re.compile(
-    r"(?P<q><|>|less than\s+|greater than\s+)?\s*(?P<n>\d+(?:\.\d+)?)\s*(?P<u>mg\s*/\s*d?l|mg per litre|g\s*/\s*d?l|g per litre|x\s*10\^?9\s*/\s*l|10\^9\s*/\s*l)?",
+    r"(?P<q><|>|less than\s+|greater than\s+)?\s*(?P<n>\d+(?:\.\d+)?)\s*(?P<u>mg\s*/\s*[a-z]+|mg\s+per\s+[a-z]+|g\s*/\s*[a-z]+|g\s+per\s+[a-z]+|x\s*10\^?9\s*/\s*[a-z]+|10\^?9\s*/\s*[a-z]+)?",
     re.I,
 )
 _HEDGE = re.compile(
@@ -105,11 +109,19 @@ def _unit(raw: str | None, analyte: Analyte) -> str:
     if not raw:
         return CANONICAL_UNIT[analyte]
     u = re.sub(r"\s+", "", raw.lower())
-    if "perlitre" in u:
-        return "mg/L" if u.startswith("mg") else "g/L"
-    if "10" in u:
-        return "10^9/L"
-    return {"mg/l": "mg/L", "mg/dl": "mg/dL", "g/l": "g/L", "g/dl": "g/dL"}[u]
+    units = {
+        "mg/l": "mg/L",
+        "mg/dl": "mg/dL",
+        "mgperlitre": "mg/L",
+        "mgperliter": "mg/L",
+        "g/l": "g/L",
+        "g/dl": "g/dL",
+        "gperlitre": "g/L",
+        "gperliter": "g/L",
+        "x10^9/l": "10^9/L",
+        "10^9/l": "10^9/L",
+    }
+    return units.get(u, raw.strip())
 
 
 @dataclass(frozen=True)
@@ -136,6 +148,7 @@ class Extracted:
     imaging: list[ImagingClaim] = field(default_factory=list)
     status: list[str] = field(default_factory=list)
     date: date | None = None
+    date_error: str | None = None
     hedged: bool = False
 
 
@@ -147,6 +160,11 @@ def extract(sentence: str) -> Extracted:
     masked = list(s)
     for a, b, _ in dates:
         masked[a:b] = " " * (b - a)
+    valid_spans = {(a, b) for a, b, _ in dates}
+    for candidate in _DATE_LIKE.finditer(s):
+        if (candidate.start(), candidate.end()) not in valid_spans:
+            ex.date_error = candidate.group()
+            masked[candidate.start() : candidate.end()] = " " * len(candidate.group())
     ms = "".join(masked)
     if dates:
         ex.date = dates[0][2]
@@ -218,8 +236,48 @@ def _conf_dev(rel: float) -> float:
     return min(0.99, 0.55 + 0.45 * min(1.0, rel / 0.4))
 
 
-def verify_lab(c: LabClaim, doc: LetterDoc, results: list[LabResult], explicit: date | None, th: Thresholds) -> ClaimResult:
+def verify_lab(
+    c: LabClaim,
+    doc: LetterDoc,
+    results: list[LabResult],
+    explicit: date | None,
+    th: Thresholds,
+    date_error: str | None = None,
+) -> ClaimResult:
     mine = [r for r in results if r.analyte is c.analyte]
+    if date_error is not None:
+        return ClaimResult(
+            SentenceStatus.CONTRADICTED,
+            0.95,
+            [],
+            f"could not interpret the stated test date {date_error!r}; use a supported date "
+            "format such as YYYY-MM-DD",
+            "current",
+        )
+    if mine and c.unit not in UNIT_FACTORS[c.analyte]:
+        candidates = (
+            [r for r in mine if abs((r.collected_on - explicit).days) <= 3]
+            if explicit is not None
+            else [r for r in mine if r.visit_id == doc.visit_id]
+        )
+        reference = candidates[0] if candidates else min(
+            mine, key=lambda r: abs((doc.written_on - r.collected_on).days)
+        )
+        return ClaimResult(
+            SentenceStatus.CONTRADICTED,
+            0.95,
+            [
+                EvidenceRef(
+                    view=ViewName.LABS,
+                    source_id=reference.result_id,
+                    observed_on=reference.collected_on,
+                    note=f"recorded unit is {reference.unit}",
+                )
+            ],
+            f"letter uses unsupported unit {c.unit}; the recorded result uses "
+            f"{reference.unit} on {reference.collected_on.isoformat()}",
+            "current" if reference.visit_id == doc.visit_id else "earlier_visit",
+        )
     cc = to_canonical(c.analyte, c.value, c.unit)
     tol = max(0.5 * 10 ** (-c.decimals) * UNIT_FACTORS[c.analyte][c.unit], th.tol_rel_lab * cc)
 
@@ -263,6 +321,18 @@ def verify_lab(c: LabClaim, doc: LetterDoc, results: list[LabResult], explicit: 
                 f"letter says {c.value:g} {c.unit}; the observed result is "
                 f"{observed_value} on {near.collected_on.isoformat()}",
                 temporal,
+            )
+        if mine:
+            nearest = min(mine, key=lambda r: abs((r.collected_on - explicit).days))
+            observed_value = f"{nearest.qualifier if nearest.qualifier != '=' else ''}{nearest.value:g} {nearest.unit}"
+            return ClaimResult(
+                SentenceStatus.CONTRADICTED,
+                0.9,
+                [ev(nearest, f"nearest recorded result is {observed_value}")],
+                f"no {c.analyte.value} result was recorded near the stated date "
+                f"{explicit.isoformat()}; the nearest result is {observed_value} on "
+                f"{nearest.collected_on.isoformat()}",
+                "current" if nearest.visit_id == doc.visit_id else "earlier_visit",
             )
         other = [r for r in mine if match(r)]
         if other:

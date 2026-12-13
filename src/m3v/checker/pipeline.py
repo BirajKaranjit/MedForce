@@ -193,7 +193,7 @@ def run_checker(
             ex = extract(span.text)
             results: list[ClaimResult] = []
             for lc in ex.labs:
-                r = verify_lab(lc, doc, list(bundle.labs), ex.date, th)
+                r = verify_lab(lc, doc, list(bundle.labs), ex.date, th, ex.date_error)
                 results.append(r)
                 stats["lab"][1] += 1
                 stats["lab"][0] += int(r.status in (SentenceStatus.SUPPORTED, SentenceStatus.TEMPORALLY_STALE))

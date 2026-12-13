@@ -11,9 +11,9 @@ import argparse
 import hashlib
 import json
 import os
+import secrets
 import shlex
 import sys
-import tempfile
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -186,7 +186,6 @@ def _read_integer(prompt: str, minimum: int, maximum: int) -> int:
 def _multiline_letter(prompt: str) -> str:
     """Collect a pasted letter; a line containing only a dot ends the entry."""
     print(prompt)
-    print("Paste or type the rewritten letter. Enter a single period (.) on its own line when finished.")
     lines: list[str] = []
     while True:
         line = input()
@@ -197,227 +196,259 @@ def _multiline_letter(prompt: str) -> str:
 
 
 def _interactive_letter_rewrite() -> None:
-    """Edit a paraphrased letter with a deliberate lab discrepancy and compare checks."""
+    """Edit independent-style letters with selectable visits and lab claims."""
     from m3v.checker.pipeline import check_directory
+    from m3v.config.params import load_preset, preset_values
+    from m3v.generate.cohort import patient_id
+    from m3v.generate.export import write_patient
+    from m3v.generate.fault_profile import load_profile
+    from m3v.generate.patient import generate_patient
     from m3v.independent import ingest_external
-    from m3v.orchestrate import generate_split, patient_dirs
+    from m3v.orchestrate import CONFIGS
 
     print("\nINDEPENDENT-LETTER REWRITE SANDBOX")
-    print("You will see an independently worded sample letter that contains one deliberate lab-value error.")
-    print("The checker runs once before you edit it, then again on your edited version.")
+    print("Choose a saved demo patient or generate a new one.")
+    print("For each letter, choose the visit and which available test to edit.")
+    print("The checker runs before and after your edit.")
     print("The blood-test data and scan files stay fixed; only letter text changes.")
     print("This demonstrates numeric claim checking. It is not a blinded, formally independent Part 4 study.")
 
-    # Use the clean profile so the demonstration's only intended discrepancy is
-    # the explicit incorrect laboratory value added to the independent-style draft.
-    with tempfile.TemporaryDirectory(prefix="medforce-letter-demo-") as temp_name:
-        temp_root = Path(temp_name)
-        run_dir = temp_root / "run"
-        slots = generate_split(run_dir, "smoke", profile_name="clean", limit=1)
-        if len(slots) != 1:
-            raise RuntimeError(f"Expected one synthetic patient, generated {len(slots)}.")
-        print(f"\nGenerated exactly one synthetic smoke-test patient: {slots[0].patient_id}.")
+    demo_root = PROJECT_ROOT / "runs"
+    saved_patients = sorted(
+        demo_root.glob("independent_letter_demo_*/patients/*/observed_T/bundle.json")
+    )
+    if saved_patients:
+        print("\n1. Reuse a saved demo patient")
+        print("2. Generate a new demo patient")
+        source_choice = _read_integer("Choose an option (1-2): ", 1, 2)
+    else:
+        print("\nNo saved demo patient yet; generating the first one.")
+        source_choice = 2
 
-        # A context and letter correspond to one visit. Only visits with observed
-        # lab results can support a reliable numeric-contradiction demonstration.
-        patient_dir = patient_dirs(run_dir)[0]
-        contexts = json.loads(
-            (patient_dir / "context" / "contexts.json").read_text(encoding="utf-8")
+    if source_choice == 1:
+        for index, bundle_path in enumerate(saved_patients, start=1):
+            print(f"{index}. {bundle_path.parents[1].name} ({bundle_path.parents[3].name})")
+        saved_choice = _read_integer("Choose a patient: ", 1, len(saved_patients))
+        observed_dir = saved_patients[saved_choice - 1].parent
+        patient_dir = observed_dir.parent
+        run_dir = patient_dir.parents[1]
+    else:
+        preset = preset_values(load_preset(CONFIGS / "patients" / "crohn_ileal_default.yaml"))
+        profile = load_profile(CONFIGS / "faults" / "clean.yaml")
+        seed = secrets.randbits(32)
+        pid = patient_id(seed, 0)
+        run_dir = demo_root / f"independent_letter_demo_{pid}"
+        while run_dir.exists():
+            seed = secrets.randbits(32)
+            pid = patient_id(seed, 0)
+            run_dir = demo_root / f"independent_letter_demo_{pid}"
+        generated = generate_patient(preset, profile, seed, 0, pid)
+        patient_dir = write_patient(generated, run_dir, "smoke", seed, 0)
+        (run_dir / "run.json").write_text(
+            json.dumps({"split": "smoke", "profile": "clean", "patients": [pid]}, indent=1) + "\n",
+            encoding="utf-8",
         )
-        bundle = json.loads(
-            (patient_dir / "observed_T" / "bundle.json").read_text(encoding="utf-8")
-        )
-        if len(contexts) != len(bundle["letters"]):
-            raise ValueError(f"Context/letter count mismatch for {patient_dir.name}.")
+        observed_dir = patient_dir / "observed_T"
+        print(f"\nGenerated a new synthetic demo patient: {pid}.")
 
-        labs_by_visit: dict[str, list[dict[str, Any]]] = {}
-        for lab in bundle["labs"]:
-            labs_by_visit.setdefault(lab["visit_id"], []).append(lab)
+    patient_id_text = patient_dir.name
+    print(f"Using patient {patient_id_text}.")
 
-        analyte_names = {
-            "crp": "C-reactive protein",
-            "albumin": "albumin",
-            "hemoglobin": "haemoglobin",
-            "platelets": "platelet count",
-        }
-        samples: list[dict[str, Any]] = []
-        for context, letter in zip(contexts, bundle["letters"], strict=True):
-            available_labs = labs_by_visit.get(letter["visit_id"], [])
-            if not available_labs:
-                continue
-            # CRP gives the most familiar example. Fall back to another measured
-            # analyte if the visit has no CRP result.
-            lab = next(
-                (result for result in available_labs if result["analyte"] == "crp"),
-                available_labs[0],
-            )
-            true_value = float(lab["value"])
-            # Make the false value far enough from the observed result to be outside
-            # normal rounding tolerance, while remaining simple to read in the letter.
-            false_value = true_value + max(abs(true_value) * 3, 20)
-            sample = {
+    # A context and letter correspond to one visit. Only visits with observed
+    # lab results can support a reliable numeric-contradiction demonstration.
+    contexts = json.loads(
+        (patient_dir / "context" / "contexts.json").read_text(encoding="utf-8")
+    )
+    bundle = json.loads((observed_dir / "bundle.json").read_text(encoding="utf-8"))
+    if len(contexts) != len(bundle["letters"]):
+        raise ValueError(f"Context/letter count mismatch for {patient_dir.name}.")
+
+    labs_by_visit: dict[str, list[dict[str, Any]]] = {}
+    for lab in bundle["labs"]:
+        labs_by_visit.setdefault(lab["visit_id"], []).append(lab)
+
+    analyte_names = {
+        "crp": "C-reactive protein",
+        "albumin": "albumin",
+        "hemoglobin": "haemoglobin",
+        "platelets": "platelet count",
+    }
+    samples: list[dict[str, Any]] = []
+    for context, letter in zip(contexts, bundle["letters"], strict=True):
+        available_labs = labs_by_visit.get(letter["visit_id"], [])
+        if not available_labs:
+            continue
+        samples.append(
+            {
                 "context": context,
                 "letter": letter,
-                "lab": lab,
-                "true_value": true_value,
-                "false_value": false_value,
+                "labs": available_labs,
                 "context_id": context["context_id"],
                 "text": "",
             }
-            visit_date = date.fromisoformat(context["visit_date"]).strftime("%d %B %Y")
-            lab_date = date.fromisoformat(lab["collected_on"]).strftime("%d %B %Y")
+        )
+
+    if not samples:
+        raise RuntimeError("The selected patient has no visit with laboratory results.")
+    requested = _read_integer(
+        f"\nPatient {patient_id_text} has {len(samples)} letters with lab results. "
+        f"How many would you like to rewrite? (1-{len(samples)}): ",
+        1,
+        len(samples),
+    )
+    available_samples = samples.copy()
+    edited_samples: list[dict[str, Any]] = []
+    for index in range(1, requested + 1):
+        print(f"\nChoose a visit for draft {index}:")
+        for visit_index, sample in enumerate(available_samples, start=1):
+            visit_date = date.fromisoformat(sample["context"]["visit_date"]).strftime("%d %B %Y")
+            print(f"{visit_index}. {sample['letter']['visit_id']} — {visit_date}")
+        visit_choice = _read_integer(
+            f"Choose a visit (1-{len(available_samples)}): ", 1, len(available_samples)
+        )
+        sample = available_samples.pop(visit_choice - 1)
+
+        print("Tests available in this visit:")
+        for lab in sample["labs"]:
             analyte = analyte_names.get(lab["analyte"], lab["analyte"])
-            sample["draft"] = (
-                "Dear Colleague,\n"
-                f"I reviewed {context['title']} {context['surname']} on {visit_date}.\n"
-                f"The laboratory report dated {lab_date} records {analyte} "
-                f"{false_value:g} {lab['unit']}.\n"
-                "Yours sincerely,\n"
-                "Independent clinician"
-            )
-            sample["text"] = sample["draft"]
-            samples.append(sample)
+            print(f"- {analyte}: {lab['value']:g} {lab['unit']}")
+        sample["target_lab"] = sample["labs"][(index - 1) % len(sample["labs"])]
 
-        if not samples:
-            raise RuntimeError("The generated patient has no visit with laboratory results to demonstrate.")
-        requested = _read_integer(
-            f"Patient {patient_dir.name} has {len(samples)} letters with lab results. "
-            f"How many would you like to rewrite? (1-{len(samples)}): ",
-            1,
-            len(samples),
-        )
-        print(f"\nOne patient selected; {requested} of their letters will be used.")
-        edited_samples = samples[:requested]
-
-        letters_path = temp_root / "rewritten_letters.jsonl"
-
-        def write_letter_view() -> dict[str, Any]:
-            """Load the selected alternative letters, run the checker, and return its trace."""
-            lines = [
-                json.dumps(
-                    {"context_id": sample["context_id"], "text": sample["text"]},
-                    ensure_ascii=False,
-                )
-                for sample in samples
-            ]
-            letters_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-            ingest_external(run_dir, letters_path, name="I")
-            output = check_directory(patient_dir / "observed_I")
-            checker_dir = patient_dir / "checker"
-            checker_dir.mkdir(exist_ok=True)
-            trace_path = checker_dir / "I.json"
-            trace_path.write_text(output.model_dump_json(indent=2) + "\n", encoding="utf-8")
-            return json.loads(trace_path.read_text(encoding="utf-8"))
-
-        def show_result(sample: dict[str, Any], trace: dict[str, Any], phase: str) -> None:
-            """Print the relevant lab-sentence audit and visit-level decision."""
-            audit = next(
-                (
-                    item
-                    for item in trace["sentence_audits"]
-                    if item["letter_id"] == sample["context_id"]
-                    and any(claim["kind"] == "lab_value" for claim in item["claims"])
-                ),
-                None,
-            )
-            visit_id = sample["letter"]["visit_id"]
-            decision = next(
-                item for item in trace["adjudications"] if item["visit_id"] == visit_id
-            )
-            print(f"\n{phase} — visit {visit_id}:")
-            if audit is None:
-                print("  No testable lab-value claim was extracted from this letter.")
-            else:
-                print(f"  Sentence: {audit['text']}")
-                print(f"  Sentence status: {audit['status']}")
-                print(f"  Why: {audit['rationale']}")
-                for evidence in audit["evidence"]:
-                    print(
-                        f"  Compared with {evidence['view']} result "
-                        f"{evidence['source_id']} from {evidence['observed_on']}."
-                    )
-            print(
-                f"  Visit decision: {decision['verdict']}; suspected view: "
-                f"{decision['suspected_view'] or 'none'}."
-            )
-            print(f"  Visit explanation: {decision['rationale']}")
-
-        # First run the paraphrased drafts untouched. This proves that the deliberate
-        # lab-value conflict is detectable before the user edits the text.
-        original_bundle = json.loads(
-            (patient_dir / "observed_T" / "bundle.json").read_text(encoding="utf-8")
-        )
-        baseline_trace = write_letter_view()
-        print("\nINDEPENDENT-STYLE DRAFTS")
-        print("These paraphrased letters each contain one deliberately incorrect lab value.")
-        print("They are teaching examples written by this demo, not authored by a separate reviewer.")
-        for index, sample in enumerate(edited_samples, start=1):
-            lab = sample["lab"]
+        visit_date = date.fromisoformat(sample["context"]["visit_date"]).strftime("%d %B %Y")
+        sentences = [f"Dear Colleague, I reviewed {sample['context']['title']} {sample['context']['surname']} on {visit_date}."]
+        for lab in sample["labs"]:
+            value = float(lab["value"])
+            if lab is sample["target_lab"]:
+                value += max(abs(value) * 3, 20)
+                sample["false_value"] = value
+            analyte = analyte_names.get(lab["analyte"], lab["analyte"])
             lab_date = date.fromisoformat(lab["collected_on"]).strftime("%d %B %Y")
-            print(f"\n{'=' * 20} DRAFT {index} OF {requested} {'=' * 20}")
-            print(f"Visit: {sample['letter']['visit_id']}")
-            print(
-                f"Observed record: {lab['analyte']} {lab['qualifier']} "
-                f"{sample['true_value']:g} {lab['unit']} on {lab_date}."
+            qualifier = "less than " if lab.get("qualifier") == "<" else ""
+            sentences.append(
+                f"The laboratory report dated {lab_date} records {analyte} "
+                f"{qualifier}{value:g} {lab['unit']}."
             )
-            print(
-                f"Deliberate draft discrepancy: it says {sample['false_value']:g} {lab['unit']} "
-                "for that same dated result."
+        sentences.extend(["Yours sincerely,", "Independent clinician"])
+        sample["draft"] = "\n".join(sentences)
+        sample["text"] = sample["draft"]
+        edited_samples.append(sample)
+
+    letters_path = run_dir / "rewritten_letters.jsonl"
+
+    def write_letter_view() -> dict[str, Any]:
+        """Load the selected alternative letters, run the checker, and return its trace."""
+        lines = [
+            json.dumps(
+                {"context_id": sample["context_id"], "text": sample["text"]},
+                ensure_ascii=False,
             )
-            safe_draft = sample["draft"].encode(
-                sys.stdout.encoding or "utf-8", errors="backslashreplace"
-            ).decode(sys.stdout.encoding or "utf-8")
-            print(f"\n{safe_draft}")
-            show_result(sample, baseline_trace, "Checker before your edit")
+            for sample in edited_samples
+        ]
+        letters_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        ingest_external(run_dir, letters_path, name="I")
+        output = check_directory(patient_dir / "observed_I")
+        checker_dir = patient_dir / "checker"
+        checker_dir.mkdir(exist_ok=True)
+        trace_path = checker_dir / "I.json"
+        trace_path.write_text(output.model_dump_json(indent=2) + "\n", encoding="utf-8")
+        return json.loads(trace_path.read_text(encoding="utf-8"))
 
-        # Now ask the user to edit the specific alternate version just shown.
-        for index, sample in enumerate(edited_samples, start=1):
-            print(f"\n{'=' * 20} EDIT DRAFT {index} OF {requested} {'=' * 20}")
-            replacement = _multiline_letter(
-                "Edit the independent-style letter above. Enter a single period (.) on its own line when finished:"
-            )
-            if replacement:
-                sample["text"] = replacement
-            else:
-                print("No changes entered; checking the independent-style draft as shown.")
-
-        final_trace = write_letter_view()
-
-        # Verify that ingesting and checking the alternate letter view never modified
-        # the parallel laboratory observations or either the image metadata/PNG files.
-        rewritten_bundle = json.loads(
-            (patient_dir / "observed_I" / "bundle.json").read_text(encoding="utf-8")
-        )
-        if original_bundle["labs"] != rewritten_bundle["labs"]:
-            raise RuntimeError(f"Blood-test data changed unexpectedly for {patient_dir.name}.")
-        if original_bundle["images"] != rewritten_bundle["images"]:
-            raise RuntimeError(f"Scan metadata changed unexpectedly for {patient_dir.name}.")
-        before_images = {
-            path.name: hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in sorted((patient_dir / "observed_T" / "images").glob("*.png"))
-        }
-        after_images = {
-            path.name: hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in sorted((patient_dir / "observed_I" / "images").glob("*.png"))
-        }
-        if before_images != after_images:
-            raise RuntimeError(f"Scan image files changed unexpectedly for {patient_dir.name}.")
-
-        print("\nRESULT AFTER YOUR EDIT")
-        for sample in edited_samples:
-            show_result(sample, final_trace, "Checker after your edit")
+    def show_result(sample: dict[str, Any], trace: dict[str, Any], phase: str) -> None:
+        """Print the lab-sentence audit and visit-level decision."""
+        audits = [
+            item
+            for item in trace["sentence_audits"]
+            if item["letter_id"] == sample["context_id"]
+            and any(claim["kind"] == "lab_value" for claim in item["claims"])
+        ]
+        visit_id = sample["letter"]["visit_id"]
+        decision = next(item for item in trace["adjudications"] if item["visit_id"] == visit_id)
+        print(f"\n{phase} — visit {visit_id}:")
+        if not audits:
+            print("  No testable lab-value claim was extracted from this letter.")
+        for audit in audits:
+            print(f"  Sentence: {audit['text']}")
+            print(f"  Sentence status: {audit['status']}")
+            print(f"  Why: {audit['rationale']}")
+            for evidence in audit["evidence"]:
+                print(
+                    f"  Compared with {evidence['view']} result "
+                    f"{evidence['source_id']} from {evidence['observed_on']}."
+                )
         print(
-            "\nInterpretation: contradicted means the checker extracted a clinical lab claim "
-            "and found it inconsistent with the dated result. Supported means the edited claim "
-            "matches the observed result. If no claim was extracted, the checker cannot compare it."
+            f"  Visit decision: {decision['verdict']}; suspected view: "
+            f"{decision['suspected_view'] or 'none'}."
         )
+        print(f"  Visit explanation: {decision['rationale']}")
+
+    original_bundle = json.loads((observed_dir / "bundle.json").read_text(encoding="utf-8"))
+    baseline_trace = write_letter_view()
+    print("\nINDEPENDENT-STYLE DRAFTS")
+    print("Each chosen draft lists the tests available at that visit and has one deliberate wrong value.")
+    print("Correct that value, or rewrite the letter in your own words.")
+    for index, sample in enumerate(edited_samples, start=1):
+        target = sample["target_lab"]
+        target_name = analyte_names.get(target["analyte"], target["analyte"])
+        print(f"\n{'=' * 20} DRAFT {index} OF {requested} {'=' * 20}")
+        print(f"Visit: {sample['letter']['visit_id']}")
         print(
-            "This demonstrates a capability the checker actually has: checking extracted, "
-            "dated numerical lab claims in differently worded letters. It does not show general "
-            "understanding of arbitrary paraphrases or treatment decisions."
+            f"Test selected for the deliberate error: {target_name}; "
+            f"recorded value is {target['value']:g} {target['unit']}; "
+            f"draft says {sample['false_value']:g} {target['unit']}."
         )
-        print("Verified: labs, scan metadata, and scan image bytes were unchanged.")
-        print("No population-level evaluation is reported: this is a one-patient teaching example.")
+        safe_draft = sample["draft"].encode(
+            sys.stdout.encoding or "utf-8", errors="backslashreplace"
+        ).decode(sys.stdout.encoding or "utf-8")
+        print(f"\n{safe_draft}")
+        show_result(sample, baseline_trace, "Checker before your edit")
+
+    print("\nEdit the drafts above. You can change wording, correct the test value, or leave a draft unchanged.")
+    print("For a reliable comparison, keep a test name, its value and unit, and its result date together.")
+    print("Finish each draft with a single period (.) on its own line; submit a blank draft to keep it unchanged.")
+    for index, sample in enumerate(edited_samples, start=1):
+        print(f"\n{'=' * 20} EDIT DRAFT {index} OF {requested} — {sample['letter']['visit_id']} {'=' * 20}")
+        replacement = _multiline_letter("Enter your rewritten letter:")
+        if replacement:
+            sample["text"] = replacement
+        else:
+            print("No changes entered; checking the independent-style draft as shown.")
+
+    final_trace = write_letter_view()
+
+    rewritten_bundle = json.loads(
+        (patient_dir / "observed_I" / "bundle.json").read_text(encoding="utf-8")
+    )
+    if original_bundle["labs"] != rewritten_bundle["labs"]:
+        raise RuntimeError(f"Blood-test data changed unexpectedly for {patient_dir.name}.")
+    if original_bundle["images"] != rewritten_bundle["images"]:
+        raise RuntimeError(f"Scan metadata changed unexpectedly for {patient_dir.name}.")
+    before_images = {
+        path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in sorted((observed_dir / "images").glob("*.png"))
+    }
+    after_images = {
+        path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in sorted((patient_dir / "observed_I" / "images").glob("*.png"))
+    }
+    if before_images != after_images:
+        raise RuntimeError(f"Scan image files changed unexpectedly for {patient_dir.name}.")
+
+    print("\nRESULT AFTER YOUR EDIT")
+    for sample in edited_samples:
+        show_result(sample, final_trace, "Checker after your edit")
+    print(
+        "\nInterpretation: contradicted means the checker extracted a clinical lab claim "
+        "and found it inconsistent with the dated result. Supported means the edited claim "
+        "matches the observed result. If no claim was extracted, the checker cannot compare it."
+    )
+    print(
+        "This demonstrates a capability the checker actually has: checking extracted, "
+        "dated numerical lab claims in differently worded letters. It does not show general "
+        "understanding of arbitrary paraphrases or treatment decisions."
+    )
+    print("Verified: labs, scan metadata, and scan image bytes were unchanged.")
+    print("No population-level evaluation is reported: this is a one-patient teaching example.")
+    print(f"Demo data is saved at: {run_dir}")
 
 
 def _command_parsers() -> dict[str, argparse.ArgumentParser]:

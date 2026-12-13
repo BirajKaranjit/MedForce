@@ -125,6 +125,7 @@ def test_extraction_handles_style_variants() -> None:
     ]
     assert e.date == date(2023, 4, 29)
     assert extract("Her platelet count was 328 \u00d710\u2079/L.").labs[0].unit == "10^9/L"
+    assert extract("The laboratory report dated 17 September 2024 records platelet count 323 10^9/m.").labs[0].unit == "10^9/m"
     assert extract("C-reactive protein: less than 1 mg per litre (2025-03-12).").labs[0].qualifier == "<"
     assert extract("Her CRP was 18 mg/dL on 05/03/2024.").date == date(2024, 3, 5)
     assert (
@@ -170,6 +171,37 @@ def test_verify_lab_supported_contradicted_stale_and_rounding() -> None:
         verify_lab(c("CRP 0.18 mg/dL"), doc, [_lab(Analyte.CRP, 1.8, "mg/L", d2, "V2")], None, TH).status
         is SentenceStatus.SUPPORTED
     )  # unit conversion
+    shifted_date = extract("CRP 1.8 mg/L on 2022-10-5")
+    assert shifted_date.date == date(2022, 10, 5)
+    absent_date = verify_lab(
+        c("CRP 1.8 mg/L"),
+        doc,
+        results,
+        date(2022, 10, 5),
+        TH,
+    )
+    assert absent_date.status is SentenceStatus.CONTRADICTED
+    assert "no crp result was recorded near the stated date 2022-10-05" in absent_date.rationale
+    assert "nearest result is 1.8 mg/L on 2025-01-10" in absent_date.rationale
+    malformed_date = extract("CRP 1.8 mg/L on 2022-13-05")
+    assert malformed_date.date_error == "2022-13-05"
+    invalid_date_result = verify_lab(
+        malformed_date.labs[0],
+        doc,
+        results,
+        malformed_date.date,
+        TH,
+        malformed_date.date_error,
+    )
+    assert invalid_date_result.status is SentenceStatus.CONTRADICTED
+    assert "could not interpret the stated test date '2022-13-05'" in invalid_date_result.rationale
+    wrong_unit = extract("platelet count 323 10^9/m").labs[0]
+    platelet_doc = LetterDoc(letter_id="LP", visit_id="V2", written_on=d2, text="x")
+    platelet_result = _lab(Analyte.PLATELETS, 323, "10^9/L", d2, "V2")
+    bad_unit = verify_lab(wrong_unit, platelet_doc, [platelet_result], d2, TH)
+    assert bad_unit.status is SentenceStatus.CONTRADICTED
+    assert "unsupported unit 10^9/m" in bad_unit.rationale
+    assert "recorded result uses 10^9/L" in bad_unit.rationale
     assert verify_lab(c("albumin 38 g/L"), doc, results, None, TH).status is SentenceStatus.UNVERIFIABLE  # no albumin anywhere
 
 
