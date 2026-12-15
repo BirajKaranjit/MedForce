@@ -179,8 +179,13 @@ Docker runs the offline demo by default:
 
 ```powershell
 docker build -t m3v .
-docker run --rm m3v
+docker run --rm -it --mount "type=bind,source=$($PWD.Path),target=/app" m3v
 ```
+
+The container opens `main.py`'s numbered interactive menu. Choose the offline demo,
+the letter-rewrite sandbox, or browse project commands and answer their prompts; you
+do not need to type the `m3v` command syntax yourself. `-it` keeps the menu interactive,
+and the bind mount makes generated files and reports persist in the project folder.
 
 ## Interpreting evaluation output
 

@@ -248,14 +248,14 @@ def _prompt_choice(
 
 def _interactive_letter_rewrite() -> None:
     """Edit independent-style letters with selectable visits and lab claims."""
-    from m3v.checker.pipeline import check_directory
-    from m3v.config.params import load_preset, preset_values
-    from m3v.generate.cohort import patient_id
-    from m3v.generate.export import write_patient
-    from m3v.generate.fault_profile import load_profile
-    from m3v.generate.patient import generate_patient
-    from m3v.independent import ingest_external
-    from m3v.orchestrate import CONFIGS
+    from src.m3v.checker.pipeline import check_directory
+    from src.m3v.config.params import load_preset, preset_values
+    from src.m3v.generate.cohort import patient_id
+    from src.m3v.generate.export import write_patient
+    from src.m3v.generate.fault_profile import load_profile
+    from src.m3v.generate.patient import generate_patient
+    from src.m3v.independent import ingest_external
+    from src.m3v.orchestrate import CONFIGS
 
     print("\nINDEPENDENT-LETTER REWRITE SANDBOX")
     print("Choose a saved demo patient or generate a new one.")
@@ -504,7 +504,7 @@ def _interactive_letter_rewrite() -> None:
 
 def _command_parsers() -> dict[str, argparse.ArgumentParser]:
     """Get the existing CLI's command parsers so the wizard stays in sync with its options."""
-    from m3v.cli.main import build_parser
+    from src.m3v.cli.main import build_parser
 
     parser = build_parser()
     subcommands = next(
@@ -679,7 +679,7 @@ def _prompt_generate_views() -> list[str]:
 
 def _run_project_command() -> None:
     """Show every registered CLI command and run the selected one using prompted values."""
-    from m3v.cli.main import main as cli_main
+    from src.m3v.cli.main import main as cli_main
 
     parsers = _command_parsers()
     names = list(parsers)
@@ -714,7 +714,7 @@ def main() -> None:
 
         try:
             if choice == 1:
-                from m3v.cli.main import main as cli_main
+                from src.m3v.cli.main import main as cli_main
 
                 cli_main(["demo", "--scenario", "all"])
             elif choice == 2:
