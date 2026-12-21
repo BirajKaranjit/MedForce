@@ -1,4 +1,7 @@
 # Fault profile (fault_profile.v1). Probabilities are evaluation-design choices, not clinical facts.
+#Fault-injection profiles used when generating synthetic patients. #
+# The default profile mixes faults; clean disables most; lab_only, image_only, and letter_only isolate a fault type; stress increases fault rates.
+
 schema_version: fault_profile.v1
 name: clean
 letter_error:

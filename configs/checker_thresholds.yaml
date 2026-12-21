@@ -1,5 +1,8 @@
 # Checker decision thresholds (checker_thresholds.v1). Tuned on DEV seeds only (`m3v tune`),
 # then frozen: `m3v freeze` records the file hash and held-out evaluation refuses to run if it changes.
+# Decision cutoffs for flagging suspicious measurements, lab changes, stale data, and letter contradictions.
+# These were tuned using dev data and frozen; held-out evaluation checks that the file hasn’t changed.
+
 schema_version: checker_thresholds.v1
 ghost_corr: 0.08
 banding_std: 0.008

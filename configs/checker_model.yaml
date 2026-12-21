@@ -1,6 +1,8 @@
 # Checker-side observation and dynamics model (ledger R-CHK-*). Deliberately coarser than, and
 # different from, the generator's parameters (ADR-003): the checker must not learn the
 # generator's habits. Every value is an engineering assumption.
+#The checker’s own approximate model of how disease activity changes
+# and how labs and imaging reflect it over time. It helps the checker interpret disagreements between views. It is intentionally separate from the patient-generation parameters so the checker doesn’t simply know the simulator’s exact rules.
 schema_version: patient_preset.v1
 preset_name: checker_model
 time_unit: day

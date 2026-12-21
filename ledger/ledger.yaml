@@ -61,7 +61,7 @@ entries:
 - rule_id: R-LAB-ALB-ASSAY-SRC
   view: labs
   variable: albumin assay bias between dye-binding methods
-  equation: BCG is positively biased vs capillary zone electrophoresis; BCP agrees with it; bias grows at low albumin and correlates with CRP
+  equation: BCG(BromoCresol Green) is positively biased vs capillary zone electrophoresis (CZE); BCP (Bromocresol Purple) agrees with it; bias grows at low albumin and correlates with CRP
     and alpha-1-globulin
   tag: SOURCED_RULE
   source:
